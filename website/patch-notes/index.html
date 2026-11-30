@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-    <link rel="shortcut icon" type="image/x-icon" href="./icons/favicon.ico"> 
+    <link rel="shortcut icon" type="image/x-icon" href="../icons/favicon.ico"> 
     <!-- CDN for jQuery and select2 -->
     <script src="patch_notes_files/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
     <link href="patch_notes_files/select2.min.css" rel="stylesheet">
@@ -20,8 +20,8 @@
     <meta name="msapplication-TileColor" content="#dba600">
     <meta name="msapplication-config" content="../browserconfig.xml">
     <meta name="format-detection" content="telephone=no">
-    <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon_32.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon_32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../icons/icon_32.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../icons/icon_32.png">
     <link rel="manifest" href="../manifest.webmanifest">
     <link href="patch_notes_files/css.css" rel="stylesheet" media="all" onload="if (this.media != 'all') this.media='all';"> <!-- this is a trick to load CSS asynchronously. -->
     <style type="text/css">
@@ -240,6 +240,24 @@
 			<p></p>
 			<li>Effect collapsing, alongside this a keybind was added to collapse all effects.</li>
 			<p></p>
+			<li>When there is no song title, exporting songs will now set the title to "AbyssBox-Song" by default.</li>
+			<p></p>
+			<li>You can set the name of the channel by clicking on the 'Instrument Settings' or 'Modulator Settings' text.</li>
+			<p></p>
+			<li>Ported recent UltraBox updates, which includes but is not limited to:</li>
+			<ul>
+				<li>Display instrument buttons at top preference.</li>
+				<p></p>
+				<li>Preferences prompt.</li>
+					<ul>
+					<li>You can disable this via the dropdown, or alternatively disable the dropdown via the prompt.</li>
+					<p></p>
+					<li>Also if you're wondering why it looks different, that's because I modified it.</li>
+					</ul>
+				<p></p>
+				<li>Updated Custom Scale prompt (Originally ported from Slarmoo's Box).</li>
+				<p></p>
+			</ul>
 			<li>Added new presets:</li>
 			<ul>
 				<li>Template bass, Template Organ, Template Soft Lead, and Template Noise.</li>
@@ -262,6 +280,8 @@
 				<li>Internal files files have been sorted and duplicated assets have been removed.</li>
 				<p></p>
 				<li>Fixed the song recovery prompt.</li>
+				<p></p>
+				<li>Fixed a bug where you can't press enter to export your songs.</li>
 				<p></p>
 				<li>Various fixes to mobile UI.</li>
 				<p></p>

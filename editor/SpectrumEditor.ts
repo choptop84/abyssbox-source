@@ -26,9 +26,9 @@ export class SpectrumEditor {
 		this._curve,
 		this._arrow,
 	);
-		
+
 	public readonly container: HTMLElement = HTML.div({class: "spectrum", style: "height: 100%;"}, this._svg);
-		
+
 	private _mouseX: number = 0;
 	private _mouseY: number = 0;
 	private _freqPrev: number = 0;
@@ -39,6 +39,7 @@ export class SpectrumEditor {
 	private _renderedFifths: boolean = true;
 	private instrument: Instrument = this._doc.song.channels[this._doc.channel].instruments[this._doc.getCurrentInstrument()];
 	private _initial: SpectrumWave = new SpectrumWave(this._spectrumIndex != null); 
+
 	private _undoHistoryState: number = 0;
 	private _changeQueue: number[][] = [];
 		
@@ -50,13 +51,13 @@ export class SpectrumEditor {
 		for (let i: number = 4; i <= Config.spectrumControlPoints; i += Config.spectrumControlPointsPerOctave) {
 				this._fifths.appendChild(SVG.rect({fill: ColorConfig.fifthNote, x: (i+1) * this._editorWidth / (Config.spectrumControlPoints + 2) - 1, y: 0, width: 2, height: this._editorHeight}));
 		}
-
-		this.storeChange();
 			
+		this.storeChange();
+
 		this.container.addEventListener("mousedown", this._whenMousePressed);
 		document.addEventListener("mousemove", this._whenMouseMoved);
 		document.addEventListener("mouseup", this._whenCursorReleased);
-			
+
 		this.container.addEventListener("touchstart", this._whenTouchPressed);
 		this.container.addEventListener("touchmove", this._whenTouchMoved);
 		this.container.addEventListener("touchend", this._whenCursorReleased);
@@ -73,17 +74,25 @@ export class SpectrumEditor {
 				}
 			}
 		}
+
 		if (sameCheck == false || this._changeQueue.length == 0) {
+
 			// Create new branch in history, removing all after this in time
 			this._changeQueue.splice(0, this._undoHistoryState);
+
 			this._undoHistoryState = 0;
+
 			this._changeQueue.unshift(this.instrument.spectrumWave.spectrum.slice());
+
 			// 32 undo max
 			if (this._changeQueue.length > 32) {
 				this._changeQueue.pop();
 			}
+
 		}
+
 	}
+
 	public undo = (): void => {
 		// Go backward, if there is a change to go back to
 		if (this._undoHistoryState < this._changeQueue.length - 1) {
@@ -91,7 +100,9 @@ export class SpectrumEditor {
 			const spectrum: number[] = this._changeQueue[this._undoHistoryState].slice();
 			this.setSpectrumWave(spectrum);
 		}
+
 	}
+
 	public redo = (): void => {
 		// Go forward, if there is a change to go to
 		if (this._undoHistoryState > 0) {
@@ -99,16 +110,17 @@ export class SpectrumEditor {
 			const spectrum: number[] = this._changeQueue[this._undoHistoryState].slice();
 			this.setSpectrumWave(spectrum);
 		}
+
 	}
 
 	private _xToFreq(x: number): number {
 		return (Config.spectrumControlPoints + 2) * x / this._editorWidth - 1;
 	}
-		
+
 	private _yToAmp(y: number): number {
 		return Config.spectrumMax * (1 - (y - 1) / (this._editorHeight - 2));
 	}
-		
+
 	private _whenMousePressed = (event: MouseEvent): void => {
 		event.preventDefault();
 		this._mouseDown = true;
@@ -117,12 +129,12 @@ export class SpectrumEditor {
 		this._mouseY = ((event.clientY || event.pageY) - boundingRect.top) * this._editorHeight / (boundingRect.bottom - boundingRect.top);
 		if (isNaN(this._mouseX)) this._mouseX = 0;
 		if (isNaN(this._mouseY)) this._mouseY = 0;
-		    
+
 		this._freqPrev = this._xToFreq(this._mouseX);
 		this._ampPrev = this._yToAmp(this._mouseY);
 		this._whenCursorMoved();
 	}
-		
+
 	private _whenTouchPressed = (event: TouchEvent): void => {
 		event.preventDefault();
 		this._mouseDown = true;
@@ -131,12 +143,12 @@ export class SpectrumEditor {
 		this._mouseY = (event.touches[0].clientY - boundingRect.top) * this._editorHeight / (boundingRect.bottom - boundingRect.top);
 		if (isNaN(this._mouseX)) this._mouseX = 0;
 		if (isNaN(this._mouseY)) this._mouseY = 0;
-		    
+
 		this._freqPrev = this._xToFreq(this._mouseX);
 		this._ampPrev = this._yToAmp(this._mouseY);
 		this._whenCursorMoved();
 	}
-		
+
 	private _whenMouseMoved = (event: MouseEvent): void => {
 		if (this.container.offsetParent == null) return;
 		const boundingRect: ClientRect = this._svg.getBoundingClientRect();
@@ -146,7 +158,7 @@ export class SpectrumEditor {
 		if (isNaN(this._mouseY)) this._mouseY = 0;
 		this._whenCursorMoved();
 	}
-		
+
 	private _whenTouchMoved = (event: TouchEvent): void => {
 		if (this.container.offsetParent == null) return;
 		if (!this._mouseDown) return;
@@ -157,16 +169,17 @@ export class SpectrumEditor {
 		if (isNaN(this._mouseX)) this._mouseX = 0;
 		if (isNaN(this._mouseY)) this._mouseY = 0;
 		this._whenCursorMoved();
+		this.render();
 	}
-		
+
 	private _whenCursorMoved(): void {
 		if (this._mouseDown) {
 			const freq: number = this._xToFreq(this._mouseX);
 			const amp: number = this._yToAmp(this._mouseY);
-				
+
 			const instrument: Instrument = this._doc.song.channels[this._doc.channel].instruments[this._doc.getCurrentInstrument()];
 			const spectrumWave: SpectrumWave = (this._spectrumIndex == null) ? instrument.spectrumWave : instrument.drumsetSpectrumWaves[this._spectrumIndex];
-				
+
 			if (freq != this._freqPrev) {
 				const slope: number = (amp - this._ampPrev) / (freq - this._freqPrev);
 				const offset: number = this._ampPrev - this._freqPrev * slope;
@@ -177,17 +190,17 @@ export class SpectrumEditor {
 					spectrumWave.spectrum[i] = Math.max(0, Math.min(Config.spectrumMax, Math.round(i * slope + offset)));
 				}
 			}
-				
+
 			spectrumWave.spectrum[Math.max(0, Math.min(Config.spectrumControlPoints - 1, Math.round(freq)))] = Math.max(0, Math.min(Config.spectrumMax, Math.round(amp)));
-				
+
 			this._freqPrev = freq;
 			this._ampPrev = amp;
-				
+
 			this._change = new ChangeSpectrum(this._doc, instrument, spectrumWave);
 			this._doc.setProspectiveChange(this._change);
 		}
 	}
-		
+
 	private _whenCursorReleased = (event: Event): void => {
 		if (this._mouseDown) {
 			if (!this._isPrompt) {
@@ -198,7 +211,7 @@ export class SpectrumEditor {
 		}
 		this._mouseDown = false;
 	}
-		
+
 	public getSpectrumWave(): SpectrumWave {
 		const instrument: Instrument = this._doc.song.channels[this._doc.channel].instruments[this._doc.getCurrentInstrument()];
 		if (this._spectrumIndex == null) {
@@ -207,6 +220,7 @@ export class SpectrumEditor {
 			return instrument.drumsetSpectrumWaves[this._spectrumIndex];
 		}
 	}
+
 	public setSpectrumWave(spectrum: number[], saveHistory: boolean = false) {
 		const instrument: Instrument = this._doc.song.channels[this._doc.channel].instruments[this._doc.getCurrentInstrument()];
 		if (this._spectrumIndex == null) {
@@ -228,6 +242,7 @@ export class SpectrumEditor {
 		}
 		this.render();
 	}
+
 	public saveSettings(): ChangeSpectrum {
 		const instrument: Instrument = this._doc.song.channels[this._doc.channel].instruments[this._doc.getCurrentInstrument()];
 		if (this._spectrumIndex == null || this._spectrumIndex == undefined) {
@@ -236,6 +251,7 @@ export class SpectrumEditor {
 			return new ChangeSpectrum(this._doc, instrument, instrument.drumsetSpectrumWaves[this._spectrumIndex]);
 		}
 	}
+
 	public resetToInitial() {
 		this._changeQueue = [];
 		this._undoHistoryState = 0;
@@ -248,7 +264,7 @@ export class SpectrumEditor {
 		const controlPointToHeight = (point: number): number => {
 			return (1 - (point / Config.spectrumMax)) * (this._editorHeight - 1) + 1;
 		}
-			
+
 		let lastValue: number = 0;
 		let path: string = "M 0 " + prettyNumber(this._editorHeight) + " ";
 		for (let i: number = 0; i < Config.spectrumControlPoints; i++) {
@@ -261,17 +277,17 @@ export class SpectrumEditor {
 			path += prettyNumber((i + 1) * this._editorWidth / (Config.spectrumControlPoints + 2)) + " " + prettyNumber(controlPointToHeight(nextValue)) + " ";
 			lastValue = nextValue;
 		}
-			
+
 		const lastHeight: number = controlPointToHeight(lastValue);
 		if (lastValue > 0) {
 			path += "L " + (this._editorWidth - 1) + " " + prettyNumber(lastHeight) + " ";
 		}
-			
+
 		if (this._renderedPath != path) {
 			this._renderedPath = path;
 			this._curve.setAttribute("d", path);
 			this._fill.setAttribute("d", path + "L " + this._editorWidth + " " + prettyNumber(lastHeight) + " L " + this._editorWidth + " " + prettyNumber(this._editorHeight) + " L 0 " + prettyNumber(this._editorHeight) + " z ");
-				
+
 			this._arrow.setAttribute("d", "M " + this._editorWidth + " " + prettyNumber(lastHeight) + " L " + (this._editorWidth - 4) + " " + prettyNumber(lastHeight - 4) + " L " + (this._editorWidth - 4) + " " + prettyNumber(lastHeight + 4) + " z");
 			this._arrow.style.display = (lastValue > 0) ? "" : "none";
 		}
@@ -283,14 +299,21 @@ export class SpectrumEditor {
 }
 
 export class SpectrumEditorPrompt implements Prompt {
+
 	public spectrumEditor: SpectrumEditor = new SpectrumEditor(this._doc, null, true);
+
 	private readonly spectrumEditors: SpectrumEditor[] = [];
+
 	private _drumsetSpectrumIndex: number = 0;
+
 	public readonly _playButton: HTMLButtonElement = HTML.button({ style: "width: 55%;", type: "button" });
+
 	public readonly _drumsetButtons: HTMLButtonElement[] = [];
 	public readonly _drumsetButtonContainer: HTMLDivElement = HTML.div({ class: "instrument-bar", style: "justify-content: center;" });
+
 	private readonly _cancelButton: HTMLButtonElement = HTML.button({ class: "cancelButton" });
 	private readonly _okayButton: HTMLButtonElement = HTML.button({ class: "okayButton", style: "width:45%;" }, "Okay");
+
 	private readonly copyButton: HTMLButtonElement = HTML.button({ style: "width:86px; margin-right: 5px;", class: "copyButton" }, [
 		"Copy",
 		// Copy icon:
@@ -322,6 +345,7 @@ export class SpectrumEditorPrompt implements Prompt {
 		),
 		this._cancelButton,
 	);
+
 	constructor(private _doc: SongDocument, private _songEditor: SongEditor, private _isDrumset: boolean) {
 		this._okayButton.addEventListener("click", this._saveChanges);
 		this._cancelButton.addEventListener("click", this._close);
@@ -353,35 +377,43 @@ export class SpectrumEditorPrompt implements Prompt {
 			}
 			this._drumsetButtons[Config.drumCount - 1].classList.add("last-button");
 			this._drumsetButtons[0].classList.add("selected-instrument");
+
 			this._drumsetButtonContainer.style.setProperty("--text-color-lit", colors.primaryNote);
 			this._drumsetButtonContainer.style.setProperty("--text-color-dim", colors.secondaryNote);
 			this._drumsetButtonContainer.style.setProperty("--background-color-lit", colors.primaryChannel);
 			this._drumsetButtonContainer.style.setProperty("--background-color-dim", colors.secondaryChannel);
 			this._drumsetButtonContainer.style.display = "";
 			this.spectrumEditor.container.style.display = "";
+			this.spectrumEditor.resetToInitial();
 			this.spectrumEditor.setSpectrumWave(this.spectrumEditors[this._drumsetSpectrumIndex].getSpectrumWave().spectrum);
+			this.spectrumEditor.storeChange();
 			
 		} else {
 			this._drumsetButtonContainer.style.display = "none";
 			this.spectrumEditors[0] = this.spectrumEditor;
 		}
+
 		setTimeout(() => this._playButton.focus());
 			this.spectrumEditor.render();
 	}
+
 	private _setDrumSpectrum = (index: number/*, useHistory: boolean = true, doSwap: boolean = true*/): void => {
 		this._drumsetButtons[this._drumsetSpectrumIndex] .classList.remove("selected-instrument");
 		//if (doSwap) this.swapDrumsetSpectrums(this._drumsetSpectrumIndex, index, useHistory);
 		this.spectrumEditors[this._drumsetSpectrumIndex].setSpectrumWave(this.spectrumEditor.getSpectrumWave().spectrum);
+
 		this._drumsetSpectrumIndex = index;
 		this._drumsetButtons[index].classList.add("selected-instrument");
 		//this.spectrumEditor = new SpectrumEditor(this._doc, this._drumsetSpectrumIndex, true);
 		this.spectrumEditor.setSpectrumWave(this.spectrumEditors[this._drumsetSpectrumIndex].getSpectrumWave().spectrum);
 		this.spectrumEditor.render();
 	}
+
 	private _togglePlay = (): void => {
 		this._songEditor.togglePlay();
 		this.updatePlayButton();
 	}
+
 	public updatePlayButton(): void {
 		if (this._doc.synth.playing) {
 			this._playButton.classList.remove("playButton");
@@ -395,6 +427,7 @@ export class SpectrumEditorPrompt implements Prompt {
 			this._playButton.innerText = "Play";
 		}
 	}
+
 	private _close = (): void => {
 		// for (let i = 0; i < this.spectrumEditors.length; i++) {
 		//	 this.spectrumEditors[i].resetToInitial();
@@ -402,6 +435,7 @@ export class SpectrumEditorPrompt implements Prompt {
 		this._doc.prompt = null;
 		this._doc.undo();
 	}
+
 	public cleanUp = (): void => {
 		this._okayButton.removeEventListener("click", this._saveChanges);
 		this._cancelButton.removeEventListener("click", this._close);
@@ -409,14 +443,17 @@ export class SpectrumEditorPrompt implements Prompt {
 		this.spectrumEditor.container.removeEventListener("mousemove", () => this.spectrumEditor.render());
 		this._playButton.removeEventListener("click", this._togglePlay);
 	}
+
 	private _copySettings = (): void => {
 		const spectrumCopy: SpectrumWave = this.spectrumEditor.getSpectrumWave();
 		window.localStorage.setItem("spectrumCopy", JSON.stringify(spectrumCopy.spectrum));
 	}
+
 	private _pasteSettings = (): void => {
 		const storedSpectrumWave: any = JSON.parse(String(window.localStorage.getItem("spectrumCopy")));
 		this.spectrumEditor.setSpectrumWave(storedSpectrumWave);
 	}
+
 	public whenKeyPressed = (event: KeyboardEvent): void => {
 		if ((<Element>event.target).tagName != "BUTTON" && event.keyCode == 13) { // Enter key
 			this._saveChanges();
@@ -457,6 +494,7 @@ export class SpectrumEditorPrompt implements Prompt {
 			}
 		}
 	}
+
 	private _saveChanges = (): void => {
 		// Save again just in case
 		const group: ChangeGroup = new ChangeGroup();

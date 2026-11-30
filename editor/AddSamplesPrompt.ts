@@ -1,5 +1,5 @@
 import { HTML, SVG } from "imperative-html/dist/esm/elements-strict";
-import { Dictionary, Config } from "../synth/SynthConfig";
+import { Dictionary, Config, bundledSamplePacks } from "../synth/SynthConfig";
 import { clamp, parseFloatWithDefault, parseIntWithDefault } from "../synth/synth";
 import { ColorConfig } from "./ColorConfig";
 import { EditorConfig } from "./EditorConfig";
@@ -450,10 +450,10 @@ export class AddSamplesPrompt {
         const parsedEntries: SampleEntry[] = [];
         for (const url of urls) {
             if (url === "") continue;
-            if (url.toLowerCase() === "legacysamples") {
+            if (url.toLowerCase() === bundledSamplePacks.legacy) {
                 if (!useLegacySamples) {
                     parsedEntries.push({
-                        url: "legacySamples",
+                        url: bundledSamplePacks.legacy,
                         sampleRate: 44100,
                         rootKey: 60,
                         percussion: false,
@@ -465,10 +465,10 @@ export class AddSamplesPrompt {
                     });
                 }
                 useLegacySamples = true;
-            } else if (url.toLowerCase() === "nintariboxsamples") {
+            } else if (url.toLowerCase() === bundledSamplePacks.nintaribox) {
                 if (!useNintariboxSamples) {
                     parsedEntries.push({
-                        url: "nintariboxSamples",
+                        url: bundledSamplePacks.nintaribox,
                         sampleRate: 44100,
                         rootKey: 60,
                         percussion: false,
@@ -480,10 +480,10 @@ export class AddSamplesPrompt {
                     });
                 }
                 useNintariboxSamples = true;
-            } else if (url.toLowerCase() === "mariopaintboxsamples") {
+            } else if (url.toLowerCase() === bundledSamplePacks.mariopaintbox) {
                 if (!useMarioPaintboxSamples) {
                     parsedEntries.push({
-                        url: "marioPaintboxSamples",
+                        url: bundledSamplePacks.mariopaintbox,
                         sampleRate: 44100,
                         rootKey: 60,
                         percussion: false,
@@ -598,9 +598,9 @@ export class AddSamplesPrompt {
         const chipWavePlayBackwards: boolean = entry.chipWavePlayBackwards;
         const urlInLowerCase: string = url.toLowerCase();
         const isBundledSamplePack: boolean = (
-            urlInLowerCase === "legacysamples"
-            || urlInLowerCase === "nintariboxsamples"
-            || urlInLowerCase === "mariopaintboxsamples"
+            urlInLowerCase === bundledSamplePacks.legacy
+            || urlInLowerCase === bundledSamplePacks.nintaribox
+            || urlInLowerCase === bundledSamplePacks.mariopaintbox
         );
         const options: string[] = [];
         if (sampleRate !== 44100) options.push("s" + sampleRate);

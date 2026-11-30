@@ -1060,6 +1060,32 @@ content: "";
 	mask-position: center;
 }
 
+.beepboxEditor .preferencesButton::before {
+	content: "";
+	position: absolute;
+	width: var(--button-size);
+	height: var(--button-size);
+	left: 0;
+	top: 0;
+	pointer-events: none;
+	background: var(--primary-text);
+	mask-image: var(--add-symbol);
+	mask-repeat: no-repeat;
+	mask-position: center;
+	-webkit-mask-image: var(--add-symbol);
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+}
+
+.beepboxEditor form.prefPrompt label.layout-option {
+	width: 64px;
+}
+
+#instrumentSettingsText {
+  border: 0;
+  width: 100%;
+}
+
 .beepboxEditor .mute-button {
 	background: transparent;
 	border: none;
@@ -1503,6 +1529,14 @@ content: "";
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
 	grid-template-rows: min-content;
 	grid-column-gap: 4px;
+}
+
+.beepboxEditor button.okayButtonFloat {
+	float: right;
+	width: var(--button-size);
+	position: absolute;
+	right: 8px;
+	bottom: 8px;
 }
 
 .beepboxEditor button.playButton::before {
@@ -2043,6 +2077,11 @@ button.mobilePauseButton::before {
 
 .beepboxEditor input[type=checkbox] {
   transform: scale(1.5);
+}
+  
+.beepboxEditor .promptCheckbox {
+	width: 1em; 
+	margin-left: 1em;
 }
 
 .beepboxEditor input[type=range] {

@@ -43,7 +43,6 @@ export class Layout {
 					position: relative;
 				}
 				.beepboxEditor .instrument-settings-area > .editor-controls {
-					position: absolute;
 					width: 100%;
 				}
 				.beepboxEditor .song-settings-area {
@@ -132,7 +131,6 @@ export class Layout {
 					max-height: 97.5vh;
 				}
 				.beepboxEditor .instrument-settings-area > .editor-controls {
-					position: absolute;
 					width: 100%;
 				}
 				
@@ -233,7 +231,6 @@ export class Layout {
 					position: relative;
 				}
 				.beepboxEditor .instrument-settings-area > .editor-controls {
-					position: absolute;
 					width: 100%;
 				}
 				
@@ -312,7 +309,6 @@ export class Layout {
 					position: relative;
 				}
 				.beepboxEditor .instrument-settings-area > .editor-controls {
-					position: absolute;
 					width: 100%;
 				}
 				.beepboxEditor .song-settings-area {
@@ -398,7 +394,6 @@ export class Layout {
 					position: relative;
 				}
 				.beepboxEditor .instrument-settings-area > .editor-controls {
-					position: absolute;
 					width: 100%;
 				}
 				
@@ -487,12 +482,6 @@ export class Layout {
 					position: relative;
 				}
 				.beepboxEditor .instrument-settings-area > .editor-controls {
-					position: absolute;
-					width: 100%;
-				}
-				
-				.beepboxEditor .instrument-settings-area > .editor-controls {
-					position: absolute;
 					width: 100%;
 				}
 				
@@ -678,7 +667,6 @@ export class Layout {
 					position: relative;
 				}
 				.beepboxEditor .instrument-settings-area > .editor-controls {
-					position: absolute;
 					width: 100%;
 				}
 				.beepboxEditor .song-settings-area {

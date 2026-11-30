@@ -30,7 +30,7 @@ export class SongDetailsPrompt implements Prompt {
 	private readonly _songAuthor: HTMLInputElement = input({ placeholder:"Enter Name Here", type: "text", style: "width: 100%;", value: this._doc.song.author, maxlength: 30 });
 	private readonly _songDescription: HTMLTextAreaElement = textarea({ placeholder:"Enter Description Here", style: "width: 100%; resize: none; background: var(--editor-background); color: white; height: 64px; border: 0.5px solid var(--input-box-outline); font-size: 14px;", maxlength: 1200 }, this._doc.song.description);
 	// private readonly _songWebLink: HTMLInputElement = input({ type: "text", style: "width: 13em;", value: "https://example.com", maxlength: 30 });
-	private readonly _showSongDetailsBox: HTMLInputElement = input({style: "width: 1em; margin-left: 1em;", type: "checkbox"});
+	private readonly _showSongDetailsBox: HTMLInputElement = input({class: "promptCheckbox", type: "checkbox"});
 	private readonly _computedSamplesLabel: HTMLDivElement = div({ style: "width: 10em;" }, new Text("0:00"));
 	private readonly _cantShortenLabel: HTMLDivElement = div({}, "You cannot shorten this url!");
 	private readonly _songLoopTypeSelector: HTMLSelectElement = select({},		

@@ -40,7 +40,8 @@ export class SongRecoveryPrompt implements Prompt {
 			const player: HTMLIFrameElement = iframe({style: "width: 100%; height: 60px; border: none; display: block;"});
 			const isIndexHmtl = location.pathname.includes("index.html") ? "index.html" : "";
 			player.src = `player/${isIndexHmtl}#song=` + window.localStorage.getItem(versionToKey(song.versions[0]));
-				const container: HTMLDivElement = div({style: "margin: 4px 0;"}, div({class: "selectContainer", style: "width: 100%; margin: 2px 0;"}, versionMenu), player);
+			const removeButton: HTMLButtonElement = button({ type: "button", class: "remove-instrument" });
+			const container: HTMLDivElement = div({style: "margin: 4px 0;"}, div({class: "selectContainer", style: "width: 100%; margin: 2px 0;"}, versionMenu), removeButton, player);
 			this._songContainer.appendChild(container);
 				
 			versionMenu.addEventListener("change", () => {
@@ -48,6 +49,17 @@ export class SongRecoveryPrompt implements Prompt {
 				
 				player.contentWindow!.location.replace(`player/${isIndexHmtl}#song=` + window.localStorage.getItem(versionToKey(version)));
 				player.contentWindow!.dispatchEvent(new Event("hashchange"));
+			});
+
+			removeButton.addEventListener("click", () => {
+				if (!window.confirm("Delete this recovery entry? This cannot be undone.")) return;
+				for (const version of song.versions) {
+					localStorage.removeItem(versionToKey(version));
+				}
+				this._songContainer.removeChild(container);
+				if (this._songContainer.children.length === 0) {
+					this._songContainer.appendChild(p("There are no recovered songs available yet. Try making a song!"));
+				}
 			});
 		}
 	}

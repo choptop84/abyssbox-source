@@ -11,14 +11,7 @@ import {CustomThemeBases} from "./CustomThemeBases"
 //namespace beepbox {
 const {button, div, h2, option, select, optgroup} = HTML;
 
-
-
-export class ThemePrompt implements Prompt {
-
-
-
-
-
+export class ThemeElement {
 // theme option format:
 //		option({value:"the theme name from ColorConfig.ts"}, "Whatever you want it to be called"),
 		public readonly _themeSelect: HTMLSelectElement = select({ style: "width: 100%;", id:"themeSelect" },
@@ -166,59 +159,17 @@ export class ThemePrompt implements Prompt {
 		),
 );
 
-	private readonly _cancelButton: HTMLButtonElement = button({ class: "cancelButton" });
-	private readonly _okayButton: HTMLButtonElement = button({ class: "okayButton", style: "width:45%;" }, "Okay");
-
-	private readonly lastTheme: string | null = window.localStorage.getItem("colorTheme")
+	public readonly lastTheme: string | null = window.localStorage.getItem("colorTheme")
 
 	//private readonly _useColorFomula: HTMLInputElement = input({ type:""});
-
-	public readonly container: HTMLDivElement = div({ class: "prompt noSelection",  id: "themeContainerPrompt", style: "width: 220px;" },
-		div({class:"promptTitle"}, h2({class:"themeExt",style:"text-align: inherit;"}, ""), h2({class:"themeTitle",style:"margin-bottom: 0.5em;"},"Set Theme")),
-		div({ style: "display: flex; flex-direction: row; align-items: center; height: 2em; justify-content: flex-end;" },
-			div({ class: "selectContainer", style: "width: 100%;" }, this._themeSelect),
-		),
-		div({ style: "display: flex; flex-direction: row-reverse; justify-content: space-between;" },
-			this._okayButton,
-		),
-		this._cancelButton,
-	);
 
 
 	constructor(private _doc: SongDocument) {
 		if (this.lastTheme != null) {
 			this._themeSelect.value = this.lastTheme;
 		}
-		this._okayButton.addEventListener("click", this._saveChanges);
-		this._cancelButton.addEventListener("click", this._close);
-		this.container.addEventListener("keydown", this._whenKeyPressed);
 		this._themeSelect.addEventListener("change", this._previewTheme);
 		//this._useColorFomula.addEventListener("change", this._whenColorFormula);
-	}
-
-
-
-
-	/*private _close = (): void => { // theme events begin
-		if (this.lastTheme != null) {
-			ColorConfig.setTheme(this.lastTheme);
-		} else {
-			ColorConfig.setTheme("dark classic");
-		}
-		this._doc.undo();
-	} */
-
-	private _whenKeyPressed = (event: KeyboardEvent): void => {
-		if ((<Element>event.target).tagName != "BUTTON" && event.keyCode == 13) { // Enter key
-			this._saveChanges();
-		}
-	}
-
-	private _saveChanges = (): void => {
-		window.localStorage.setItem("colorTheme", this._themeSelect.value);
-		this._doc.prompt = null;
-		this._doc.prefs.colorTheme = this._themeSelect.value;
-		this._doc.undo();
 	}
 
 	private _previewTheme = (): void => {
@@ -241,22 +192,59 @@ export class ThemePrompt implements Prompt {
 			CustomThemeBases.setCursor(localCursor);
 		}
 		this._doc.notifier.changed();	
+	}
+} 
 
+export class ThemePrompt implements Prompt {
+
+	public readonly themeData:ThemeElement = new ThemeElement(this._doc);
+
+	public readonly _cancelButton: HTMLButtonElement = button({ class: "cancelButton" });
+	public readonly _okayButton: HTMLButtonElement = button({ class: "okayButton", style: "width:45%;" }, "Okay");
+
+	public readonly container: HTMLDivElement = div({ class: "prompt noSelection",  id: "themeContainerPrompt", style: "width: 220px;" },
+		div({class:"promptTitle"}, h2({class:"themeExt",style:"text-align: inherit;"}, ""), h2({class:"themeTitle",style:"margin-bottom: 0.5em;"},"Set Theme")),
+		div({ style: "display: flex; flex-direction: row; align-items: center; height: 2em; justify-content: flex-end;" },
+			div({ class: "selectContainer", style: "width: 100%;" }, this.themeData._themeSelect),
+		),
+		div({ style: "display: flex; flex-direction: row-reverse; justify-content: space-between;" },
+			this._okayButton,
+		),
+		this._cancelButton,
+	);
+
+	constructor(private _doc: SongDocument) {
+		this._okayButton.addEventListener("click", this._saveChanges);
+		this._cancelButton.addEventListener("click", this._close);
+		this.container.addEventListener("keydown", this._whenKeyPressed);
+	}
+
+	private _whenKeyPressed = (event: KeyboardEvent): void => {
+		if ((<Element>event.target).tagName != "BUTTON" && event.keyCode == 13) { // Enter key
+			this._saveChanges();
+		}
+	}
+
+	private _saveChanges = (): void => {
+		this._doc.prompt = null;
+		this._doc.prefs.colorTheme = this.themeData._themeSelect.value;
+		this._doc.undo();
 	}
 
 	private _close = (): void => { 
-			if (this.lastTheme != null) {
-				ColorConfig.setTheme(this.lastTheme);
-			} else {
-				ColorConfig.setTheme("AbyssBox Classic");
+		if (this.themeData.lastTheme == this.themeData._themeSelect.value) {
+				if (this.themeData.lastTheme != null) {
+					ColorConfig.setTheme(this.themeData.lastTheme);
+				} else {
+					ColorConfig.setTheme("AbyssBox Classic");
+				}
 			}
 			this._doc.undo();
-		
 	}
 	public cleanUp = (): void => {
 		this._okayButton.removeEventListener("click", this._close);
 		this._cancelButton.removeEventListener("click", this._close);
 		// this.container.removeEventListener("keydown", this._whenKeyPressed);
-
 	}
-} 
+
+}

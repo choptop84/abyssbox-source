@@ -47,7 +47,7 @@ import { ThemePrompt } from "./ThemePrompt";
 import { CustomPrompt } from "./CustomPrompt";
 import { PresetPrompt, /*setPresets*/ } from "./PresetPrompt";
 import { TipPrompt } from "./TipPrompt";
-import { ChangeTempo, ChangeKeyOctave, ChangeChorus, ChangeEchoDelay, ChangeEchoSustain, ChangeReverb, ChangeVolume, ChangePan, ChangePatternSelection, ChangePatternsPerChannel, ChangePatternNumbers, ChangeSupersawDynamism, ChangeSupersawSpread, ChangeSupersawShape, ChangePulseWidth, ChangeFeedbackAmplitude, ChangeOperatorAmplitude, ChangeOperatorFrequency, ChangeDrumsetEnvelope, ChangePasteInstrument, ChangePreset, pickRandomPresetValue, ChangeRandomGeneratedInstrument, ChangeEQFilterType, ChangeNoteFilterType, ChangeEQFilterSimpleCut, ChangeEQFilterSimplePeak, ChangeNoteFilterSimpleCut, ChangeNoteFilterSimplePeak, ChangeScale, ChangeDetectKey, ChangeKey, ChangeRhythm, ChangeFeedbackType, ChangeAlgorithm, ChangeChipWave, ChangeRMChipWave, ChangeNoiseWave, ChangeTransition, ChangeToggleEffects, ChangeVibrato, ChangeUnison, ChangeChord, ChangeSong, ChangePitchShift, ChangeDetune, ChangeDistortion, ChangeStringSustain, ChangeBitcrusherFreq, ChangeBitcrusherQuantization, ChangeAddEnvelope, ChangeEnvelopeSpeed, ChangeDiscreteEnvelope, ChangeAddChannelInstrument, ChangeRemoveChannelInstrument, ChangeCustomWave, ChangeOperatorWaveform, ChangeOperatorPulseWidth, ChangeSongTitle, ChangeVibratoDepth, ChangeVibratoSpeed, ChangeVibratoDelay, ChangeVibratoType, ChangePanDelay, ChangeArpeggioSpeed, ChangeFastTwoNoteArp, ChangeClicklessTransition, ChangeAliasing, ChangeSetPatternInstruments, ChangeHoldingModRecording, ChangeChipWavePlayBackwards, ChangeChipWaveStartOffset, ChangeChipWaveLoopEnd, ChangeChipWaveLoopStart, ChangeChipWaveLoopMode, ChangeChipWaveUseAdvancedLoopControls, ChangeDecimalOffset, ChangeUnisonVoices, ChangeUnisonSpread, ChangeUnisonOffset, ChangeUnisonExpression, ChangeUnisonSign, ChangeUnisonBuzzing, Change6OpFeedbackType, Change6OpAlgorithm, ChangeCustomAlgorythmorFeedback, ChangeRingMod, ChangeRingModHz, ChangeRingModPulseWidth, ChangePhaserMix, ChangePhaserFreq, ChangePhaserFeedback, ChangePhaserStages, ChangeUpperLimit, ChangeLowerLimit, ChangeSlideSpeed, ChangeStrumSpeed, ChangeRmHzOffset, ChangeInvertWave, ChangeGranular, ChangeGrainSize, ChangeGrainAmounts, ChangeGrainRange, ChangeInstrumentsFlags, ChangeReverbDry, ChangeReverbWet, } from "./changes";
+import { ChangeTempo, ChangeKeyOctave, ChangeChorus, ChangeEchoDelay, ChangeEchoSustain, ChangeReverb, ChangeVolume, ChangePan, ChangePatternSelection, ChangePatternsPerChannel, ChangePatternNumbers, ChangeSupersawDynamism, ChangeSupersawSpread, ChangeSupersawShape, ChangePulseWidth, ChangeFeedbackAmplitude, ChangeOperatorAmplitude, ChangeOperatorFrequency, ChangeDrumsetEnvelope, ChangePasteInstrument, ChangePreset, pickRandomPresetValue, ChangeRandomGeneratedInstrument, ChangeEQFilterType, ChangeNoteFilterType, ChangeEQFilterSimpleCut, ChangeEQFilterSimplePeak, ChangeNoteFilterSimpleCut, ChangeNoteFilterSimplePeak, ChangeScale, ChangeDetectKey, ChangeKey, ChangeRhythm, ChangeFeedbackType, ChangeAlgorithm, ChangeChipWave, ChangeRMChipWave, ChangeNoiseWave, ChangeTransition, ChangeToggleEffects, ChangeVibrato, ChangeUnison, ChangeChord, ChangeSong, ChangePitchShift, ChangeDetune, ChangeDistortion, ChangeStringSustain, ChangeBitcrusherFreq, ChangeBitcrusherQuantization, ChangeAddEnvelope, ChangeEnvelopeSpeed, ChangeDiscreteEnvelope, ChangeAddChannelInstrument, ChangeRemoveChannelInstrument, ChangeCustomWave, ChangeOperatorWaveform, ChangeOperatorPulseWidth, ChangeSongTitle, ChangeVibratoDepth, ChangeVibratoSpeed, ChangeVibratoDelay, ChangeVibratoType, ChangePanDelay, ChangeArpeggioSpeed, ChangeFastTwoNoteArp, ChangeClicklessTransition, ChangeAliasing, ChangeSetPatternInstruments, ChangeHoldingModRecording, ChangeChipWavePlayBackwards, ChangeChipWaveStartOffset, ChangeChipWaveLoopEnd, ChangeChipWaveLoopStart, ChangeChipWaveLoopMode, ChangeChipWaveUseAdvancedLoopControls, ChangeDecimalOffset, ChangeUnisonVoices, ChangeUnisonSpread, ChangeUnisonOffset, ChangeUnisonExpression, ChangeUnisonSign, ChangeUnisonBuzzing, Change6OpFeedbackType, Change6OpAlgorithm, ChangeCustomAlgorythmorFeedback, ChangeRingMod, ChangeRingModHz, ChangeRingModPulseWidth, ChangePhaserMix, ChangePhaserFreq, ChangePhaserFeedback, ChangePhaserStages, ChangeUpperLimit, ChangeLowerLimit, ChangeSlideSpeed, ChangeStrumSpeed, ChangeRmHzOffset, ChangeInvertWave, ChangeGranular, ChangeGrainSize, ChangeGrainAmounts, ChangeGrainRange, ChangeInstrumentsFlags, ChangeReverbDry, ChangeReverbWet, ChangeChannelName, } from "./changes";
 
 import { TrackEditor } from "./TrackEditor";
 import {oscilascopeCanvas} from "../global/Oscilascope";
@@ -56,6 +56,8 @@ import { SampleLoadingStatusPrompt } from "./SampleLoadingStatusPrompt";
 import { AddSamplesPrompt } from "./AddSamplesPrompt";
 import { ShortenerConfigPrompt } from "./ShortenerConfigPrompt";
 import { FontPrompt } from "./CustomFontPrompt";
+import { PreferencesPrompt } from "./PreferencesPrompt";
+import { Layout } from "./Layout";
 
 import { TutorialPrompt } from "./TutorialPrompt";
 import { SongDetailsPrompt } from "./SongDetailsPrompt";
@@ -826,6 +828,9 @@ export class SongEditor {
         option({ value: "songTheme" }, "> Set Theme For Song"),
         option({ value: "presetsPrompt" }, "> Select Presets"),
     );
+
+    private readonly _optionsButton: HTMLButtonElement = button({ id: "prefButton", style: "min-width: 26px; flex: 1;", class: "preferencesButton", type: "button", onclick: () => this._openPrompt("preferences")} );
+
     private readonly _optionsMenu: HTMLSelectElement = select({ style: "width: 100%;" }, // ctrl+f for: preferences stuff
         option({ selected: true, disabled: true, hidden: false }, "Preferences"), // todo: "hidden" should be true but looks wrong on mac chrome, adds checkmark next to first visible option even though it's not selected. :(
             optgroup({ label: "Technical" },
@@ -838,6 +843,7 @@ export class SongEditor {
             option({ value: "enableChannelMuting" }, "Enable Channel Muting"),
             option({ value: "instrumentCopyPaste" }, "Enable Copy/Paste Buttons"),
             option({ value: "instrumentImportExport" }, "Enable Import/Export Buttons"),
+            option({ value: "instrumentButtonsAtTop" }, "Display instrument buttons at top"),
             option({ value: "displayBrowserUrl" }, "Enable Song Data in URL"),
             option({ value: "closePromptByClickoff" }, "Close prompts on click off"),
             option({ value: "oldMobileLayout" }, "Use the Old mobile layout (Reload)"),
@@ -862,6 +868,7 @@ export class SongEditor {
             option({ value: "oldModNotes" }, 'Use Old Mod Notes'),
             option({ value: "newEffectMenu" }, "Collapsable Effects"),
             option({ value: "selectionCounter" }, 'Selection Counter'),
+            option({ value: "preferencesButton" }, 'Enable Preferences Prompt'),
             option({ value: "layout" }, "> Set Layout"),
             option({ value: "colorTheme" }, "> Set Theme"),
             option({ value: "customFont" }, "> Set Font"),
@@ -1530,13 +1537,12 @@ export class SongEditor {
             this._instrumentImportButton,
         ),
     );
-    private readonly _instrumentSettingsTextRow: HTMLDivElement = div({ id: "instrumentSettingsText", style: `padding: 3px 0; max-width: 15em; text-align: center; color: ${ColorConfig.secondaryText};` },
-        "Instrument Settings"
-    );
+    private readonly _instrumentSettingsInputBox: InputBox = new InputBox(
+        input({ maxlength: "15", id: "instrumentSettingsText", type:"text", placeholder:"Instrument Settings", style: `padding: 3px 0; max-width: 15em; text-align: center; color: ${ColorConfig.secondaryText};` 
+        },), this._doc, (oldValue: string, newValue: string) => new ChangeChannelName(this._doc, oldValue, newValue, this._doc.channel));
 
-    private readonly _modulatorTextRow: HTMLDivElement = div({ id: "modulatorSettingsText", style: `padding: 3px 0; max-width: 15em; text-align: center; color: ${ColorConfig.secondaryText};` },
-        "Modulator Settings"
-    );
+    private readonly _instrumentSettingsInputContainer: HTMLDivElement = div({}, this._instrumentSettingsInputBox.input);
+
     private readonly _instrumentTypeSelectRow: HTMLDivElement = div({ class: "selectRow", id: "typeSelectRow" },
         span({ class: "tip", onclick: () => this._openPrompt("instrumentType") }, "Type:"),
         div(
@@ -1564,7 +1570,6 @@ export class SongEditor {
     } 
 
     private readonly _instrumentSettingsGroup: HTMLDivElement = div({ class: "editor-controls" },
-        this._instrumentSettingsTextRow,
         this._instOptionsDiv,
         this._instrumentsButtonRow,
         // these could've been put into _instrumentSettingsGroup as well but I decided not to
@@ -1646,9 +1651,12 @@ export class SongEditor {
         div({ class: "selectContainer menu edit" },
             this._editMenu,
         ),
-        div({ class: "selectContainer menu preferences" },
-            this._optionsMenu,
-        ),
+        div({style: "display: flex; flex-direction: row; gap: 3px; "},
+            div({ id:"prefDropdown", class: "selectContainer menu preferences", style: "flex: 99;"},
+                this._optionsMenu,
+            ),
+            this._optionsButton
+        )
     );
 
     private readonly _notifierPopup: HTMLDivElement = div({
@@ -1717,6 +1725,7 @@ export class SongEditor {
     private readonly _songDetailsButton: HTMLButtonElement = button({class:"details-button"});
 
     private readonly _instrumentSettingsArea: HTMLDivElement = div({ class: "instrument-settings-area" },
+        this._instrumentSettingsInputContainer,
         this._instrumentSettingsGroup,
         this._modulatorGroup);
         // comment for ctrl+f mobile stuffs
@@ -2534,6 +2543,14 @@ export class SongEditor {
             this._promptContainer.style.display = "none";
             this._promptContainerBG.style.display = "none";
             this._promptContainer.removeChild(this.prompt.container);
+            if (this.prompt instanceof PreferencesPrompt) {
+                // revert unsaved preferences
+                this._doc.prefs.reload();
+                Layout.setLayout(this._doc.prefs.layout);
+                ColorConfig.setTheme(this._doc.prefs.colorTheme);
+                // update UI to reflect preferences
+                this.whenUpdated();
+            }
             this.prompt.cleanUp();
             this.prompt = null;
             this.refocusStage();
@@ -2646,6 +2663,9 @@ export class SongEditor {
                     break;
                 case "presetsPrompt":
                     this.prompt = new PresetPrompt(this._doc);
+                    break;
+                case "preferences":
+                    this.prompt = new PreferencesPrompt(this._doc);
                     break;
                 default:
                     this.prompt = new TipPrompt(this._doc, promptName);
@@ -3141,6 +3161,7 @@ export class SongEditor {
             (prefs.enableChannelMuting ? textOnIcon : textOffIcon) + "Enable Channel Muting",
             (prefs.instrumentCopyPaste ? textOnIcon : textOffIcon) + "Enable Copy/Paste Buttons",
             (prefs.instrumentImportExport ? textOnIcon : textOffIcon) + "Enable Import/Export Buttons",
+            (prefs.instrumentButtonsAtTop ? textOnIcon : textOffIcon) + "Display instrument buttons at top",
             (prefs.displayBrowserUrl ? textOnIcon : textOffIcon) + "Enable Song Data in URL",
             (prefs.closePromptByClickoff ? textOnIcon : textOffIcon) + "Close Prompts on Click Off",
             (prefs.oldMobileLayout ? textOnIcon : textOffIcon) + "Use the Old mobile layout (Reload)",
@@ -3164,6 +3185,7 @@ export class SongEditor {
             (prefs.oldModNotes ? textOnIcon : textOffIcon) + "Use Old Mod Notes",
             (prefs.newEffectMenu ? textOnIcon : textOffIcon) + "Collapsable Effects",
             (prefs.selectionCounter ? textOnIcon : textOffIcon) + "Selection Counter",
+            (prefs.preferencesButton ? textOnIcon : textOffIcon) + "Enable Preferences Button",
             "> Set Layout",
             "> Set Theme",
             "> Set Font",
@@ -3188,6 +3210,7 @@ export class SongEditor {
 
     // MARK: renderChannelData
     // Gonna make notes of where some code is so then its easy to determine which sections could be optimized
+    prevChannel = -1;
     renderChannelData = (prefs: Preferences, instrumentIndex: number, instrument: Instrument, colors: ChannelColors, channel: Channel): void => {
         if (!this._doc.song.getChannelIsMod(this._doc.channel)) {
 
@@ -3196,17 +3219,25 @@ export class SongEditor {
 
             this._instrumentSettingsGroup.style.color = ColorConfig.getChannelColor(this._doc.song, this._doc.channel).primaryNote;
 
+            if (this.prevChannel != this._doc.channel) {
+                this._instrumentSettingsInputBox.input.placeholder = "Instrument Settings";
+                this.prevChannel = this._doc.channel;
+            }
+
             // MARK: Pitch/Noise Channel
             this._customInstrumentSettingsGroup.style.display = "";
             this._instrumentVolumeSliderRow.style.display = "";
             this._instrumentTypeSelectRow.style.setProperty("display", "");
-            this._instrumentSettingsGroup.insertBefore(this._instrumentExportGroup, this._instrumentSettingsGroup.firstChild);
-            this._instrumentSettingsGroup.insertBefore(this._instrumentCopyGroup, this._instrumentSettingsGroup.firstChild);
+
+            if (prefs.instrumentButtonsAtTop) {
+                this._instrumentSettingsGroup.insertBefore(this._instrumentExportGroup, this._instrumentSettingsGroup.firstChild);
+                this._instrumentSettingsGroup.insertBefore(this._instrumentCopyGroup, this._instrumentSettingsGroup.firstChild);
+            } else {
+                this._instrumentSettingsGroup.appendChild(this._instrumentCopyGroup);
+                this._instrumentSettingsGroup.appendChild(this._instrumentExportGroup);
+            }
             this._instrumentSettingsGroup.insertBefore(this._instrumentsButtonRow, this._instrumentSettingsGroup.firstChild);
-            this._instrumentSettingsGroup.insertBefore(this._instrumentSettingsTextRow, this._instrumentSettingsGroup.firstChild);
-
-            this._instrumentSettingsTextRow.textContent = this._doc.song.channels[this._doc.channel].name == "" ? "Instrument Settings" : this._doc.song.channels[this._doc.channel].name;
-
+            
             // Check if current viewed pattern on channel is used anywhere
             // + Check if current instrument on channel is used anywhere
             // + Check if a mod targets this
@@ -3658,16 +3689,25 @@ export class SongEditor {
             this._instrumentTypeSelectRow.style.setProperty("display", "none");
             this._instrumentSettingsGroup.style.color = ColorConfig.getChannelColor(this._doc.song, this._doc.channel).primaryNote;
 
+            if (this.prevChannel != this._doc.channel) {
+                this._instrumentSettingsInputBox.input.placeholder = "Modulator Settings";
+                this.prevChannel = this._doc.channel;
+            }
+
             this._usageCheck(this._doc.channel, instrumentIndex);
 
             this._pitchedPresetSelect.style.display = "none";
             this._drumPresetSelect.style.display = "none";
             $("#pitchPresetSelect").parent().hide();
             $("#drumPresetSelect").parent().hide();
-            this._modulatorGroup.insertBefore(this._instrumentExportGroup, this._modulatorGroup.firstChild);
-            this._modulatorGroup.insertBefore(this._instrumentCopyGroup, this._modulatorGroup.firstChild);
+            if (prefs.instrumentButtonsAtTop) {
+                this._modulatorGroup.insertBefore(this._instrumentExportGroup, this._modulatorGroup.firstChild);
+                this._modulatorGroup.insertBefore(this._instrumentCopyGroup, this._modulatorGroup.firstChild);
+            } else {
+                this._modulatorGroup.appendChild(this._instrumentCopyGroup);
+                this._modulatorGroup.appendChild(this._instrumentExportGroup);
+            }
             this._modulatorGroup.insertBefore(this._instrumentsButtonRow, this._modulatorGroup.firstChild);
-            this._modulatorGroup.insertBefore(this._modulatorTextRow, this._modulatorGroup.firstChild);
 
             // MARK: Add mod options
             for (let mod: number = 0; mod < Config.modCount; mod++) {
@@ -4210,6 +4250,18 @@ export class SongEditor {
         }
 
         this._piano.container.style.display = prefs.showLetters ? "" : "none";
+        if (this.prompt instanceof PreferencesPrompt) {
+            this._piano.forceRender();
+            if (this._doc.prefs.frostedGlassBackground == true) {
+                this._promptContainerBG.style.backgroundColor = "rgba(0,0,0, 0)"; 
+                this._promptContainerBG.style.backdropFilter = "brightness(0.9) blur(14px)"; 
+                this._promptContainerBG.style.opacity = "1";
+            } else {
+                this._promptContainerBG.style.backgroundColor = "var(--editor-background)"; 
+                this._promptContainerBG.style.backdropFilter = ""; 
+                this._promptContainerBG.style.opacity = "0.5"; 
+            }
+        }
         this._octaveScrollBar.container.style.display = prefs.showScrollBar ? "" : "none";
         this._barScrollBar.container.style.display = this._doc.song.barCount > this._doc.trackVisibleBars ? "" : "none";
         this._volumeBarBox.style.display = prefs.displayVolumeBar ? "" : "none";
@@ -4218,6 +4270,13 @@ export class SongEditor {
         this._sampleLoadingStatusContainer.style.display = prefs.showSampleLoadingStatus ? "" : "none";
         this._instrumentCopyGroup.style.display = prefs.instrumentCopyPaste ? "" : "none";
         this._instrumentExportGroup.style.display = prefs.instrumentImportExport ? "" : "none";
+
+        let _prefDropdown = document.getElementById('prefDropdown');
+
+        this._optionsButton.style.display = prefs.preferencesButton ? "" : "none";
+        if (_prefDropdown) _prefDropdown.style.display = prefs.preferencesDropdown ? "" : "none";
+        this._optionsButton.setAttribute('class', prefs.preferencesDropdown ? "preferencesButton" : "menu preferences");
+        this._optionsButton.innerHTML = prefs.preferencesDropdown ? "" : "Preferences...";
         if (document.getElementById('text-content'))
             document.getElementById('text-content')!.style.display = prefs.showDescription ? "" : "none";
 
@@ -4257,6 +4316,7 @@ export class SongEditor {
         this._tempoSlider.updateValue(Math.max(0, Math.round(this._doc.song.tempo)));
         this._tempoStepper.value = Math.round(this._doc.song.tempo).toString();
         this._songTitleInputBox.updateValue(this._doc.song.title);
+        this._instrumentSettingsInputBox.updateValue(this._doc.song.channels[this._doc.channel].name);
         if (this._doc.synth.isFilterModActive(false, 0, 0, true)) {
             this._songEqFilterEditor.render(true, this._ctrlHeld || this._shiftHeld);
         } else {
@@ -4670,7 +4730,7 @@ export class SongEditor {
         }
 
         // Defer to actively editing song title, channel name, or mod label
-        if (document.activeElement == this._songTitleInputBox.input || this._patternEditor.editingModLabel || document.activeElement == this._muteEditor._channelNameInput.input) {
+        if (document.activeElement == this._songTitleInputBox.input || document.activeElement == this._instrumentSettingsInputBox.input || this._patternEditor.editingModLabel || document.activeElement == this._muteEditor._channelNameInput.input) {
             // Enter/esc returns focus to form
             if (event.keyCode == 13 || event.keyCode == 27) {
                 this.mainLayer.focus();
@@ -4798,6 +4858,15 @@ export class SongEditor {
                 } else {
                     if (needControlForShortcuts == (event.ctrlKey || event.metaKey)) {
                         this._openPrompt("songRecovery");
+                    }
+                }
+                event.preventDefault();
+                break;
+            case 188: // ,
+                if (canPlayNotes) break;
+                if (needControlForShortcuts == (event.ctrlKey || event.metaKey)) {
+                    if (event.shiftKey) {
+                        this._openPrompt("preferences");
                     }
                 }
                 event.preventDefault();
@@ -6290,6 +6359,9 @@ export class SongEditor {
             case "selectionCounter":
                 this._doc.prefs.selectionCounter = !this._doc.prefs.selectionCounter;
                 break;    
+            case "preferencesButton":
+                this._doc.prefs.preferencesButton = !this._doc.prefs.preferencesButton;
+                break;    
             case "layout":
                 this._openPrompt("layout");
                 break;
@@ -6328,6 +6400,9 @@ export class SongEditor {
                 break;
             case "instrumentImportExport":
                 this._doc.prefs.instrumentImportExport = !this._doc.prefs.instrumentImportExport;
+                break;
+            case "instrumentButtonsAtTop":
+                this._doc.prefs.instrumentButtonsAtTop = !this._doc.prefs.instrumentButtonsAtTop;
                 break;
             case "frostedGlassBackground":
                 this._doc.prefs.frostedGlassBackground = !this._doc.prefs.frostedGlassBackground;

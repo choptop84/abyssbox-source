@@ -15,11 +15,13 @@ export class Preferences {
 	public enableChannelMuting: boolean;
 	public instrumentCopyPaste: boolean;
 	public instrumentImportExport: boolean;
+	public instrumentButtonsAtTop: boolean;
 	public displayBrowserUrl: boolean;
 	public closePromptByClickoff: boolean;
 	public oldMobileLayout: boolean;
 	public instrumentSettingsSimplifier: boolean;
 	public promptSongDetails: boolean;
+	public removeWhitespace: boolean;
 	
 	// Appearance
 	public showThird: boolean;
@@ -37,6 +39,8 @@ export class Preferences {
 	public displayShortcutButtons: boolean;
 	public oldModNotes: boolean;
 	public newEffectMenu: boolean;
+	public preferencesButton: boolean;
+	public preferencesDropdown: boolean;
 	public selectionCounter: boolean;
 	public layout: string;
 	public colorTheme: string;
@@ -92,6 +96,7 @@ export class Preferences {
 		this.displayVolumeBar = window.localStorage.getItem("displayVolumeBar") == "true";
 		this.instrumentCopyPaste = window.localStorage.getItem("instrumentCopyPaste") == "true";
 		this.instrumentImportExport = window.localStorage.getItem("instrumentImportExport") == "true";
+		this.instrumentButtonsAtTop = window.localStorage.getItem("instrumentButtonsAtTop") == "true";
 		this.enableChannelMuting = window.localStorage.getItem("enableChannelMuting") == "true";
 		this.displayBrowserUrl = window.localStorage.getItem("displayBrowserUrl") != "false";
 		this.pressControlForShortcuts = window.localStorage.getItem("pressControlForShortcuts") == "true";
@@ -115,6 +120,9 @@ export class Preferences {
 		this.selectionCounter = window.localStorage.getItem("selectionCounter") != "false";
 		this.promptSongDetails = window.localStorage.getItem("promptSongDetails") != "false";
 		this.newEffectMenu = window.localStorage.getItem("newEffectMenu") == "true";
+		this.removeWhitespace = window.localStorage.getItem("removeWhitespace") != "false";
+		this.preferencesButton = window.localStorage.getItem("prefsButton") != "false";
+		this.preferencesDropdown = window.localStorage.getItem("prefsDropdown") != "false";
 
 		// other stuff
 		this.keyboardLayout = window.localStorage.getItem("keyboardLayout") || "wickiHayden";
@@ -170,6 +178,7 @@ export class Preferences {
 		window.localStorage.setItem("enableChannelMuting", this.enableChannelMuting ? "true" : "false");
 		window.localStorage.setItem("instrumentCopyPaste", this.instrumentCopyPaste ? "true" : "false");
 		window.localStorage.setItem("instrumentImportExport", this.instrumentImportExport ? "true" : "false");
+		window.localStorage.setItem("instrumentButtonsAtTop", this.instrumentButtonsAtTop ? "true" : "false");
 		window.localStorage.setItem("displayBrowserUrl", this.displayBrowserUrl ? "true" : "false");
 		window.localStorage.setItem("pressControlForShortcuts", this.pressControlForShortcuts ? "true" : "false");
 		window.localStorage.setItem("enableMidi", this.enableMidi ? "true" : "false");
@@ -208,5 +217,8 @@ export class Preferences {
 		window.localStorage.setItem("oldMobileLayout", this.oldMobileLayout ? "true" : "false");
 		window.localStorage.setItem("oldModNotes", this.oldModNotes ? "true" : "false");
 		window.localStorage.setItem("instrumentSettingsSimplifier", this.instrumentSettingsSimplifier ? "true" : "false");
+		window.localStorage.setItem("removeWhitespace", this.removeWhitespace ? "true" : "false");
+		window.localStorage.setItem("prefsDropdown", this.preferencesDropdown ? "true" : "false");
+		window.localStorage.setItem("prefsButton", this.preferencesButton ? "true" : "false");
 	}
 }
