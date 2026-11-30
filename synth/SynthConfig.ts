@@ -655,12 +655,12 @@ export function loadBuiltInSamples(set: number): void {
                 { name: "paandorasbeta sonor ride", expression: 1.0, isSampled: true, isPercussion: true, extraSampleDetune: -46 }
             ],
             associatedScripts: [
-                "samples.js",
-                "samples2.js",
-                "samples3.js",
-                "drumsamples.js",
-                "wario_samples.js",
-                "kirby_samples.js"
+                `${ location.pathname.includes("player") ? "." : ""}./samples/samples.js`,
+                `${ location.pathname.includes("player") ? "." : ""}./samples/samples2.js`,
+                `${ location.pathname.includes("player") ? "." : ""}./samples/samples3.js`,
+                `${ location.pathname.includes("player") ? "." : ""}./samples/drumsamples.js`,
+                `${ location.pathname.includes("player") ? "." : ""}./samples/wario_samples.js`,
+                `${ location.pathname.includes("player") ? "." : ""}./samples/kirby_samples.js`
             ],
             getSampleArrays: () => [
                 centerWave(kicksample),
@@ -743,7 +743,7 @@ export function loadBuiltInSamples(set: number): void {
                 { name: "mcwoodclick1", expression: 4.0, isSampled: true, isPercussion: true, extraSampleDetune: 0 },
                 { name: "acoustic snare", expression: 4.0, isSampled: true, isPercussion: true, extraSampleDetune: 0 }
             ],
-            associatedScripts: ["nintaribox_samples.js"],
+            associatedScripts: [`${ location.pathname.includes("player") ? "." : ""}./samples/nintaribox_samples.js`],
             getSampleArrays: () => [
                 centerWave(chronoperc1finalsample),
                 centerWave(synthkickfmsample),
@@ -766,7 +766,7 @@ export function loadBuiltInSamples(set: number): void {
                 { name: "swan", expression: 1, isSampled: true, isPercussion: false, extraSampleDetune: 1 },
                 { name: "face", expression: 1, isSampled: true, isPercussion: false, extraSampleDetune: -12 }
             ],
-            associatedScripts: ["mario_paintbox_samples.js"],
+            associatedScripts: [`${ location.pathname.includes("player") ? "." : ""}./samples/mario_paintbox_samples.js`],
             getSampleArrays: () => [
                 centerWave(catpaintboxsample),
                 centerWave(gameboypaintboxsample),
