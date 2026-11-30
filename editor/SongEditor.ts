@@ -4343,7 +4343,6 @@ export class SongEditor {
         }
 
         setSelectedValue(this._rhythmSelect, this._doc.song.rhythm);
-
         this.renderChannelData(prefs, instrumentIndex, instrument, colors, channel);
 
         this._instrumentSettingsGroup.style.color = colors.primaryNote;

@@ -3,6 +3,7 @@
 import { BeepBoxOption, DictionaryArray, toNameMap, Config } from "../synth/SynthConfig";
 import { Song } from "../synth/synth";
 import { HTML } from "imperative-html/dist/esm/elements-strict";
+import { SongEditor } from './SongEditor';
 
 export interface ChannelColors extends BeepBoxOption {
     readonly secondaryChannel: string;
@@ -39,24 +40,24 @@ export class ColorConfig {
 		}
     }
 
-    public static readonly pageMargin: string = "var(--page-margin)";
-    public static readonly editorBackground: string = "var(--editor-background)";
-    public static readonly hoverPreview: string = "var(--hover-preview)";
-    public static readonly playhead: string = "var(--playhead)";
-    public static readonly primaryText: string = "var(--primary-text)";
-    public static readonly secondaryText: string = "var(--secondary-text)";
-    public static readonly invertedText: string = "var(--inverted-text)";
-    public static readonly textSelection: string = "var(--text-selection)";
-    public static readonly boxSelectionFill: string = "var(--box-selection-fill)";
-    public static readonly loopAccent: string = "var(--loop-accent)";
+    public static readonly pageMargin: string = "var(--page-margin, black)";
+    public static readonly editorBackground: string = "var(--editor-background, black)";
+    public static readonly hoverPreview: string = "var(--hover-preview, white)";
+    public static readonly playhead: string = "var(--playhead, white)";
+    public static readonly primaryText: string = "var(--primary-text, white)";
+    public static readonly secondaryText: string = "var(--secondary-text, #999)";
+    public static readonly invertedText: string = "var(--inverted-text, black)";
+    public static readonly textSelection: string = "var(--text-selection, rgba(119,68,255,0.99))";
+    public static readonly boxSelectionFill: string = "var(--box-selection-fill, rgba(255,255,255,0.2))";
+    public static readonly loopAccent: string = "var(--loop-accent, #74f)";
     public static readonly sampleFailed: string = "var(--sample-failed, #f00)";
-    public static readonly linkAccent: string = "var(--link-accent)";
-    public static readonly uiWidgetBackground: string = "var(--ui-widget-background)";
-    public static readonly uiWidgetFocus: string = "var(--ui-widget-focus)";
-    public static readonly pitchBackground: string = "var(--pitch-background)";
-    public static readonly tonic: string = "var(--tonic)";
-    public static readonly fifthNote: string = "var(--fifth-note)";
-	public static readonly thirdNote: string = "var(--third-note)";
+    public static readonly linkAccent: string = "var(--link-accent, #98f)";
+    public static readonly uiWidgetBackground: string = "var(--ui-widget-background, #444)";
+    public static readonly uiWidgetFocus: string = "var(--ui-widget-focus, #777)";
+    public static readonly pitchBackground: string = "var(--pitch-background, #444)";
+    public static readonly tonic: string = "var(--tonic, #864)";
+    public static readonly fifthNote: string = "var(--fifth-note, #468)";
+	public static readonly thirdNote: string = "var(--third-note, #486)";
 
 	public static readonly dimmedArea: string = "var(--dimmed-area, var(--editor-background))";
 
@@ -72,10 +73,10 @@ export class ColorConfig {
 	public static readonly pitch10Background: string = "var(--pitch10-background)";
 	public static readonly pitch11Background: string = "var(--pitch11-background)";
 
-    public static readonly whitePianoKey: string = "var(--white-piano-key)";
-    public static readonly blackPianoKey: string = "var(--black-piano-key)";
-    public static readonly whitePianoKeyText: string = "var(--white-piano-key-text)";
-    public static readonly blackPianoKeyText: string = "var(--black-piano-key-text)";
+    public static readonly whitePianoKey: string = "var(--white-piano-key, #bbb)";
+    public static readonly blackPianoKey: string = "var(--black-piano-key, #444)";
+    public static readonly whitePianoKeyText: string = "var(--white-piano-key-text, #131200)";
+    public static readonly blackPianoKeyText: string = "var(--black-piano-key-text, #fff)";
 	// public static readonly oscilloscopeLineL: string = "var(--oscilloscope-line-L)";
 	// public static readonly oscilloscopeLineR: string = "var(--oscilloscope-line-R)";
 	// modTitle can stay uncommented until it's used somwhere that's not index.html
@@ -686,11 +687,16 @@ export class ColorConfig {
 
     public static async setTheme(name: string): Promise<void> {
 		const themeJson = await ColorConfig.getThemeJson();
-		let theme: string = themeJson[name];
-		console.log(theme[0]);
-		if (theme == undefined) theme = themeJson["AbyssBox Classic"];
+        let theme: string = "Ab08.css";
+        for(var i = 0; i < Object.keys(themeJson).length; i++) {
+            if (themeJson[Object.keys(themeJson)[i]][name] != undefined) {
+                theme = themeJson[Object.keys(themeJson)[i]][name][0];
+            }
+        }
+		
+		if (theme == undefined) theme = themeJson["AbyssBox Themes"]["AbyssBox 0.8"][0];
 
-		const themeCss = await ColorConfig.getThemeData(theme[0]);
+		const themeCss = await ColorConfig.getThemeData(theme);
 
 		this._styleElement.textContent = themeCss;
 		this.currentSetTheme = name;

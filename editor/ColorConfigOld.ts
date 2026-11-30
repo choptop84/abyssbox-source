@@ -16,6 +16,7 @@ export class ColorConfig {
 	public static usesColorFormula: boolean = false;
 	public static usesPianoScheme: boolean = false;
 	public static currentSetTheme: string = "AbyssBox Classic";
+	//#region 
     public static readonly themes: { [name: string]: string } = {
   "AbyssBox Competitive": `
 			:root { 		
@@ -20482,6 +20483,8 @@ export class ColorConfig {
 				
 			}`}`,
     };
+
+//#endregion
 
     public static readonly pageMargin: string = "var(--page-margin)";
     public static readonly editorBackground: string = "var(--editor-background)";

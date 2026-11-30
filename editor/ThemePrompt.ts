@@ -186,28 +186,17 @@ export class ThemeElement {
 
 	private async generateThemeList() {
 		const themeJson = await this.getThemeJson();
-		let optList:Array<String> = [];
 		for(var i = 0; i < Object.keys(themeJson).length; i++) { 
-			let curVar = themeJson[Object.keys(themeJson)[i]];
-			if (!optList.includes(curVar[1])) {
-				console.log("optList: "+optList);
-				console.log("curVar: "+ curVar[1]);
-				optList.push(curVar[1]);
+			let curVar = Object.keys(themeJson)[i];
+			let element = this._themeSelect.appendChild(optgroup({ label: `${curVar}`, id: `${curVar}` }));
+			console.log(Object.keys(themeJson[curVar]));
+			for (var j = 0; j < Object.keys(themeJson[curVar]).length; j++) {
+				var curThemeID = Object.keys(themeJson[curVar])[j];
+				var curThemeData = themeJson[curVar][curThemeID]; // ref this if you wanna get the css data lol
+				element.appendChild(option({value: `${curThemeID}`}, `${curThemeData[1]}`));
 			}
 		}
-		//for (var i = 0; i < optList.length; i++) { // Append said optGroups
-		//	this._themeSelect.appendChild(optgroup({ label: optList[i], id: optList[i] }));
-		//}
 	}
-
-	/*private _close = (): void => { // theme events begin
-		if (this.lastTheme != null) {
-			ColorConfig.setTheme(this.lastTheme);
-		} else {
-			ColorConfig.setTheme("dark classic");
-		}
-		this._doc.undo();
-	} */
 
 	private _previewTheme = (): void => {
 		ColorConfig.setTheme(this._themeSelect.value);

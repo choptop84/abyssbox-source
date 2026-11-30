@@ -2,19 +2,29 @@
     "AbyssBox Themes" : {
         "AbyssBox Classic" : [
             "AbClassic.css",
-            "AbyssBox Themes"
+            "AbyssBox Classic"
         ],
         "AbyssBox Competitive" : [
             "AbComp.css",
-            "AbyssBox Themes"
+            "AbyssBox Competitive"
         ],
         "AbyssBox Light" : [
             "AbLight.css",
-            "AbyssBox Themes"
+            "AbyssBox Light"
         ],
         "AbyssBox 0.8" : [
             "Ab08.css",
-            "AbyssBox Themes"
+            "AbyssBox 0.8"
+        ],
+        "starry studio" : [
+            "starryStudio.css",
+            "Starry Studio"
+        ]
+    },
+    "JummBox Themes" : {
+        "AbyssBox Classic" : [
+            "AbClassic.css",
+            "AbyssBox Classic"
         ]
     }
 }
