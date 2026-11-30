@@ -3,7 +3,6 @@
 import { BeepBoxOption, DictionaryArray, toNameMap, Config } from "../synth/SynthConfig";
 import { Song } from "../synth/synth";
 import { HTML } from "imperative-html/dist/esm/elements-strict";
-import { SongEditor } from './SongEditor';
 
 export interface ChannelColors extends BeepBoxOption {
     readonly secondaryChannel: string;
@@ -712,6 +711,7 @@ export class ColorConfig {
 		this.usesPianoScheme = (getComputedStyle(this._styleElement).getPropertyValue("--use-piano-scheme").trim() == "true");
 
 		this.c_invertedText = getComputedStyle(this._styleElement).getPropertyValue("--inverted-text");
+        console.log(this.c_invertedText);
 		this.c_trackEditorBgNoiseDim = getComputedStyle(this._styleElement).getPropertyValue("--track-editor-bg-noise-dim");
 		this.c_trackEditorBgNoise = getComputedStyle(this._styleElement).getPropertyValue("--track-editor-bg-noise");
 		this.c_trackEditorBgModDim = getComputedStyle(this._styleElement).getPropertyValue("--track-editor-bg-mod-dim");
