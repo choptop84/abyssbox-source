@@ -181,8 +181,6 @@ content: "";
   height: var(--button-size);
   left: 3px;
   top: 0;
-  mask-image: var(--loop-within-bar-symbol);
-  -webkit-mask-image: var(--loop-within-bar-symbol);
   pointer-events: none;
   background: currentColor;
   mask-repeat: no-repeat;
@@ -194,6 +192,21 @@ content: "";
   image-rendering: -o-crisp-edges !important;
   image-rendering: pixelated !important;
   image-rendering: optimizeSpeed !important;
+}
+
+.songLoopButton.a1::before {
+      mask-image: var(--loop-within-bar-symbol);
+      -webkit-mask-image: var(--loop-within-bar-symbol);
+}
+
+.songLoopButton.a2::before {
+    mask-image: var(--loop-full-song-symbol);
+    -webkit-mask-image: var(--loop-full-song-symbol);
+}
+
+.songLoopButton.a3::before {
+    mask-image: var(--dont-loop-symbol);
+    -webkit-mask-image: var(--dont-loop-symbol);
 }
 
 .beepboxEditor {
@@ -1047,6 +1060,32 @@ content: "";
 	mask-position: center;
 }
 
+.beepboxEditor .preferencesButton::before {
+	content: "";
+	position: absolute;
+	width: var(--button-size);
+	height: var(--button-size);
+	left: 0;
+	top: 0;
+	pointer-events: none;
+	background: var(--primary-text);
+	mask-image: var(--add-symbol);
+	mask-repeat: no-repeat;
+	mask-position: center;
+	-webkit-mask-image: var(--add-symbol);
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+}
+
+.beepboxEditor form.prefPrompt label.layout-option {
+	width: 64px;
+}
+
+#instrumentSettingsText {
+  border: 0;
+  width: 100%;
+}
+
 .beepboxEditor .mute-button {
 	background: transparent;
 	border: none;
@@ -1388,6 +1427,32 @@ content: "";
 	font-weight: inherit;
 	cursor: pointer;
 }
+
+.beepboxEditor input[type="checkbox"] {
+  background-color: ${ColorConfig.editorBackground};
+  appearance: none;
+  border: 1px ${ColorConfig.uiWidgetBackground} solid;
+  height: 1em;
+  width: 1em;
+  border-radius: 5px;
+}
+
+.beepboxEditor input[type="checkbox"]:checked {
+  display: flex;
+  justify-content: center;
+  background-color: ${ColorConfig.uiWidgetBackground};
+}
+
+.beepboxEditor input[type="checkbox"]:checked::after {
+  text-align: center;
+  font-size: 0.6em;
+  content: "✓";
+  color: currentColor;
+  width: 1em;
+  height: 1em;
+  font-weight: bold;
+}
+
 .mobileEditMenuIcon {
   content: "";
   pointer-events: none;
@@ -1464,6 +1529,14 @@ content: "";
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
 	grid-template-rows: min-content;
 	grid-column-gap: 4px;
+}
+
+.beepboxEditor button.okayButtonFloat {
+	float: right;
+	width: var(--button-size);
+	position: absolute;
+	right: 8px;
+	bottom: 8px;
 }
 
 .beepboxEditor button.playButton::before {
@@ -1892,6 +1965,28 @@ button.mobilePauseButton::before {
 	justify-content: space-between;
 }
 
+.beepboxEditor .effectExt {
+	border-top: ${ColorConfig.uiWidgetBackground} 1px solid;
+}
+
+.beepboxEditor .effectRow .effectLabel {
+	display: none;
+}
+
+.beepboxEditor .effectExt .effectLabel {
+	display: unset;
+	align-self: center;
+	cursor: pointer;
+}
+
+.effectExt > .effectLabel.hidden {
+	color: ${ColorConfig.uiWidgetBackground};
+}
+
+.effectExt > .effectGroup.hidden {
+	display: none;
+}
+
 .beepboxEditor .selectRow > :last-child {
 	width: 62.5%;
 	flex-shrink: 0;
@@ -1982,6 +2077,11 @@ button.mobilePauseButton::before {
 
 .beepboxEditor input[type=checkbox] {
   transform: scale(1.5);
+}
+  
+.beepboxEditor .promptCheckbox {
+	width: 1em; 
+	margin-left: 1em;
 }
 
 .beepboxEditor input[type=range] {
@@ -2205,6 +2305,7 @@ li.select2-results__option[role=group] > strong:hover {
 	.mobileButtonContainer {
 		display: flex;
 		gap: 5px;
+		display: none;
 	}
 
 	.play-pause-area2 {

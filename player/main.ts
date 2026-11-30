@@ -11,11 +11,13 @@ import { SongPlayerLayout } from "./Layout";
 	const {a, button, div, h1, input, canvas, form, label,h2} = HTML;
 	const {svg, circle, rect, path} = SVG;
 
+	const isInRecovery = window.self != window.top;
+
 	const isMobile: boolean = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|android|ipad|playbook|silk/i.test(navigator.userAgent);
 
 	const colorTheme: string | null = getLocalStorage("colorTheme");
 	const setSpLayout: string | null = getLocalStorage("spLayout");
-	SongPlayerLayout.setLayout(setSpLayout === null ? "classic" : setSpLayout);
+	if (!isInRecovery) SongPlayerLayout.setLayout(setSpLayout === null ? "classic" : setSpLayout);
 
 	let prevHash: string | null = null;
 	let id: string = ((Math.random() * 0xffffffff) >>> 0).toString(16);
@@ -212,9 +214,13 @@ import { SongPlayerLayout } from "./Layout";
 		const playButtonContainer: HTMLDivElement = div({class: "playButtonContainer",style: "flex-shrink: 0; display: flex; padding: 2px; width: 80px; height: 100%; box-sizing: border-box; align-items: center;"},
 		playButton,
 	);
-		const loopIcon: SVGPathElement = path({d: "M 4 2 L 4 0 L 7 3 L 4 6 L 4 4 Q 2 4 2 6 Q 2 8 4 8 L 4 10 Q 0 10 0 6 Q 0 2 4 2 M 8 10 L 8 12 L 5 9 L 8 6 L 8 8 Q 10 8 10 6 Q 10 4 8 4 L 8 2 Q 12 2 12 6 Q 12 10 8 10 z"});
+		const loopIcon: SVGPathElement = path({d: "M4 2V4Q2 4 2 6T4 8v2Q0 10 0 6T4 2V4H8q2 0 2 2T8 8H4v2H8q4 0 4-4T8 2z", fill:ColorConfig.linkAccent});
+		const loopWholeSongIcon: SVGPathElement = path({d: "M 4 2 L 4 0 L 7 3 L 4 6 L 4 4 Q 2 4 2 6 Q 2 8 4 8 L 4 10 Q 0 10 0 6 Q 0 2 4 2 M 8 10 L 8 12 L 5 9 L 8 6 L 8 8 Q 10 8 10 6 Q 10 4 8 4 L 8 2 Q 12 2 12 6 Q 12 10 8 10 z", fill:ColorConfig.linkAccent});
+		const noLoopIcon: SVGPathElement = path({ d: "M0 9v2H9v2l3-3L9 7V9ZM0 2V4H9V6l3-3L9 0V2", fill:ColorConfig.uiWidgetBackground});
 		const loopButton: HTMLButtonElement = button({title: "loop", class:"spIcon loopIcon", style: "background: none; flex: 0 0 12px; margin: 0 3px; width: 12px; height: 12px; display: flex;"}, svg({width: 12, height: 12, viewBox: "0 0 12 12"},
 		loopIcon,
+		loopWholeSongIcon,
+		noLoopIcon
 	));
 	
 
@@ -302,6 +308,18 @@ import { SongPlayerLayout } from "./Layout";
 					),
 			),
 	);
+
+	const elementsToHide = [loopButton, volumeIcon, volumeSlider, zoomButton, volumeBarContainerDiv, oscilascope.canvas, titleText, layoutStuffs, copyLink]
+
+	let hasHidden = false;
+
+	if (isInRecovery && !hasHidden) {
+		for (let i = 0; i < elementsToHide.length; i++) {
+			elementsToHide[i].style.display = "none";
+		}
+		hasHidden = true;
+	}
+
 	document.body.appendChild(songPlayerContainer);
 	songPlayerContainer.appendChild(promptContainer);
 	promptContainer.appendChild(layoutContainer);
@@ -410,11 +428,11 @@ import { SongPlayerLayout } from "./Layout";
 							if (synth.song != null) {
 								if (synth.song.setSongTheme != null) {
 								if (synth.song?.setSongTheme == "none") {
-									ColorConfig.setTheme(colorTheme === null ? "AbyssBox Classic" : colorTheme); } else {
+									ColorConfig.setTheme(colorTheme === null ? "AbyssBox 0.8" : colorTheme); } else {
 									ColorConfig.setTheme(synth.song.setSongTheme);
 									}
 								} else {
-									ColorConfig.setTheme(colorTheme === null ? "AbyssBox Classic" : colorTheme); 
+									ColorConfig.setTheme(colorTheme === null ? "AbyssBox 0.8" : colorTheme); 
 								}
 							}
 						}
@@ -423,9 +441,12 @@ import { SongPlayerLayout } from "./Layout";
 					//	titleText.textContent = decodeURIComponent(value);
 					//	break;
 					case "loop":
-						synth.loopRepeatCount = (value != "1") ? 0 : -1;
+						if (synth.song?.loopType != undefined) {
+						synth.loopRepeatCount = (synth.song.loopType == 3) ? 0 : -1;
 						renderLoopIcon();
-						break;
+						}
+					break;
+						
 				}
 			} else {
 				loadSong(myHash, false);
@@ -441,8 +462,37 @@ import { SongPlayerLayout } from "./Layout";
 	}
 
 	function shortenSongPlayerUrl(): void {
-		let shortenerStrategy: string = "https://tinyurl.com/api-create.php?url=";
-		window.open(shortenerStrategy + encodeURIComponent(new URL("#song=" + synth.song!.toBase64String(), location.href).href));
+		let localShortenerStrategy: string | null = window.localStorage.getItem("shortenerStrategySelect");
+
+                if (localShortenerStrategy == "tinyurl") {
+                    window.localStorage.setItem("shortenerStrategySelect", "wackybox");
+                    localShortenerStrategy = "wackybox";
+                } 
+
+                const shorteners = {
+                    "wackybox": {
+                        maxLength: 128000,
+                        altName: "wackybox.org",
+                        encode: encodeURIComponent,
+                        shortenerStrategy: "https://wackybox.org/api-create.php?url="
+                    },
+                    "isgd": {
+                        maxLength: 5000,
+                        altName: "is.gd",
+                        encode: encodeURIComponent,
+                        shortenerStrategy: "https://is.gd/create.php?format=simple&url="
+                    }
+                }
+
+                const shortener = shorteners[(localShortenerStrategy as keyof typeof shorteners) || "wackybox"]
+
+				if (synth.song == null) return;
+                const uri: string = shortener.encode(new URL("#" + synth.song.toBase64String(), location.href).href);
+                const uriLength: number = uri.length;
+
+				if (uriLength > shortener.maxLength) return;
+
+                window.open(shortener.shortenerStrategy + uri);
 	}
 	
 	let pauseIfAnotherPlayerStartsHandle: ReturnType<typeof setInterval> | null = null;
@@ -564,11 +614,15 @@ import { SongPlayerLayout } from "./Layout";
 		// The end of the layout event code.
 
 	function onToggleLoop(): void {
-		if (synth.loopRepeatCount == -1) {
-			synth.loopRepeatCount = 0;
-		} else {
-			synth.loopRepeatCount = -1;
+		if (synth.song?.loopType != undefined) {
+			if (synth.song.loopType < 3) {
+				synth.song.loopType++;
+			} else {
+				synth.song.loopType = 1;
+				synth.loopRepeatCount = -1;
+			}
 		}
+
 		renderLoopIcon();
 	}
 	
@@ -947,7 +1001,12 @@ import { SongPlayerLayout } from "./Layout";
 	}
 	
 	function renderLoopIcon(): void {
-		loopIcon.setAttribute("fill", (synth.loopRepeatCount == -1) ? ColorConfig.linkAccent : ColorConfig.uiWidgetBackground);
+		if (synth.song?.loopType != undefined) {
+			loopIcon.setAttribute("display", (synth.song.loopType == 1) ? "" : "none");
+			loopWholeSongIcon.setAttribute("display", (synth.song.loopType == 2) ? "" : "none");
+			noLoopIcon.setAttribute("display", (synth.song.loopType == 3) ? "" : "none");
+			if (synth.song.loopType == 3) synth.loopRepeatCount = 0;
+		}
 	}
 	
 	function renderZoomIcon(): void {

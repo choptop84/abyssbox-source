@@ -11,17 +11,11 @@ import {CustomThemeBases} from "./CustomThemeBases"
 //namespace beepbox {
 const {button, div, h2, option, select, optgroup} = HTML;
 
-
-
-export class ThemePrompt implements Prompt {
-
-
-public readonly _themeSelect: HTMLSelectElement = select({ style: "width: 100%;", id:"themeSelect" });
-/*
+export class ThemeElement {
 // theme option format:
 //		option({value:"the theme name from ColorConfig.ts"}, "Whatever you want it to be called"),
 		public readonly _themeSelect: HTMLSelectElement = select({ style: "width: 100%;", id:"themeSelect" },
-		optgroup({ label: "AbyssBox Themes" },
+		/*optgroup({ label: "AbyssBox Themes" },
 			option({ value: "AbyssBox Classic"}, "AbyssBox Classic"),
 			option({ value: "AbyssBox Competitive"}, "AbyssBox Competitive"),
 			option({ value: "AbyssBox Light"}, "AbyssBox Light"),
@@ -30,6 +24,9 @@ public readonly _themeSelect: HTMLSelectElement = select({ style: "width: 100%;"
 			option({ value: "AbyssBoxSimpleLight"}, "AbyssBox Light (Simple)"),
 			option({ value: "AbyssBoxSimpleCompetitive"}, "AbyssBox Competitive (Simple)"),
 			option({ value: "AbyssBoxSimplePiano"}, "AbyssBox Piano (Simple) [!]"),
+			option({ value: "AbyssBox Comp simple"}, "AbyssBox Competitive (simple)"),
+			option({ value: "AbyssBox Light simple"}, "AbyssBox Light (simple)"),
+			option({ value: "AbyssBox Piano simple"}, "AbyssBox Piano (simple)"),
 			option({ value: "Half-Life"}, "Half-Life"),
 			option({ value: "Half-Life: Source"}, "Half-Life: Source"),
 			option({ value: "Doom 1993"}, "Doom 1993"),
@@ -162,35 +159,16 @@ public readonly _themeSelect: HTMLSelectElement = select({ style: "width: 100%;"
 		option({ value: "2012 Video Tutorial"}, "2012 Video Tutorial"),
 		option({ value: "I am on fire"}, "I am on fire"),
 		option({ value: "custom" }, "Custom")
-		),
+		),*/
 );
-*/
-	private readonly _cancelButton: HTMLButtonElement = button({ class: "cancelButton" });
-	private readonly _okayButton: HTMLButtonElement = button({ class: "okayButton", style: "width:45%;" }, "Okay");
-
-	private readonly lastTheme: string | null = window.localStorage.getItem("colorTheme")
+	public readonly lastTheme: string | null = window.localStorage.getItem("colorTheme")
 
 	//private readonly _useColorFomula: HTMLInputElement = input({ type:""});
-
-	public readonly container: HTMLDivElement = div({ class: "prompt noSelection",  id: "themeContainerPrompt", style: "width: 220px;" },
-		div({class:"promptTitle"}, h2({class:"themeExt",style:"text-align: inherit;"}, ""), h2({class:"themeTitle",style:"margin-bottom: 0.5em;"},"Set Theme")),
-		div({ style: "display: flex; flex-direction: row; align-items: center; height: 2em; justify-content: flex-end;" },
-			div({ class: "selectContainer", style: "width: 100%;" }, this._themeSelect),
-		),
-		div({ style: "display: flex; flex-direction: row-reverse; justify-content: space-between;" },
-			this._okayButton,
-		),
-		this._cancelButton,
-	);
-
 
 	constructor(private _doc: SongDocument) {
 		if (this.lastTheme != null) {
 			this._themeSelect.value = this.lastTheme;
 		}
-		this._okayButton.addEventListener("click", this._saveChanges);
-		this._cancelButton.addEventListener("click", this._close);
-		this.container.addEventListener("keydown", this._whenKeyPressed);
 		this._themeSelect.addEventListener("change", this._previewTheme);
 		//this._useColorFomula.addEventListener("change", this._whenColorFormula);
 		this.generateThemeList();
@@ -209,22 +187,17 @@ public readonly _themeSelect: HTMLSelectElement = select({ style: "width: 100%;"
 	private async generateThemeList() {
 		const themeJson = await this.getThemeJson();
 		let optList:Array<String> = [];
-		for(var i = 0; i < Object.keys(themeJson).length; i++) { // Get the optGroups
+		for(var i = 0; i < Object.keys(themeJson).length; i++) { 
 			let curVar = themeJson[Object.keys(themeJson)[i]];
 			if (!optList.includes(curVar[1])) {
+				console.log("optList: "+optList);
+				console.log("curVar: "+ curVar[1]);
 				optList.push(curVar[1]);
-				
 			}
 		}
-		for (var i = 0; i < optList.length; i++) { // Append said optGroups
-			this._themeSelect.appendChild(optgroup({ label: optList[i], id: optList[i] }));
-		}
-		for(var i = 0; i < Object.keys(themeJson).length; i++) { // Get the optGroups
-			let curVar = themeJson[Object.keys(themeJson)[i]];
-			var optGroup = document.getElementById(curVar[1]);
-			if (optGroup == null) return;
-			optGroup.appendChild(option({ value: Object.keys(themeJson)[i] }, Object.keys(themeJson)[i]))
-		}
+		//for (var i = 0; i < optList.length; i++) { // Append said optGroups
+		//	this._themeSelect.appendChild(optgroup({ label: optList[i], id: optList[i] }));
+		//}
 	}
 
 	/*private _close = (): void => { // theme events begin
@@ -235,19 +208,6 @@ public readonly _themeSelect: HTMLSelectElement = select({ style: "width: 100%;"
 		}
 		this._doc.undo();
 	} */
-
-	private _whenKeyPressed = (event: KeyboardEvent): void => {
-		if ((<Element>event.target).tagName != "BUTTON" && event.keyCode == 13) { // Enter key
-			this._saveChanges();
-		}
-	}
-
-	private _saveChanges = (): void => {
-		window.localStorage.setItem("colorTheme", this._themeSelect.value);
-		this._doc.prompt = null;
-		this._doc.prefs.colorTheme = this._themeSelect.value;
-		this._doc.undo();
-	}
 
 	private _previewTheme = (): void => {
 		ColorConfig.setTheme(this._themeSelect.value);
@@ -269,22 +229,58 @@ public readonly _themeSelect: HTMLSelectElement = select({ style: "width: 100%;"
 			CustomThemeBases.setCursor(localCursor);
 		}
 		this._doc.notifier.changed();	
+	}
+} 
 
+export class ThemePrompt implements Prompt {
+
+	public readonly themeData:ThemeElement = new ThemeElement(this._doc);
+
+	public readonly _cancelButton: HTMLButtonElement = button({ class: "cancelButton" });
+	public readonly _okayButton: HTMLButtonElement = button({ class: "okayButton", style: "width:45%;" }, "Okay");
+
+	public readonly container: HTMLDivElement = div({ class: "prompt noSelection",  id: "themeContainerPrompt", style: "width: 220px;" },
+		div({class:"promptTitle"}, h2({class:"themeExt",style:"text-align: inherit;"}, ""), h2({class:"themeTitle",style:"margin-bottom: 0.5em;"},"Set Theme")),
+		div({ style: "display: flex; flex-direction: row; align-items: center; height: 2em; justify-content: flex-end;" },
+			div({ class: "selectContainer", style: "width: 100%;" }, this.themeData._themeSelect),
+		),
+		div({ style: "display: flex; flex-direction: row-reverse; justify-content: space-between;" },
+			this._okayButton,
+		),
+		this._cancelButton,
+	);
+
+	constructor(private _doc: SongDocument) {
+		this._okayButton.addEventListener("click", this._saveChanges);
+		this._cancelButton.addEventListener("click", this._close);
+		this.container.addEventListener("keydown", this._whenKeyPressed);
+	}
+
+	private _whenKeyPressed = (event: KeyboardEvent): void => {
+		if ((<Element>event.target).tagName != "BUTTON" && event.keyCode == 13) { // Enter key
+			this._saveChanges();
+		}
+	}
+
+	private _saveChanges = (): void => {
+		this._doc.prompt = null;
+		this._doc.prefs.colorTheme = this.themeData._themeSelect.value;
+		this._doc.undo();
 	}
 
 	private _close = (): void => { 
-			if (this.lastTheme != null) {
-				ColorConfig.setTheme(this.lastTheme);
-			} else {
-				ColorConfig.setTheme("AbyssBox Classic");
+		if (this.themeData.lastTheme == this.themeData._themeSelect.value) {
+				if (this.themeData.lastTheme != null) {
+					ColorConfig.setTheme(this.themeData.lastTheme);
+				} else {
+					ColorConfig.setTheme("AbyssBox Classic");
+				}
 			}
 			this._doc.undo();
-		
 	}
 	public cleanUp = (): void => {
 		this._okayButton.removeEventListener("click", this._close);
 		this._cancelButton.removeEventListener("click", this._close);
 		// this.container.removeEventListener("keydown", this._whenKeyPressed);
-
 	}
-} 
+}

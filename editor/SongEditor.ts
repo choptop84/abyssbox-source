@@ -47,7 +47,7 @@ import { ThemePrompt } from "./ThemePrompt";
 import { CustomPrompt } from "./CustomPrompt";
 import { PresetPrompt, /*setPresets*/ } from "./PresetPrompt";
 import { TipPrompt } from "./TipPrompt";
-import { ChangeTempo, ChangeKeyOctave, ChangeChorus, ChangeEchoDelay, ChangeEchoSustain, ChangeReverb, ChangeVolume, ChangePan, ChangePatternSelection, ChangePatternsPerChannel, ChangePatternNumbers, ChangeSupersawDynamism, ChangeSupersawSpread, ChangeSupersawShape, ChangePulseWidth, ChangeFeedbackAmplitude, ChangeOperatorAmplitude, ChangeOperatorFrequency, ChangeDrumsetEnvelope, ChangePasteInstrument, ChangePreset, pickRandomPresetValue, ChangeRandomGeneratedInstrument, ChangeEQFilterType, ChangeNoteFilterType, ChangeEQFilterSimpleCut, ChangeEQFilterSimplePeak, ChangeNoteFilterSimpleCut, ChangeNoteFilterSimplePeak, ChangeScale, ChangeDetectKey, ChangeKey, ChangeRhythm, ChangeFeedbackType, ChangeAlgorithm, ChangeChipWave, ChangeRMChipWave, ChangeNoiseWave, ChangeTransition, ChangeToggleEffects, ChangeVibrato, ChangeUnison, ChangeChord, ChangeSong, ChangePitchShift, ChangeDetune, ChangeDistortion, ChangeStringSustain, ChangeBitcrusherFreq, ChangeBitcrusherQuantization, ChangeAddEnvelope, ChangeEnvelopeSpeed, ChangeDiscreteEnvelope, ChangeAddChannelInstrument, ChangeRemoveChannelInstrument, ChangeCustomWave, ChangeOperatorWaveform, ChangeOperatorPulseWidth, ChangeSongTitle, ChangeVibratoDepth, ChangeVibratoSpeed, ChangeVibratoDelay, ChangeVibratoType, ChangePanDelay, ChangeArpeggioSpeed, ChangeFastTwoNoteArp, ChangeClicklessTransition, ChangeAliasing, ChangeSetPatternInstruments, ChangeHoldingModRecording, ChangeChipWavePlayBackwards, ChangeChipWaveStartOffset, ChangeChipWaveLoopEnd, ChangeChipWaveLoopStart, ChangeChipWaveLoopMode, ChangeChipWaveUseAdvancedLoopControls, ChangeDecimalOffset, ChangeUnisonVoices, ChangeUnisonSpread, ChangeUnisonOffset, ChangeUnisonExpression, ChangeUnisonSign, ChangeUnisonBuzzing, Change6OpFeedbackType, Change6OpAlgorithm, ChangeCustomAlgorythmorFeedback, ChangeRingMod, ChangeRingModHz, ChangeRingModPulseWidth, ChangePhaserMix, ChangePhaserFreq, ChangePhaserFeedback, ChangePhaserStages, ChangeUpperLimit, ChangeLowerLimit, ChangeSlideSpeed, ChangeStrumSpeed, ChangeRmHzOffset, ChangeInvertWave, ChangeGranular, ChangeGrainSize, ChangeGrainAmounts, ChangeGrainRange, ChangeInstrumentsFlags, } from "./changes";
+import { ChangeTempo, ChangeKeyOctave, ChangeChorus, ChangeEchoDelay, ChangeEchoSustain, ChangeReverb, ChangeVolume, ChangePan, ChangePatternSelection, ChangePatternsPerChannel, ChangePatternNumbers, ChangeSupersawDynamism, ChangeSupersawSpread, ChangeSupersawShape, ChangePulseWidth, ChangeFeedbackAmplitude, ChangeOperatorAmplitude, ChangeOperatorFrequency, ChangeDrumsetEnvelope, ChangePasteInstrument, ChangePreset, pickRandomPresetValue, ChangeRandomGeneratedInstrument, ChangeEQFilterType, ChangeNoteFilterType, ChangeEQFilterSimpleCut, ChangeEQFilterSimplePeak, ChangeNoteFilterSimpleCut, ChangeNoteFilterSimplePeak, ChangeScale, ChangeDetectKey, ChangeKey, ChangeRhythm, ChangeFeedbackType, ChangeAlgorithm, ChangeChipWave, ChangeRMChipWave, ChangeNoiseWave, ChangeTransition, ChangeToggleEffects, ChangeVibrato, ChangeUnison, ChangeChord, ChangeSong, ChangePitchShift, ChangeDetune, ChangeDistortion, ChangeStringSustain, ChangeBitcrusherFreq, ChangeBitcrusherQuantization, ChangeAddEnvelope, ChangeEnvelopeSpeed, ChangeDiscreteEnvelope, ChangeAddChannelInstrument, ChangeRemoveChannelInstrument, ChangeCustomWave, ChangeOperatorWaveform, ChangeOperatorPulseWidth, ChangeSongTitle, ChangeVibratoDepth, ChangeVibratoSpeed, ChangeVibratoDelay, ChangeVibratoType, ChangePanDelay, ChangeArpeggioSpeed, ChangeFastTwoNoteArp, ChangeClicklessTransition, ChangeAliasing, ChangeSetPatternInstruments, ChangeHoldingModRecording, ChangeChipWavePlayBackwards, ChangeChipWaveStartOffset, ChangeChipWaveLoopEnd, ChangeChipWaveLoopStart, ChangeChipWaveLoopMode, ChangeChipWaveUseAdvancedLoopControls, ChangeDecimalOffset, ChangeUnisonVoices, ChangeUnisonSpread, ChangeUnisonOffset, ChangeUnisonExpression, ChangeUnisonSign, ChangeUnisonBuzzing, Change6OpFeedbackType, Change6OpAlgorithm, ChangeCustomAlgorythmorFeedback, ChangeRingMod, ChangeRingModHz, ChangeRingModPulseWidth, ChangePhaserMix, ChangePhaserFreq, ChangePhaserFeedback, ChangePhaserStages, ChangeUpperLimit, ChangeLowerLimit, ChangeSlideSpeed, ChangeStrumSpeed, ChangeRmHzOffset, ChangeInvertWave, ChangeGranular, ChangeGrainSize, ChangeGrainAmounts, ChangeGrainRange, ChangeInstrumentsFlags, ChangeReverbDry, ChangeReverbWet, ChangeChannelName, } from "./changes";
 
 import { TrackEditor } from "./TrackEditor";
 import {oscilascopeCanvas} from "../global/Oscilascope";
@@ -56,6 +56,8 @@ import { SampleLoadingStatusPrompt } from "./SampleLoadingStatusPrompt";
 import { AddSamplesPrompt } from "./AddSamplesPrompt";
 import { ShortenerConfigPrompt } from "./ShortenerConfigPrompt";
 import { FontPrompt } from "./CustomFontPrompt";
+import { PreferencesPrompt } from "./PreferencesPrompt";
+import { Layout } from "./Layout";
 
 import { TutorialPrompt } from "./TutorialPrompt";
 import { SongDetailsPrompt } from "./SongDetailsPrompt";
@@ -63,6 +65,8 @@ import { SongDetailsPrompt } from "./SongDetailsPrompt";
 const { button, div, input, select, span, optgroup, option, canvas} = HTML;
 
 const beepboxEditorContainer: HTMLElement = document.getElementById("beepboxEditorContainer")!;
+
+let hiddenEffects: Array<string> = [];
 
 function buildOptions(menu: HTMLSelectElement, items: ReadonlyArray<string | number>): HTMLSelectElement {
     for (let index: number = 0; index < items.length; index++) {
@@ -824,6 +828,9 @@ export class SongEditor {
         option({ value: "songTheme" }, "> Set Theme For Song"),
         option({ value: "presetsPrompt" }, "> Select Presets"),
     );
+
+    private readonly _optionsButton: HTMLButtonElement = button({ id: "prefButton", style: "min-width: 26px; flex: 1;", class: "preferencesButton", type: "button", onclick: () => this._openPrompt("preferences")} );
+
     private readonly _optionsMenu: HTMLSelectElement = select({ style: "width: 100%;" }, // ctrl+f for: preferences stuff
         option({ selected: true, disabled: true, hidden: false }, "Preferences"), // todo: "hidden" should be true but looks wrong on mac chrome, adds checkmark next to first visible option even though it's not selected. :(
             optgroup({ label: "Technical" },
@@ -836,6 +843,7 @@ export class SongEditor {
             option({ value: "enableChannelMuting" }, "Enable Channel Muting"),
             option({ value: "instrumentCopyPaste" }, "Enable Copy/Paste Buttons"),
             option({ value: "instrumentImportExport" }, "Enable Import/Export Buttons"),
+            option({ value: "instrumentButtonsAtTop" }, "Display instrument buttons at top"),
             option({ value: "displayBrowserUrl" }, "Enable Song Data in URL"),
             option({ value: "closePromptByClickoff" }, "Close prompts on click off"),
             option({ value: "oldMobileLayout" }, "Use the Old mobile layout (Reload)"),
@@ -858,7 +866,9 @@ export class SongEditor {
             option({ value: "frostedGlassBackground" }, "Use Frosted Glass Prompt Backdrops"),
             option({ value: "displayShortcutButtons" }, "Display Mobile Shortcut Buttons"),
             option({ value: "oldModNotes" }, 'Use Old Mod Notes'),
+            option({ value: "newEffectMenu" }, "Collapsable Effects"),
             option({ value: "selectionCounter" }, 'Selection Counter'),
+            option({ value: "preferencesButton" }, 'Enable Preferences Prompt'),
             option({ value: "layout" }, "> Set Layout"),
             option({ value: "colorTheme" }, "> Set Theme"),
             option({ value: "customFont" }, "> Set Font"),
@@ -866,8 +876,6 @@ export class SongEditor {
             ),
     );
 
-    public isMobileFullscreen?: boolean;
-    
     private readonly _scaleSelect: HTMLSelectElement = buildOptions(select(), Config.scales.map(scale => scale.name));
     private readonly _keySelect: HTMLSelectElement = buildOptions(select(), Config.keys.map(key => key.name).reverse());
     private readonly _octaveStepper: HTMLInputElement = input({ style: "width: 59.5%;", type: "number", min: Config.octaveMin, max: Config.octaveMax, value: "0" });
@@ -875,10 +883,239 @@ export class SongEditor {
     private readonly _tempoStepper: HTMLInputElement = input({ style: "width: 4em; font-size: 80%; margin-left: 0.4em; vertical-align: middle;", type: "number", step: "1" });
     private readonly _songEqFilterEditor: FilterEditor = new FilterEditor(this._doc, false, false, true);
     private readonly _songEqFilterZoom: HTMLButtonElement = button({ style: "margin-left:0em; padding-left:0.2em; height:1.5em; max-width: 12px;", onclick: () => this._openPrompt("customSongEQFilterSettings") }, "+");
+    
+    _setEffectVisible(effectName: string): void {
+        let effectVar = document.getElementById(effectName);
+        let effectLabel = document.getElementById(effectName+"Label");
+
+        if (hiddenEffects.includes(effectName)) { 
+            hiddenEffects.splice(hiddenEffects.indexOf(effectName), 1);
+        } else {
+            hiddenEffects.push(effectName);
+        };
+
+        effectVar.setAttribute("class", hiddenEffects.includes(effectName) ? "effectGroup hidden" : "effectGroup");
+        effectLabel.setAttribute("class", hiddenEffects.includes(effectName) ? "effectLabel hidden" : "effectLabel");
+    }
+
+    // MARK: Effect Rows
+    // Transition
+    private readonly _transitionDropdown: HTMLButtonElement = button({ style: "margin-left:0em; height:1.5em; width: 10px; padding: 0px; font-size: 8px;", onclick: () => this._toggleDropdownMenu(DropdownID.Transition) }, "▼");
+    private readonly _transitionSelect: HTMLSelectElement = buildOptions(select(), Config.transitions.map(transition => transition.name));
+    private readonly _transitionRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("transition") }, "Transition:"), this._transitionDropdown, div({ class: "selectContainer", style: "width: 52.5%;" }, this._transitionSelect));
+    
+    // buh
+    private readonly _clicklessTransitionBox: HTMLInputElement = input({ type: "checkbox", style: "width: 1em; padding: 0; margin-right: 4em;" });
+    private readonly _clicklessTransitionRow: HTMLElement = div({ class: "selectRow dropFader" }, span({ class: "tip", style: "margin-left:4px;", onclick: () => this._openPrompt("clicklessTransition") }, "‣ Clickless:"), this._clicklessTransitionBox);
+    private readonly _slideSpeedDisplay: HTMLSpanElement = span({ style: `color: ${ColorConfig.secondaryText}; font-size: smaller; text-overflow: clip;` }, "x1");
+    private readonly _slideSpeedSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "1", max: "48", value: "3", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeSlideSpeed(this._doc, oldValue, newValue), false);
+    private readonly _slideSpeedRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", style: "margin-left:4px;", onclick: () => this._openPrompt("slideSpeedSlider") }, "‣ Spd:"), this._slideSpeedDisplay, this._slideSpeedSlider.container);
+    private readonly _transitionDropdownGroup: HTMLElement = div({ class: "editor-controls", style: "display: none;" }, this._slideSpeedRow, this._clicklessTransitionRow);
+
+    private readonly _transitionLabel: HTMLDivElement = div({ class: "effectLabel", onclick: () => this._setEffectVisible("transition"), id:"transitionLabel" }, "Transition type");
+
+    private readonly _transitionContainerRow: HTMLDivElement = div({ class: "effectRow", style: "display:flex; flex-direction:column;" },
+        this._transitionLabel,
+        div({ class: "effectGroup", id:"transition"},
+        this._transitionRow,
+        this._transitionDropdownGroup
+        )
+    );
+
+    // Chord Type
+    private readonly _chordSelect: HTMLSelectElement = buildOptions(select(), Config.chords.map(chord => chord.name));
+    private readonly _chordDropdown: HTMLButtonElement = button({ style: "margin-left:0em; height:1.5em; width: 10px; padding: 0px; font-size: 8px;", onclick: () => this._toggleDropdownMenu(DropdownID.Chord) }, "▼");
+    private readonly _chordSelectRow: HTMLElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("chords") }, "Chords:"), this._chordDropdown, div({ class: "selectContainer" }, this._chordSelect));
+
+    private readonly _arpeggioSpeedDisplay: HTMLSpanElement = span({ style: `color: ${ColorConfig.secondaryText}; font-size: smaller; text-overflow: clip;` }, "x1");
+    private readonly _arpeggioSpeedSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.modulators.dictionary["arp speed"].maxRawVol, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeArpeggioSpeed(this._doc, oldValue, newValue), false);
+    private readonly _arpeggioSpeedRow: HTMLElement = div({ class: "selectRow dropFader" }, span({ class: "tip", style: "margin-left:4px;", onclick: () => this._openPrompt("arpeggioSpeed") }, "‣ Spd:"), this._arpeggioSpeedDisplay, this._arpeggioSpeedSlider.container);
+    private readonly _strumSpeedDisplay: HTMLSpanElement = span({ style: `color: ${ColorConfig.secondaryText}; font-size: smaller; text-overflow: clip;` }, "0.04 beat(s)");
+    private readonly _strumSpeedSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "1", max: "48", value: "1", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeStrumSpeed(this._doc, oldValue, newValue), false);
+    private readonly _strumSpeedRow: HTMLElement = div({ class: "selectRow dropFader" }, span({ class: "tip", style: "margin-left:4px;", onclick: () => this._openPrompt("strumSpeedSlider") }, "‣ Spd:"), this._strumSpeedDisplay, this._strumSpeedSlider.container);
+    private readonly _twoNoteArpBox: HTMLInputElement = input({ type: "checkbox", style: "width: 1em; padding: 0; margin-right: 4em;" });
+    private readonly _twoNoteArpRow: HTMLElement = div({ class: "selectRow dropFader" }, span({ class: "tip", style: "margin-left:4px;", onclick: () => this._openPrompt("twoNoteArpeggio") }, "‣ Fast Two-Note:"), this._twoNoteArpBox);
+
+    private readonly _chordDropdownGroup: HTMLElement = div({ class: "editor-controls", style: "display: none;" }, this._strumSpeedRow, this._arpeggioSpeedRow, this._twoNoteArpRow);
+
+    private readonly _chordLabel: HTMLDivElement = div({ class: "effectLabel", onclick: () => this._setEffectVisible("chordType"), id:"chordTypeLabel" }, "Chord type");
+
+    private readonly _chordContainerRow: HTMLDivElement = div({ class: "effectRow", style: "display:flex; flex-direction:column;" },
+        this._chordLabel,
+        div({ class: "effectGroup", id:"chordType"},
+        this._chordSelectRow,
+        this._chordDropdownGroup
+        )
+    );
+
+    // Pitch Shift
+    private readonly _pitchShiftSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.pitchShiftRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangePitchShift(this._doc, oldValue, newValue), true);
+    private readonly _pitchShiftTonicMarkers: HTMLDivElement[] = [div({ class: "pitchShiftMarker", style: { color: ColorConfig.tonic } }), div({ class: "pitchShiftMarker", style: { color: ColorConfig.tonic, left: "50%" } }), div({ class: "pitchShiftMarker", style: { color: ColorConfig.tonic, left: "100%" } })];
+    private readonly _pitchShiftFifthMarkers: HTMLDivElement[] = [div({ class: "pitchShiftMarker", style: { color: ColorConfig.fifthNote, left: (100 * 7 / 24) + "%" } }), div({ class: "pitchShiftMarker", style: { color: ColorConfig.fifthNote, left: (100 * 19 / 24) + "%" } })];
+    private readonly _pitchShiftMarkerContainer: HTMLDivElement = div({ style: "display: flex; position: relative;" }, this._pitchShiftSlider.container, div({ class: "pitchShiftMarkerContainer" }, this._pitchShiftTonicMarkers, this._pitchShiftFifthMarkers));
+    private readonly _pitchShiftRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("pitchShift") }, "Pitch Shift:"), this._pitchShiftMarkerContainer);
+ 
+    private readonly _pitchShiftLabel: HTMLDivElement = div({ class: "effectLabel", onclick: () => this._setEffectVisible("pitchShift"), id:"pitchShiftLabel" }, "Pitch shift");
+
+    private readonly _pitchShiftContainerRow: HTMLDivElement = div({ class: "effectRow", style: "display:flex; flex-direction:column;" },
+        this._pitchShiftLabel,
+        div({ class: "effectGroup", id:"pitchShift"},
+        this._pitchShiftRow
+        )
+    );
+
+    // Detune 
+    private readonly _detuneSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: Config.detuneMin - Config.detuneCenter, max: Config.detuneMax - Config.detuneCenter, value: 0, step: "4" }), this._doc, (oldValue: number, newValue: number) => new ChangeDetune(this._doc, oldValue, newValue), true);
+    private readonly _detuneSliderInputBox: HTMLInputElement = input({ style: "width: 4em; font-size: 80%; ", id: "detuneSliderInputBox", type: "number", step: "1", min: Config.detuneMin - Config.detuneCenter, max: Config.detuneMax - Config.detuneCenter, value: 0 });
+    private readonly _detuneSliderRow: HTMLDivElement = div({ class: "selectRow" }, div({},
+        span({ class: "tip", style: "height:1em; font-size: smaller;", onclick: () => this._openPrompt("detune") }, "Detune: "),
+        div({ style: `color: ${ColorConfig.secondaryText}; margin-top: -3px;` }, this._detuneSliderInputBox),
+    ), this._detuneSlider.container);
+
+    private readonly _detuneLabel: HTMLDivElement = div({ class: "effectLabel", onclick: () => this._setEffectVisible("detune"), id:"detuneLabel" }, "Detune");
+
+    private readonly _detuneContainerRow: HTMLDivElement = div({ class: "effectRow", style: "display:flex; flex-direction:column;" },
+        this._detuneLabel,
+        div({ class: "effectGroup", id:"detune"},
+        this._detuneSliderRow
+        )
+    );
+
+    // Vibrato
+    private readonly _vibratoSelect: HTMLSelectElement = buildOptions(select(), Config.vibratos.map(vibrato => vibrato.name));
+    private readonly _vibratoDropdown: HTMLButtonElement = button({ style: "margin-left:0em; height:1.5em; width: 10px; padding: 0px; font-size: 8px;", onclick: () => this._toggleDropdownMenu(DropdownID.Vibrato) }, "▼");
+    private readonly _vibratoSelectRow: HTMLElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("vibrato") }, "Vibrato:"), this._vibratoDropdown, div({ class: "selectContainer", style: "width: 61.5%;" }, this._vibratoSelect));
+    private readonly _vibratoDepthSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.modulators.dictionary["vibrato depth"].maxRawVol, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeVibratoDepth(this._doc, oldValue, newValue), false);
+    private readonly _vibratoDepthRow: HTMLElement = div({ class: "selectRow dropFader" }, span({ class: "tip", style: "margin-left:4px;", onclick: () => this._openPrompt("vibratoDepth") }, "‣ Depth:"), this._vibratoDepthSlider.container);
+    private readonly _vibratoSpeedDisplay: HTMLSpanElement = span({ style: `color: ${ColorConfig.secondaryText}; font-size: smaller; text-overflow: clip;` }, "x1");
+    private readonly _vibratoSpeedSlider: Slider = new Slider(input({ style: "margin: 0; text-overflow: clip;", type: "range", min: "0", max: Config.modulators.dictionary["vibrato speed"].maxRawVol, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeVibratoSpeed(this._doc, oldValue, newValue), false);
+    private readonly _vibratoSpeedRow: HTMLElement = div({ class: "selectRow dropFader" }, span({ class: "tip", style: "margin-left:4px;", onclick: () => this._openPrompt("vibratoSpeed") }, "‣ Spd:"), this._vibratoSpeedDisplay, this._vibratoSpeedSlider.container);
+    private readonly _vibratoDelaySlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.modulators.dictionary["vibrato delay"].maxRawVol, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeVibratoDelay(this._doc, oldValue, newValue), false);
+    private readonly _vibratoDelayRow: HTMLElement = div({ class: "selectRow dropFader" }, span({ class: "tip", style: "margin-left:4px;", onclick: () => this._openPrompt("vibratoDelay") }, "‣ Delay:"), this._vibratoDelaySlider.container);
+    private readonly _vibratoTypeSelect: HTMLSelectElement = buildOptions(select(), Config.vibratoTypes.map(vibrato => vibrato.name));
+    private readonly _vibratoTypeSelectRow: HTMLElement = div({ class: "selectRow dropFader" }, span({ class: "tip", style: "margin-left:4px;", onclick: () => this._openPrompt("vibratoType") }, "‣ Type:"), div({ class: "selectContainer", style: "width: 61.5%;" }, this._vibratoTypeSelect));
+    private readonly _vibratoDropdownGroup: HTMLElement = div({ class: "editor-controls", style: `display: none;` }, this._vibratoDepthRow, this._vibratoSpeedRow, this._vibratoDelayRow, this._vibratoTypeSelectRow);
+
+    private readonly _vibratoLabel: HTMLDivElement = div({ class: "effectLabel", onclick: () => this._setEffectVisible("vibrato"), id:"vibratoLabel" }, "Vibrato");
+
+    private readonly _vibratoContainerRow: HTMLDivElement = div({ class: "effectRow", style: "display:flex; flex-direction:column;" },
+        this._vibratoLabel,
+        div({ class: "effectGroup", id:"vibrato"},
+        this._vibratoSelectRow,
+        this._vibratoDropdownGroup
+        )
+    );
+
+    // Note Filter
+    private readonly _noteFilterSimpleButton: HTMLButtonElement = button({ style: "font-size: x-small; width: 50%; height: 40%", class: "no-underline", onclick: () => this._switchNoteFilterType(true) }, "simple");
+    private readonly _noteFilterAdvancedButton: HTMLButtonElement = button({ style: "font-size: x-small; width: 50%; height: 40%", class: "last-button no-underline", onclick: () => this._switchNoteFilterType(false) }, "advanced");
+    private readonly _noteFilterTypeRow: HTMLElement = div({ class: "selectRow", style: "padding-top: 4px; margin-bottom: 0px;" }, span({ style: "font-size: x-small;", class: "tip", onclick: () => this._openPrompt("filterType") }, "Note Filt.Type:"), div({ class: "instrument-bar" }, this._noteFilterSimpleButton, this._noteFilterAdvancedButton));
+    private readonly _noteFilterEditor: FilterEditor = new FilterEditor(this._doc, true);
+    private readonly _noteFilterZoom: HTMLButtonElement = button({style: "margin-left:0em; padding-left:0.2em; height:1.5em; max-width: 12px;", onclick: () => this._openPrompt("customNoteFilterSettings") }, "+");
+    private readonly _noteFilterRow: HTMLElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("noteFilter") }, "Note Filt:"), this._noteFilterZoom, this._noteFilterEditor.container);
+    private readonly _noteFilterSimpleCutSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.filterSimpleCutRange - 1, value: "6", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeNoteFilterSimpleCut(this._doc, oldValue, newValue), false);
+    private _noteFilterSimpleCutRow: HTMLDivElement = div({ class: "selectRow", title: "Low-pass Filter Cutoff Frequency" }, span({ class: "tip", onclick: () => this._openPrompt("filterCutoff") }, "Filter Cut:"), this._noteFilterSimpleCutSlider.container);
+    private readonly _noteFilterSimplePeakSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.filterSimplePeakRange - 1, value: "6", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeNoteFilterSimplePeak(this._doc, oldValue, newValue), false);
+    private _noteFilterSimplePeakRow: HTMLDivElement = div({ class: "selectRow", title: "Low-pass Filter Peak Resonance" }, span({ class: "tip", onclick: () => this._openPrompt("filterResonance") }, "Filter Peak:"), this._noteFilterSimplePeakSlider.container);
+
+    private readonly _noteFilterLabel: HTMLDivElement = div({ class: "effectLabel", onclick: () => this._setEffectVisible("noteFilter"), id:"noteFilterLabel" }, "Note Filter");
+    
+    private readonly _noteFilterContainerRow: HTMLDivElement = div({ class: "effectRow", style: "display:flex; flex-direction:column;" },
+        this._noteFilterLabel,
+        div({ class: "effectGroup", id:"noteFilter"},
+        this._noteFilterTypeRow,
+        this._noteFilterRow,
+        this._noteFilterSimpleCutRow,
+        this._noteFilterSimplePeakRow
+        )
+    );
+
+    // Distortion
+    private readonly _distortionSlider: Slider = new Slider(input({ style: "margin: 0; position: sticky;", type: "range", min: "0", max: Config.distortionRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeDistortion(this._doc, oldValue, newValue), false);
+    private readonly _distortionRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("distortion") }, "Distortion:"), this._distortionSlider.container);
+    private readonly _aliasingBox: HTMLInputElement = input({ type: "checkbox", style: "width: 1em; padding: 0; margin-right: 4em;" });
+    private readonly _aliasingRow: HTMLElement = div({ class: "selectRow" }, span({ class: "tip", style: "margin-left:10px;", onclick: () => this._openPrompt("aliases") }, "Aliasing:"), this._aliasingBox);
+    
+    private readonly _distortionLabel: HTMLDivElement = div({ class: "effectLabel", onclick: () => this._setEffectVisible("distortion"), id:"distortionLabel" }, "Distortion");
+
+    private readonly _distortionContainerRow: HTMLDivElement = div({ class: "effectRow", style: "display:flex; flex-direction:column;" },
+        this._distortionLabel,
+        div({ class: "effectGroup", id:"distortion"},
+        this._distortionRow,
+        this._aliasingRow
+        )
+    );
+
+    // Bitcrusher
+    private readonly _bitcrusherQuantizationSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.bitcrusherQuantizationRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeBitcrusherQuantization(this._doc, oldValue, newValue), false);
+    private readonly _bitcrusherQuantizationRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("bitcrusherQuantization") }, "Bit Crush:"), this._bitcrusherQuantizationSlider.container);
+    private readonly _bitcrusherFreqSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.bitcrusherFreqRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeBitcrusherFreq(this._doc, oldValue, newValue), false);
+    private readonly _bitcrusherFreqRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("bitcrusherFreq") }, "Freq Crush:"), this._bitcrusherFreqSlider.container);
+
+    private readonly _bitcrusherLabel: HTMLDivElement = div({ class: "effectLabel", onclick: () => this._setEffectVisible("bitcrusher"), id:"bitcrusherLabel" }, "Bitcrusher");
+
+    private readonly _bitcrusherContainerRow: HTMLDivElement = div({ class: "effectRow", style: "display:flex; flex-direction:column;" },
+        this._bitcrusherLabel,
+        div({ class: "effectGroup", id:"bitcrusher"},
+        this._bitcrusherQuantizationRow,
+        this._bitcrusherFreqRow,
+        )
+    );
+
+    // Chorus
     private readonly _chorusSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.chorusRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeChorus(this._doc, oldValue, newValue), false);
     private readonly _chorusRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("chorus") }, "Chorus:"), this._chorusSlider.container);
+
+    private readonly _chorusLabel: HTMLDivElement = div({ class: "effectLabel", onclick: () => this._setEffectVisible("chorus"), id:"chorusLabel" }, "Chorus");
+
+    private readonly _chorusContainerRow: HTMLDivElement = div({ class: "effectRow", style: "display:flex; flex-direction:column;" },
+        this._chorusLabel,
+        div({ class: "effectGroup", id:"chorus"},
+        this._chorusRow,
+        )
+    );
+
+    // Echo
+    private readonly _echoSustainSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.echoSustainRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeEchoSustain(this._doc, oldValue, newValue), false);
+    private readonly _echoSustainRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("echoSustain") }, "Echo:"), this._echoSustainSlider.container);
+    private readonly _echoDelaySlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.echoDelayRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeEchoDelay(this._doc, oldValue, newValue), false);
+    private readonly _echoDelayRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("echoDelay") }, "Echo Delay:"), this._echoDelaySlider.container);
+
+    private readonly _echoLabel: HTMLDivElement = div({ class: "effectLabel", onclick: () => this._setEffectVisible("echo"), id:"echoLabel" }, "Echo");
+
+    private readonly _echoContainerRow: HTMLDivElement = div({ class: "effectRow", style: "display:flex; flex-direction:column;" },
+        this._echoLabel,
+        div({ class: "effectGroup", id:"echo"},
+        this._echoSustainRow,
+        this._echoDelayRow,
+        )
+    );
+
+    // Reverb
+    private readonly _reverbSlider: Slider = new Slider(input({ style: "margin: 0; position: sticky,", type: "range", min: "0", max: Config.reverbRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeReverb(this._doc, oldValue, newValue), false);
+    private readonly _reverbWetSlider: Slider = new Slider(input({ style: "margin: 0; position: sticky,", type: "range", min: "0", max: Config.reverbWetRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeReverbWet(this._doc, oldValue, newValue), false);
+    private readonly _reverbDrySlider: Slider = new Slider(input({ style: "margin: 0; position: sticky,", type: "range", min: "0", max: Config.reverbDryRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeReverbDry(this._doc, oldValue, newValue), false);
+    private readonly _reverbDropdown: HTMLButtonElement = button({ style: "margin-left:0em; height:1.5em; width: 10px; padding: 0px; font-size: 8px;", onclick: () => this._toggleDropdownMenu(DropdownID.Reverb) }, "▼");
+    private readonly _reverbRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("reverb") }, "Reverb:"), this._reverbDropdown, this._reverbSlider.container,);
+    private readonly _reverbWetRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("reverbWetDry") }, "Wet:"), this._reverbWetSlider.container,);
+    private readonly _reverbDryRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("reverbWetDry") }, "Dry:"), this._reverbDrySlider.container,);
     
-    //private readonly _ringModPulsewidthSlider: Slider = new Slider(input({ style: "margin-left: 10px; width: 85%;", type: "range", min: "0", max: Config.pwmOperatorWaves.length - 1, value: "0", step: "1", title: "Pulse Width" }), this._doc, (oldValue: number, newValue: number) => new ChangeOperatorPulseWidth(this._doc, operatorIndex, oldValue, newValue), true);
+    
+
+    private readonly _reverbDropdownGroup: HTMLElement = div({ class: "editor-controls", style: `display: none;` }, this._reverbWetRow, this._reverbDryRow);
+
+    private readonly _reverbLabel: HTMLDivElement = div({ class: "effectLabel", onclick: () => this._setEffectVisible("reverb"), id:"reverbLabel" }, "Reverb");
+
+    private readonly _reverbContainerRow: HTMLDivElement = div({ class: "effectRow", style: "display:flex; flex-direction:column;" },
+        this._reverbLabel,
+        div({ class: "effectGroup", id:"reverb"},
+        this._reverbRow,
+        this._reverbDropdownGroup,
+        )
+    );
+
+
+    // Ring Modulation
     private readonly _ringModWaveSelect: HTMLSelectElement = buildOptions(select({}), Config.operatorWaves.map(wave => wave.name));
 
     private readonly _ringModSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.ringModRange - 1, value: "0", step: "1" }), this._doc, 
@@ -901,14 +1138,72 @@ export class SongEditor {
 
     private readonly _ringModPulsewidthSlider: Slider = new Slider(input({ style: "margin-left: 10px; width: 85%;", type: "range", min: "0", max: Config.pwmOperatorWaves.length - 1, value: "0", step: "1", title: "Pulse Width" }), this._doc, (oldValue: number, newValue: number) => new ChangeRingModPulseWidth(this._doc, oldValue, newValue), true);
 
+    private readonly _ringModLabel: HTMLDivElement = div({ class: "effectLabel", onclick: () => this._setEffectVisible("ringMod"), id:"ringModLabel" }, "Ring Modulation");
+
     private readonly _ringModWaveText: HTMLSpanElement = span({ class: "tip", onclick: () => this._openPrompt("chipWave") }, "Wave: ")
     private readonly _ringModWaveSelectRow: HTMLDivElement = div({ class: "selectRow", style:"width: 100%;" }, this._ringModWaveText, this._ringModPulsewidthSlider.container, div({ class: "selectContainer", style:"width:40%;" },  this._ringModWaveSelect));
-    private readonly _ringModContainerRow: HTMLDivElement = div({ class: "selectRow", style: "display:flex; flex-direction:column; height: 128px;" }, 
+    private readonly _ringModContainerRow: HTMLDivElement = div({ class: "effectRow", style: "display:flex; flex-direction:column;" }, 
+        this._ringModLabel,
+        div({ class: "effectGroup", id:"ringMod"},
         this._ringModRow, 
         this._ringModHzSliderRow,
         this._rmOffsetHzSliderRow,
-        this._ringModWaveSelectRow);
+        this._ringModWaveSelectRow
+        )
+    );
 
+    // Phaser
+    private readonly _phaserMixSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.phaserMixRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangePhaserMix(this._doc, oldValue, newValue), false);
+    private readonly _phaserMixRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("phaserMix") }, span("Phaser:")), this._phaserMixSlider.container);
+    private readonly _phaserFreqSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.phaserFreqRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangePhaserFreq(this._doc, oldValue, newValue), false);
+    private readonly _phaserFreqRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("phaserFreq") }, span(" Freq:")), this._phaserFreqSlider.container);
+    private readonly _phaserFeedbackSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.phaserFeedbackRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangePhaserFeedback(this._doc, oldValue, newValue), false);
+    private readonly _phaserFeedbackRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("phaserFeedback") }, span(" Feedback:")), this._phaserFeedbackSlider.container);
+    private readonly _phaserStagesSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: Config.phaserMinStages, max: Config.phaserMaxStages, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangePhaserStages(this._doc, oldValue, newValue), false);
+    private readonly _phaserStagesRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("phaserStages") }, span(" Stages:")), this._phaserStagesSlider.container);
+
+    private readonly _phaserLabel: HTMLDivElement = div({ class: "effectLabel", onclick: () => this._setEffectVisible("phaser"), id:"phaserLabel" }, "Phaser");
+
+    private readonly _phaserContainerRow: HTMLDivElement = div({ class: "effectRow", style: "display:flex; flex-direction:column;" },
+        this._phaserLabel,
+        div({ class: "effectGroup", id:"phaser"},
+        this._phaserMixRow,
+        this._phaserFreqRow,
+        this._phaserFeedbackRow,
+        this._phaserStagesRow,
+        )
+    );
+
+    // Note Range
+    private readonly _upperNoteLimitInputBox: HTMLInputElement = input({ style: "width: 4em; font-size: 80%; ", id: "upperNoteLimitInputBox", type: "number", step: "1", min: 0, max: Config.maxPitch, value: 60 });
+    private readonly _upperNoteLimitRow: HTMLElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("upperNoteLimit") }, "Upper Note Limit:"), this._upperNoteLimitInputBox);
+    private readonly _lowerNoteLimitInputBox: HTMLInputElement = input({ style: "width: 4em; font-size: 80%; ", id: "lowerNoteLimitInputBox", type: "number", step: "1", min: 0, max: Config.maxPitch, value: 60 });
+    private readonly _lowerNoteLimitRow: HTMLElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("lowerNoteLimit") }, "Lower Note Limit:"), this._lowerNoteLimitInputBox);
+    
+    private readonly _noteRangeLabel: HTMLDivElement = div({ class: "effectLabel", onclick: () => this._setEffectVisible("noteRange"), id:"noteRangeLabel" }, "Note Range");
+
+    private readonly _noteRangeContainerRow: HTMLDivElement = div({ class: "effectRow", style: "display:flex; flex-direction:column;" },
+        this._noteRangeLabel,
+        div({ class: "effectGroup", id:"noteRange"},
+            this._upperNoteLimitRow,
+            this._lowerNoteLimitRow,
+        )
+    );
+
+    // Invert Wave
+    private readonly _invertWaveBox: HTMLInputElement = input({ type: "checkbox", style: "width: 1em; padding: 0; margin-right: 4em;" });
+    private readonly _invertWaveRow: HTMLElement = div({ class: "selectRow" }, span({ class: "tip", style: "margin-left:10px;", onclick: () => this._openPrompt("invertWave") }, "Invert Wave:"), this._invertWaveBox);
+
+    private readonly _invertWaveLabel: HTMLDivElement = div({ class: "effectLabel", onclick: () => this._setEffectVisible("invertWave"), id:"invertWaveLabel" }, "Invert Wave");
+
+    private readonly _invertWaveContainerRow: HTMLDivElement = div({ class: "effectRow", style: "display:flex; flex-direction:column;" },
+        this._invertWaveLabel,
+        div({ class: "effectGroup", id:"invertWave"},
+        this._invertWaveRow,
+        )
+    );
+
+    // Granular
     private readonly _granularSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.granularRange, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeGranular(this._doc, oldValue, newValue), false);
     private readonly _granularRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("granular") }, "Granular:"), this._granularSlider.container);
     private readonly _grainSizeSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: Config.grainSizeMin / Config.grainSizeStep, max: Config.grainSizeMax / Config.grainSizeStep, value: Config.grainSizeMin / Config.grainSizeStep, step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeGrainSize(this._doc, oldValue, newValue), false);
@@ -925,28 +1220,20 @@ export class SongEditor {
         span({ class: "tip", style: "font-size: smaller;", onclick: () => this._openPrompt("grainRange") }, "Range: "),
         div({ style: `color: ${ColorConfig.secondaryText}; ` }, this.grainRangeNum),
     ), this._grainRangeSlider.container);
-    private readonly _granularContainerRow: HTMLDivElement = div({ class: "", style: "display:flex; flex-direction:column;" },
-        this._granularRow,
-        this._grainAmountsRow,
-        this._grainSizeSliderRow,
-        this._grainRangeSliderRow
+
+    private readonly _granularLabel: HTMLDivElement = div({ class: "effectLabel", onclick: () => this._setEffectVisible("granular"), id:"granularLabel" }, "Granular");
+
+    private readonly _granularContainerRow: HTMLDivElement = div({ class: "effectRow", style: "display:flex; flex-direction:column;" },
+        this._granularLabel,
+        div({ class: "effectGroup", id:"granular"},
+            this._granularRow,
+            this._grainAmountsRow,
+            this._grainSizeSliderRow,
+            this._grainRangeSliderRow
+        )
     );
 
-    private readonly _reverbSlider: Slider = new Slider(input({ style: "margin: 0; position: sticky,", type: "range", min: "0", max: Config.reverbRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeReverb(this._doc, oldValue, newValue), false);
-    private readonly _reverbRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("reverb") }, "Reverb:"), this._reverbSlider.container);
-    private readonly _echoSustainSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.echoSustainRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeEchoSustain(this._doc, oldValue, newValue), false);
-    private readonly _echoSustainRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("echoSustain") }, "Echo:"), this._echoSustainSlider.container);
-    private readonly _echoDelaySlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.echoDelayRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeEchoDelay(this._doc, oldValue, newValue), false);
-    private readonly _echoDelayRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("echoDelay") }, "Echo Delay:"), this._echoDelaySlider.container);
     private readonly _rhythmSelect: HTMLSelectElement = buildOptions(select(), Config.rhythms.map(rhythm => rhythm.name));
-    private readonly _phaserMixSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.phaserMixRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangePhaserMix(this._doc, oldValue, newValue), false);
-    private readonly _phaserMixRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("phaserMix") }, span("Phaser:")), this._phaserMixSlider.container);
-    private readonly _phaserFreqSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.phaserFreqRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangePhaserFreq(this._doc, oldValue, newValue), false);
-    private readonly _phaserFreqRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("phaserFreq") }, span(" Freq:")), this._phaserFreqSlider.container);
-    private readonly _phaserFeedbackSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.phaserFeedbackRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangePhaserFeedback(this._doc, oldValue, newValue), false);
-    private readonly _phaserFeedbackRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("phaserFeedback") }, span(" Feedback:")), this._phaserFeedbackSlider.container);
-    private readonly _phaserStagesSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: Config.phaserMinStages, max: Config.phaserMaxStages, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangePhaserStages(this._doc, oldValue, newValue), false);
-    private readonly _phaserStagesRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("phaserStages") }, span(" Stages:")), this._phaserStagesSlider.container);
     private readonly _pitchedPresetSelect: HTMLSelectElement = buildPresetOptions(false, "pitchPresetSelect");
     private readonly _drumPresetSelect: HTMLSelectElement = buildPresetOptions(true, "drumPresetSelect");
     private readonly _algorithmSelect: HTMLSelectElement = buildOptions(select(), Config.algorithms.map(algorithm => algorithm.name));
@@ -996,16 +1283,8 @@ export class SongEditor {
     private readonly _chipWavePlayBackwardsRow = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("backwards") }, "Backwards: "), this._chipWavePlayBackwardsBox);
     private readonly _fadeInOutEditor: FadeInOutEditor = new FadeInOutEditor(this._doc);
     private readonly _fadeInOutRow: HTMLElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("fadeInOut") }, "Fade:"), this._fadeInOutEditor.container);
-    private readonly _transitionSelect: HTMLSelectElement = buildOptions(select(), Config.transitions.map(transition => transition.name));
-    private readonly _transitionDropdown: HTMLButtonElement = button({ style: "margin-left:0em; height:1.5em; width: 10px; padding: 0px; font-size: 8px;", onclick: () => this._toggleDropdownMenu(DropdownID.Transition) }, "▼");
-    private readonly _transitionRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("transition") }, "Transition:"), this._transitionDropdown, div({ class: "selectContainer", style: "width: 52.5%;" }, this._transitionSelect));
-    private readonly _clicklessTransitionBox: HTMLInputElement = input({ type: "checkbox", style: "width: 1em; padding: 0; margin-right: 4em;" });
-    private readonly _clicklessTransitionRow: HTMLElement = div({ class: "selectRow dropFader" }, span({ class: "tip", style: "margin-left:4px;", onclick: () => this._openPrompt("clicklessTransition") }, "‣ Clickless:"), this._clicklessTransitionBox);
-    private readonly _slideSpeedDisplay: HTMLSpanElement = span({ style: `color: ${ColorConfig.secondaryText}; font-size: smaller; text-overflow: clip;` }, "x1");
-    private readonly _slideSpeedSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "1", max: "48", value: "3", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeSlideSpeed(this._doc, oldValue, newValue), false);
-    private readonly _slideSpeedRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", style: "margin-left:4px;", onclick: () => this._openPrompt("slideSpeedSlider") }, "‣ Spd:"), this._slideSpeedDisplay, this._slideSpeedSlider.container);
     // should the slide speed be before or after the clickless setting???
-    private readonly _transitionDropdownGroup: HTMLElement = div({ class: "editor-controls", style: "display: none;" }, this._slideSpeedRow, this._clicklessTransitionRow);
+    
 
     private readonly _effectsSelect: HTMLSelectElement = select(option({ selected: true, disabled: true, hidden: false })); // todo: "hidden" should be true but looks wrong on mac chrome, adds checkmark next to first visible option even though it's not selected. :(
     private readonly _eqFilterSimpleButton: HTMLButtonElement = button({ style: "font-size: x-small; width: 50%; height: 40%", class: "no-underline", onclick: () => this._switchEQFilterType(true) }, "simple");
@@ -1018,17 +1297,6 @@ export class SongEditor {
     private _eqFilterSimpleCutRow: HTMLDivElement = div({ class: "selectRow", title: "Low-pass Filter Cutoff Frequency" }, span({ class: "tip", onclick: () => this._openPrompt("filterCutoff") }, "Filter Cut:"), this._eqFilterSimpleCutSlider.container);
     private readonly _eqFilterSimplePeakSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.filterSimplePeakRange - 1, value: "6", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeEQFilterSimplePeak(this._doc, oldValue, newValue), false);
     private _eqFilterSimplePeakRow: HTMLDivElement = div({ class: "selectRow", title: "Low-pass Filter Peak Resonance" }, span({ class: "tip", onclick: () => this._openPrompt("filterResonance") }, "Filter Peak:"), this._eqFilterSimplePeakSlider.container);
-
-    private readonly _noteFilterSimpleButton: HTMLButtonElement = button({ style: "font-size: x-small; width: 50%; height: 40%", class: "no-underline", onclick: () => this._switchNoteFilterType(true) }, "simple");
-    private readonly _noteFilterAdvancedButton: HTMLButtonElement = button({ style: "font-size: x-small; width: 50%; height: 40%", class: "last-button no-underline", onclick: () => this._switchNoteFilterType(false) }, "advanced");
-    private readonly _noteFilterTypeRow: HTMLElement = div({ class: "selectRow", style: "padding-top: 4px; margin-bottom: 0px;" }, span({ style: "font-size: x-small;", class: "tip", onclick: () => this._openPrompt("filterType") }, "Note Filt.Type:"), div({ class: "instrument-bar" }, this._noteFilterSimpleButton, this._noteFilterAdvancedButton));
-    private readonly _noteFilterEditor: FilterEditor = new FilterEditor(this._doc, true);
-    private readonly _noteFilterZoom: HTMLButtonElement = button({style: "margin-left:0em; padding-left:0.2em; height:1.5em; max-width: 12px;", onclick: () => this._openPrompt("customNoteFilterSettings") }, "+");
-    private readonly _noteFilterRow: HTMLElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("noteFilter") }, "Note Filt:"), this._noteFilterZoom, this._noteFilterEditor.container);
-    private readonly _noteFilterSimpleCutSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.filterSimpleCutRange - 1, value: "6", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeNoteFilterSimpleCut(this._doc, oldValue, newValue), false);
-    private _noteFilterSimpleCutRow: HTMLDivElement = div({ class: "selectRow", title: "Low-pass Filter Cutoff Frequency" }, span({ class: "tip", onclick: () => this._openPrompt("filterCutoff") }, "Filter Cut:"), this._noteFilterSimpleCutSlider.container);
-    private readonly _noteFilterSimplePeakSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.filterSimplePeakRange - 1, value: "6", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeNoteFilterSimplePeak(this._doc, oldValue, newValue), false);
-    private _noteFilterSimplePeakRow: HTMLDivElement = div({ class: "selectRow", title: "Low-pass Filter Peak Resonance" }, span({ class: "tip", onclick: () => this._openPrompt("filterResonance") }, "Filter Peak:"), this._noteFilterSimplePeakSlider.container);
 
     private readonly _supersawDynamismSlider: Slider = new Slider(input({style: "margin: 0;", type: "range", min: "0", max: Config.supersawDynamismMax, value: "0", step: "1"}), this._doc, (oldValue: number, newValue: number) => new ChangeSupersawDynamism(this._doc, oldValue, newValue), false);
 	private readonly _supersawDynamismRow: HTMLDivElement = div({class: "selectRow"}, span({class: "tip", onclick: ()=>this._openPrompt("supersawDynamism")}, "Dynamism:"), this._supersawDynamismSlider.container);
@@ -1048,25 +1316,7 @@ export class SongEditor {
     private readonly _decimalOffsetRow: HTMLDivElement = div({ class: "selectRow dropFader" }, span({ class: "tip", style: "margin-left:10px;", onclick: () => this._openPrompt("decimalOffset") }, "‣ Offset:"), this._decimalOffsetSlider.container);
     private readonly _pulseWidthDropdownGroup: HTMLElement = div({ class: "editor-controls", style: "display: none;" }, this._decimalOffsetRow);
 
-    private readonly _pitchShiftSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.pitchShiftRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangePitchShift(this._doc, oldValue, newValue), true);
-    private readonly _pitchShiftTonicMarkers: HTMLDivElement[] = [div({ class: "pitchShiftMarker", style: { color: ColorConfig.tonic } }), div({ class: "pitchShiftMarker", style: { color: ColorConfig.tonic, left: "50%" } }), div({ class: "pitchShiftMarker", style: { color: ColorConfig.tonic, left: "100%" } })];
-    private readonly _pitchShiftFifthMarkers: HTMLDivElement[] = [div({ class: "pitchShiftMarker", style: { color: ColorConfig.fifthNote, left: (100 * 7 / 24) + "%" } }), div({ class: "pitchShiftMarker", style: { color: ColorConfig.fifthNote, left: (100 * 19 / 24) + "%" } })];
-    private readonly _pitchShiftMarkerContainer: HTMLDivElement = div({ style: "display: flex; position: relative;" }, this._pitchShiftSlider.container, div({ class: "pitchShiftMarkerContainer" }, this._pitchShiftTonicMarkers, this._pitchShiftFifthMarkers));
-    private readonly _pitchShiftRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("pitchShift") }, "Pitch Shift:"), this._pitchShiftMarkerContainer);
-    private readonly _detuneSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: Config.detuneMin - Config.detuneCenter, max: Config.detuneMax - Config.detuneCenter, value: 0, step: "4" }), this._doc, (oldValue: number, newValue: number) => new ChangeDetune(this._doc, oldValue, newValue), true);
-    private readonly _detuneSliderInputBox: HTMLInputElement = input({ style: "width: 4em; font-size: 80%; ", id: "detuneSliderInputBox", type: "number", step: "1", min: Config.detuneMin - Config.detuneCenter, max: Config.detuneMax - Config.detuneCenter, value: 0 });
-    private readonly _detuneSliderRow: HTMLDivElement = div({ class: "selectRow" }, div({},
-        span({ class: "tip", style: "height:1em; font-size: smaller;", onclick: () => this._openPrompt("detune") }, "Detune: "),
-        div({ style: `color: ${ColorConfig.secondaryText}; margin-top: -3px;` }, this._detuneSliderInputBox),
-    ), this._detuneSlider.container);
-    private readonly _distortionSlider: Slider = new Slider(input({ style: "margin: 0; position: sticky;", type: "range", min: "0", max: Config.distortionRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeDistortion(this._doc, oldValue, newValue), false);
-    private readonly _distortionRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("distortion") }, "Distortion:"), this._distortionSlider.container);
-    private readonly _aliasingBox: HTMLInputElement = input({ type: "checkbox", style: "width: 1em; padding: 0; margin-right: 4em;" });
-    private readonly _aliasingRow: HTMLElement = div({ class: "selectRow" }, span({ class: "tip", style: "margin-left:10px;", onclick: () => this._openPrompt("aliases") }, "Aliasing:"), this._aliasingBox);
-    private readonly _bitcrusherQuantizationSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.bitcrusherQuantizationRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeBitcrusherQuantization(this._doc, oldValue, newValue), false);
-    private readonly _bitcrusherQuantizationRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("bitcrusherQuantization") }, "Bit Crush:"), this._bitcrusherQuantizationSlider.container);
-    private readonly _bitcrusherFreqSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.bitcrusherFreqRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeBitcrusherFreq(this._doc, oldValue, newValue), false);
-    private readonly _bitcrusherFreqRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("bitcrusherFreq") }, "Freq Crush:"), this._bitcrusherFreqSlider.container);
+    
     private readonly _stringSustainSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.stringSustainRange - 1, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeStringSustain(this._doc, oldValue, newValue), false);
     private readonly _stringSustainLabel: HTMLSpanElement = span({class: "tip", onclick: ()=>this._openPrompt("stringSustain")}, "Sustain:");
 	private readonly _stringSustainRow: HTMLDivElement = div({class: "selectRow"}, this._stringSustainLabel, this._stringSustainSlider.container);
@@ -1109,36 +1359,6 @@ export class SongEditor {
     private readonly _unisonBuzzesBoxRow: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", style: "flex-shrink: 0;", onclick: () => this._openPrompt("unisonBuzzes") }, "Buzzes: "), this._unisonBuzzesBox);
     private readonly _unisonDropdownGroup: HTMLElement = div({ class: "editor-controls", style: "display: none; gap: 3px; margin-bottom: 0.5em;" }, this._unisonVoicesRow, this._unisonSpreadRow, this._unisonOffsetRow, this._unisonExpressionRow, this._unisonSignRow, this._unisonBuzzesBoxRow);
    
-    private readonly _chordSelect: HTMLSelectElement = buildOptions(select(), Config.chords.map(chord => chord.name));
-    private readonly _chordDropdown: HTMLButtonElement = button({ style: "margin-left:0em; height:1.5em; width: 10px; padding: 0px; font-size: 8px;", onclick: () => this._toggleDropdownMenu(DropdownID.Chord) }, "▼");
-
-    private readonly _chordSelectRow: HTMLElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("chords") }, "Chords:"), this._chordDropdown, div({ class: "selectContainer" }, this._chordSelect));
-    private readonly _arpeggioSpeedDisplay: HTMLSpanElement = span({ style: `color: ${ColorConfig.secondaryText}; font-size: smaller; text-overflow: clip;` }, "x1");
-    private readonly _arpeggioSpeedSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.modulators.dictionary["arp speed"].maxRawVol, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeArpeggioSpeed(this._doc, oldValue, newValue), false);
-    private readonly _arpeggioSpeedRow: HTMLElement = div({ class: "selectRow dropFader" }, span({ class: "tip", style: "margin-left:4px;", onclick: () => this._openPrompt("arpeggioSpeed") }, "‣ Spd:"), this._arpeggioSpeedDisplay, this._arpeggioSpeedSlider.container);
-    private readonly _strumSpeedDisplay: HTMLSpanElement = span({ style: `color: ${ColorConfig.secondaryText}; font-size: smaller; text-overflow: clip;` }, "0.04 beat(s)");
-    private readonly _strumSpeedSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "1", max: "48", value: "1", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeStrumSpeed(this._doc, oldValue, newValue), false);
-    private readonly _strumSpeedRow: HTMLElement = div({ class: "selectRow dropFader" }, span({ class: "tip", style: "margin-left:4px;", onclick: () => this._openPrompt("strumSpeedSlider") }, "‣ Spd:"), this._strumSpeedDisplay, this._strumSpeedSlider.container);
-    private readonly _twoNoteArpBox: HTMLInputElement = input({ type: "checkbox", style: "width: 1em; padding: 0; margin-right: 4em;" });
-    private readonly _twoNoteArpRow: HTMLElement = div({ class: "selectRow dropFader" }, span({ class: "tip", style: "margin-left:4px;", onclick: () => this._openPrompt("twoNoteArpeggio") }, "‣ Fast Two-Note:"), this._twoNoteArpBox);
-    private readonly _chordDropdownGroup: HTMLElement = div({ class: "editor-controls", style: "display: none;" }, this._strumSpeedRow, this._arpeggioSpeedRow, this._twoNoteArpRow);
-
-    private readonly _invertWaveBox: HTMLInputElement = input({ type: "checkbox", style: "width: 1em; padding: 0; margin-right: 4em;" });
-    private readonly _invertWaveRow: HTMLElement = div({ class: "selectRow" }, span({ class: "tip", style: "margin-left:10px;", onclick: () => this._openPrompt("invertWave") }, "Invert Wave:"), this._invertWaveBox);
-
-    private readonly _vibratoSelect: HTMLSelectElement = buildOptions(select(), Config.vibratos.map(vibrato => vibrato.name));
-    private readonly _vibratoDropdown: HTMLButtonElement = button({ style: "margin-left:0em; height:1.5em; width: 10px; padding: 0px; font-size: 8px;", onclick: () => this._toggleDropdownMenu(DropdownID.Vibrato) }, "▼");
-    private readonly _vibratoSelectRow: HTMLElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("vibrato") }, "Vibrato:"), this._vibratoDropdown, div({ class: "selectContainer", style: "width: 61.5%;" }, this._vibratoSelect));
-    private readonly _vibratoDepthSlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.modulators.dictionary["vibrato depth"].maxRawVol, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeVibratoDepth(this._doc, oldValue, newValue), false);
-    private readonly _vibratoDepthRow: HTMLElement = div({ class: "selectRow dropFader" }, span({ class: "tip", style: "margin-left:4px;", onclick: () => this._openPrompt("vibratoDepth") }, "‣ Depth:"), this._vibratoDepthSlider.container);
-    private readonly _vibratoSpeedDisplay: HTMLSpanElement = span({ style: `color: ${ColorConfig.secondaryText}; font-size: smaller; text-overflow: clip;` }, "x1");
-    private readonly _vibratoSpeedSlider: Slider = new Slider(input({ style: "margin: 0; text-overflow: clip;", type: "range", min: "0", max: Config.modulators.dictionary["vibrato speed"].maxRawVol, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeVibratoSpeed(this._doc, oldValue, newValue), false);
-    private readonly _vibratoSpeedRow: HTMLElement = div({ class: "selectRow dropFader" }, span({ class: "tip", style: "margin-left:4px;", onclick: () => this._openPrompt("vibratoSpeed") }, "‣ Spd:"), this._vibratoSpeedDisplay, this._vibratoSpeedSlider.container);
-    private readonly _vibratoDelaySlider: Slider = new Slider(input({ style: "margin: 0;", type: "range", min: "0", max: Config.modulators.dictionary["vibrato delay"].maxRawVol, value: "0", step: "1" }), this._doc, (oldValue: number, newValue: number) => new ChangeVibratoDelay(this._doc, oldValue, newValue), false);
-    private readonly _vibratoDelayRow: HTMLElement = div({ class: "selectRow dropFader" }, span({ class: "tip", style: "margin-left:4px;", onclick: () => this._openPrompt("vibratoDelay") }, "‣ Delay:"), this._vibratoDelaySlider.container);
-    private readonly _vibratoTypeSelect: HTMLSelectElement = buildOptions(select(), Config.vibratoTypes.map(vibrato => vibrato.name));
-    private readonly _vibratoTypeSelectRow: HTMLElement = div({ class: "selectRow dropFader" }, span({ class: "tip", style: "margin-left:4px;", onclick: () => this._openPrompt("vibratoType") }, "‣ Type:"), div({ class: "selectContainer", style: "width: 61.5%;" }, this._vibratoTypeSelect));
-    private readonly _vibratoDropdownGroup: HTMLElement = div({ class: "editor-controls", style: `display: none;` }, this._vibratoDepthRow, this._vibratoSpeedRow, this._vibratoDelayRow, this._vibratoTypeSelectRow);
     private readonly _phaseModGroup: HTMLElement = div({ class: "editor-controls" });
     private readonly _feedbackTypeSelect: HTMLSelectElement = buildOptions(select(), Config.feedbacks.map(feedback => feedback.name));
     private readonly _feedbackRow1: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("feedbackType") }, "Feedback:"), div({ class: "selectContainer" }, this._feedbackTypeSelect));
@@ -1169,11 +1389,6 @@ export class SongEditor {
     private readonly _modFilterRows: HTMLElement[];
     private readonly _modFilterBoxes: HTMLSelectElement[];
     private readonly _modTargetIndicators: SVGElement[];
-
-    private readonly _upperNoteLimitInputBox: HTMLInputElement = input({ style: "width: 4em; font-size: 80%; ", id: "upperNoteLimitInputBox", type: "number", step: "1", min: 0, max: Config.maxPitch, value: 60 });
-    private readonly _upperNoteLimitRow: HTMLElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("upperNoteLimit") }, "Upper Note Limit:"), this._upperNoteLimitInputBox);
-    private readonly _lowerNoteLimitInputBox: HTMLInputElement = input({ style: "width: 4em; font-size: 80%; ", id: "lowerNoteLimitInputBox", type: "number", step: "1", min: 0, max: Config.maxPitch, value: 60 });
-    private readonly _lowerNoteLimitRow: HTMLElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("lowerNoteLimit") }, "Lower Note Limit:"), this._lowerNoteLimitInputBox);
 
     private readonly _feedback6OpTypeSelect: HTMLSelectElement = buildOptions(select(), Config.feedbacks6Op.map(feedback => feedback.name));
     private readonly _feedback6OpRow1: HTMLDivElement = div({ class: "selectRow" }, span({ class: "tip", onclick: () => this._openPrompt("feedbackType") }, "Feedback:"), div({ class: "selectContainer" }, this._feedback6OpTypeSelect));
@@ -1275,34 +1490,22 @@ export class SongEditor {
             div({ class: "effects-menu" }, this._effectsSelect),
         ),
         div({ class:"effectsOpDiv"},
-            this._transitionRow,
-            this._transitionDropdownGroup,
-            this._chordSelectRow,
+            this._transitionContainerRow,
+            this._chordContainerRow,
             this._chordDropdownGroup,
-            this._pitchShiftRow,
-            this._detuneSliderRow,
-            this._vibratoSelectRow,
-            this._vibratoDropdownGroup,
-            this._noteFilterTypeRow,
-            this._noteFilterRow,
-            this._noteFilterSimpleCutRow,
-            this._noteFilterSimplePeakRow,
-            this._distortionRow,
-            this._aliasingRow,
-            this._bitcrusherQuantizationRow,
-            this._bitcrusherFreqRow,
-            this._chorusRow,
-            this._echoSustainRow,
-            this._echoDelayRow,
-            this._reverbRow,
+            this._pitchShiftContainerRow,
+            this._detuneContainerRow,
+            this._vibratoContainerRow,
+            this._noteFilterContainerRow,
+            this._distortionContainerRow,
+            this._bitcrusherContainerRow,
+            this._chorusContainerRow,
+            this._echoContainerRow,
+            this._reverbContainerRow,
             this._ringModContainerRow,
-            this._phaserMixRow,
-            this._phaserFreqRow,
-            this._phaserFeedbackRow,
-            this._phaserStagesRow,
-            this._upperNoteLimitRow,
-            this._lowerNoteLimitRow,
-            this._invertWaveRow,
+            this._phaserContainerRow,
+            this._noteRangeContainerRow,
+            this._invertWaveContainerRow,
             this._granularContainerRow,
         ),
     );
@@ -1334,9 +1537,12 @@ export class SongEditor {
             this._instrumentImportButton,
         ),
     );
-    private readonly _instrumentSettingsTextRow: HTMLDivElement = div({ id: "instrumentSettingsText", style: `padding: 3px 0; max-width: 15em; text-align: center; color: ${ColorConfig.secondaryText};` },
-        "Instrument Settings"
-    );
+    private readonly _instrumentSettingsInputBox: InputBox = new InputBox(
+        input({ maxlength: "15", id: "instrumentSettingsText", type:"text", placeholder:"Instrument Settings", style: `padding: 3px 0; max-width: 15em; text-align: center; color: ${ColorConfig.secondaryText};` 
+        },), this._doc, (oldValue: string, newValue: string) => new ChangeChannelName(this._doc, oldValue, newValue, this._doc.channel));
+
+    private readonly _instrumentSettingsInputContainer: HTMLDivElement = div({}, this._instrumentSettingsInputBox.input);
+
     private readonly _instrumentTypeSelectRow: HTMLDivElement = div({ class: "selectRow", id: "typeSelectRow" },
         span({ class: "tip", onclick: () => this._openPrompt("instrumentType") }, "Type:"),
         div(
@@ -1364,7 +1570,6 @@ export class SongEditor {
     } 
 
     private readonly _instrumentSettingsGroup: HTMLDivElement = div({ class: "editor-controls" },
-        this._instrumentSettingsTextRow,
         this._instOptionsDiv,
         this._instrumentsButtonRow,
         // these could've been put into _instrumentSettingsGroup as well but I decided not to
@@ -1399,7 +1604,6 @@ export class SongEditor {
     private readonly _notesUpButton: HTMLButtonElement = button({ class: "notesUpButton", type: "button", title: "Move Notes Up" });
     private readonly _notesDownButton: HTMLButtonElement = button({ class: "notesDownButton", type: "button", title: "Move Notes Down" });
     private readonly _loopBarButton: HTMLButtonElement = button({ class: "loopBarButton", type: "button", title: "Loop only on the Currently Selected Bar" });
-    private readonly _fullscreenButton: HTMLButtonElement = button({ class: "fullscreenButton", type: "button", title: "Make the screen fit fully in your browser (Mobile Only)" });
     private readonly _patternEditorRow: HTMLDivElement = div({ style: "flex: 1; height: 100%; display: flex; overflow: hidden; justify-content: center;" },
         this._patternEditorPrev.container,
         this._patternEditor.container,
@@ -1422,7 +1626,6 @@ export class SongEditor {
         this._notesUpButton,
         this._notesDownButton,
         this._loopBarButton,
-        this._fullscreenButton,
         this.selectedPatternDiv,
     );
     private readonly _trackContainer: HTMLDivElement = div({ class: "trackContainer" },
@@ -1448,10 +1651,16 @@ export class SongEditor {
         div({ class: "selectContainer menu edit" },
             this._editMenu,
         ),
-        div({ class: "selectContainer menu preferences" },
-            this._optionsMenu,
-        ),
+        div({style: "display: flex; flex-direction: row; gap: 3px; "},
+            div({ id:"prefDropdown", class: "selectContainer menu preferences", style: "flex: 99;"},
+                this._optionsMenu,
+            ),
+            this._optionsButton
+        )
     );
+
+    private readonly _notifierPopup: HTMLDivElement = div({
+        style: "display: flex; flex-direction: row-reverse; align-items: center; gap: 10px;", id: "popup", onclick: this.closeNotif }, button({ type: "button", class: "delete-envelope", style: `flex: 1; background-color: ${ColorConfig.sampleFailed}` }), HTML.p());
 
     private readonly _sampleLoadingBar: HTMLDivElement = div({ style: `width: 0%; height: 100%; background-color: ${ColorConfig.indicatorPrimary};` });
     private readonly _sampleFailedBar: HTMLDivElement = div({ style: `width: 0%; height: 100%; background-color: ${ColorConfig.sampleFailed};` });
@@ -1516,6 +1725,7 @@ export class SongEditor {
     private readonly _songDetailsButton: HTMLButtonElement = button({class:"details-button"});
 
     private readonly _instrumentSettingsArea: HTMLDivElement = div({ class: "instrument-settings-area" },
+        this._instrumentSettingsInputContainer,
         this._instrumentSettingsGroup,
         this._modulatorGroup);
         // comment for ctrl+f mobile stuffs
@@ -1603,6 +1813,7 @@ export class SongEditor {
     private _openOperatorDropdowns: boolean[] = [];
     private _openPulseWidthDropdown: boolean = false;
     private _openUnisonDropdown: boolean = false;
+    private _openReverbDropdown: boolean = false;
 
     private outVolumeHistoricTimer: number = 0;
     private outVolumeHistoricCap: number = 0;
@@ -1845,7 +2056,6 @@ export class SongEditor {
         this._notesUpButton.addEventListener("click", this._notesUp);
         this._notesDownButton.addEventListener("click", this._notesDown);
         this._loopBarButton.addEventListener("click", this._tempLoopBar);
-        this._fullscreenButton.addEventListener("click", this._goFullscreen);
         this._patternArea.addEventListener("mousedown", this._refocusStageNotEditing);
         this._trackArea.addEventListener("mousedown", this.refocusStage);
 
@@ -1979,57 +2189,22 @@ export class SongEditor {
         this._openPrompt("sampleLoadingStatus");
     }
 
-    public static readonly _styleElement: HTMLStyleElement = document.head.appendChild(HTML.style({type: "text/css"}));
-
-    public static readonly _setLoopIcon: {[K: string]: string} = { 
-        "1": `
-        .songLoopButton::before {
-              mask-image: var(--loop-within-bar-symbol);
-              -webkit-mask-image: var(--loop-within-bar-symbol);
-            }
-        `,
-        "2": `
-        .songLoopButton::before {
-            mask-image: var(--loop-full-song-symbol);
-            -webkit-mask-image: var(--loop-full-song-symbol);
-          }
-        `,
-        "3": `
-        .songLoopButton::before {
-            mask-image: var(--dont-loop-symbol);
-            -webkit-mask-image: var(--dont-loop-symbol);
-          }
-        `,
-    }
-
     private _loopTypeEvent = (): void => {
     // This stuff makes it so then the loop shit only works when the value is NOT 3
-    if (this._doc.song.loopType == 3) {
-        this._doc.synth.loopRepeatCount = 0;
-        this._loopEditor.container.style.display = "none"; // setting the display to none instead of the opacity to 0 makes it so then you can't edit the values when in this mode
-        SongEditor._styleElement.textContent = SongEditor._setLoopIcon[3];
-        this._doc.synth.loopBarStart = -1;
-        this._doc.synth.loopBarEnd = -1;
-        this._loopEditor.setLoopAt(this._doc.synth.loopBarStart, this._doc.synth.loopBarEnd);
-        this._loopBarButton.style.display = "none";
-        this._trackAndMuteContainer.style.marginBottom = "0.3em";
-        } else if (this._doc.song.loopType == 2) {
-            this._doc.synth.loopRepeatCount = -1;
-            this._loopEditor.container.style.display = "none";
-            SongEditor._styleElement.textContent = SongEditor._setLoopIcon[2];	
+
+        const loopTypeNum = this._doc.song.loopType;
+        this._muteEditor._loopButtonInput.setAttribute("class", "songLoopButton a"+String(loopTypeNum));
+
+        this._doc.synth.loopRepeatCount = loopTypeNum == 3 ? 0 : -1;
+        this._loopEditor.container.style.display = loopTypeNum == 1 ?  "" : "none";
+        this._loopBarButton.style.display = this._doc.prefs.displayShortcutButtons && loopTypeNum == 1 ? "" : "none";
+        this._trackAndMuteContainer.style.marginBottom = loopTypeNum == 1 ? "" : "0.3em";
+
+        if (loopTypeNum != 1) {
             this._doc.synth.loopBarStart = -1;
             this._doc.synth.loopBarEnd = -1;
             this._loopEditor.setLoopAt(this._doc.synth.loopBarStart, this._doc.synth.loopBarEnd);
-            this._loopBarButton.style.display = "none";
-            this._trackAndMuteContainer.style.marginBottom = "0.3em";
-        } else if (this._doc.song.loopType == 1) {
-            this._doc.synth.loopRepeatCount = -1;
-            this._loopEditor.container.style.display = "";
-            SongEditor._styleElement.textContent = SongEditor._setLoopIcon[1];	
-            this._loopBarButton.style.display = this._doc.prefs.displayShortcutButtons ? "" : "none";
-            this._trackAndMuteContainer.style.marginBottom = "";
         }
-
     }
 
     private _updateSampleLoadingBar(_e: Event): void {
@@ -2111,6 +2286,11 @@ export class SongEditor {
                 target = this._unisonDropdown;
                 this._openUnisonDropdown = this._openUnisonDropdown ? false : true;
                 group = this._unisonDropdownGroup;
+                break;
+            case DropdownID.Reverb:
+                target = this._reverbDropdown;
+                this._openReverbDropdown = this._openReverbDropdown ? false : true;
+                group = this._reverbDropdownGroup;
                 break;
         }
 
@@ -2262,6 +2442,10 @@ export class SongEditor {
                 return this._decimalOffsetSlider;
             case Config.modulators.dictionary["reverb"].index:
                 return this._reverbSlider;
+            case Config.modulators.dictionary["reverb wet"].index:
+                return this._reverbWetSlider;
+            case Config.modulators.dictionary["reverb dry"].index:
+                return this._reverbDrySlider;
             case Config.modulators.dictionary["distortion"].index:
                 return this._distortionSlider;
              case Config.modulators.dictionary["ring modulation"].index:
@@ -2359,6 +2543,14 @@ export class SongEditor {
             this._promptContainer.style.display = "none";
             this._promptContainerBG.style.display = "none";
             this._promptContainer.removeChild(this.prompt.container);
+            if (this.prompt instanceof PreferencesPrompt) {
+                // revert unsaved preferences
+                this._doc.prefs.reload();
+                Layout.setLayout(this._doc.prefs.layout);
+                ColorConfig.setTheme(this._doc.prefs.colorTheme);
+                // update UI to reflect preferences
+                this.whenUpdated();
+            }
             this.prompt.cleanUp();
             this.prompt = null;
             this.refocusStage();
@@ -2472,6 +2664,9 @@ export class SongEditor {
                 case "presetsPrompt":
                     this.prompt = new PresetPrompt(this._doc);
                     break;
+                case "preferences":
+                    this.prompt = new PreferencesPrompt(this._doc);
+                    break;
                 default:
                     this.prompt = new TipPrompt(this._doc, promptName);
                     break;
@@ -2525,7 +2720,7 @@ export class SongEditor {
     public changeBarScrollPos(offset: number) {
         this._barScrollBar.changePos(offset);
     }
-    
+
     public static readonly mobileUI: { [name: string]: string } = {
         "landscape": `
 
@@ -2541,6 +2736,8 @@ export class SongEditor {
             .beepboxEditor {
                 display: flex;
                 justify-content: space-between;
+                max-height: 100dvh;
+                overflow-y: hidden;
             }
 
             .instrument-settings-area {
@@ -2563,7 +2760,7 @@ export class SongEditor {
             }
 
             .mobileMenu {
-                height: 100vh !important;
+                height: 100dvh !important;
                 width: 64px !important;
 
                 display: flex;
@@ -2571,15 +2768,18 @@ export class SongEditor {
             }
 
             .pattern-area {
-                height: 100vh !important;
-                max-height: 100vh !important;
+                height: 100dvh !important;
+                max-height: 100dvh !important;
+                width: 0 !important;
+                flex-grow: 1;
+                max-height: unset !important;
             }
 
             .play-pause-area2 {
-                height: 100vh !important;
+                height: 100dvh !important;
                 width: 4vw !important;
                 bottom: 0 !important;
-                right: 16vw !important;
+                right: 16dvw !important;
                 left: unset !important;
             }
 
@@ -2593,7 +2793,7 @@ export class SongEditor {
             }
 
             .track-area {
-                width: 78vw !important;
+                width: 78dvw !important;
             }
 
             .mobilePatternButton, .mobileTrackButton, .mobileSettingsButton {
@@ -2619,7 +2819,7 @@ export class SongEditor {
 
             .beepboxEditor {
                 display: flex !important;
-                height: 100vh;
+                height: 100dvh;
                 flex-direction: column;
                 justify-content: space-between;
                 gap: 5px;
@@ -2628,7 +2828,7 @@ export class SongEditor {
             .play-pause-area2 {
                 height: unset !important;
                 width: 100% !important
-                bottom: 16vh !important;
+                bottom: 16dvh !important;
                 right: unset !important;
                 left: 0 !important;
             }
@@ -2643,7 +2843,7 @@ export class SongEditor {
                 display: flex;
                 flex-direction: row;
                 height: 64px;
-                width: 100vw
+                width: 100dvw
             }
             
             .pattern-area {
@@ -2668,7 +2868,7 @@ export class SongEditor {
 
             .playback-bar-controls2 {
                 flex-direction: row !important;
-                height: 3vh;
+                height: 3dvh;
             }
             
             .mobilePlayButton, .mobilePauseButton, .mobilePrevBarButton, .mobileNextBarButton {
@@ -2677,7 +2877,7 @@ export class SongEditor {
             }
 
             .track-area {
-                width: 98vw !important;
+                width: 98dvw !important;
             }
 
             .mobilePatternButton, .mobileTrackButton, .mobileSettingsButton {
@@ -2688,58 +2888,11 @@ export class SongEditor {
         `
     }
 
-    // for custom fonts
-    private static readonly _mobileUIStyleElement: HTMLStyleElement = document.head.appendChild(HTML.style({ type: "text/css" }));
-
-    public static setMobileUi(name: string): void {
-        let mobileUI: string = this.mobileUI[name];
-            if (mobileUI == undefined) mobileUI = this.mobileUI["horizontal"];
-            this._mobileUIStyleElement.textContent = mobileUI;
-        }
-
-        public static getMobileUi(): string {
-            return this._mobileUIStyleElement.textContent as string;
-        } 
-
-    public whenUpdated = (): void => {
-        const prefs: Preferences = this._doc.prefs;
-        this._muteEditor.container.style.display = prefs.enableChannelMuting ? "" : "none";
-        const trackBounds: DOMRect = this._trackVisibleArea.getBoundingClientRect();
-        this._doc.trackVisibleBars = Math.floor((trackBounds.right - trackBounds.left - (prefs.enableChannelMuting ? 32 : 0)) / this._doc.getBarWidth());
-        this._doc.trackVisibleChannels = Math.floor((trackBounds.bottom - trackBounds.top - 30) / ChannelRow.patternHeight);
-        for (let i: number = this._doc.song.pitchChannelCount + this._doc.song.noiseChannelCount; i < this._doc.song.channels.length; i++) {
-            const channel: Channel = this._doc.song.channels[i];
-            for (let j: number = 0; j < channel.instruments.length; j++) {
-                this._doc.synth.determineInvalidModulators(channel.instruments[j]);
-            }
-        }
-        this._loopTypeEvent();
-        this._barScrollBar.render();
-        this._trackEditor.render();
-        this._muteEditor.render();
-
-        this._trackAndMuteContainer.scrollLeft = this._doc.barScrollPos * this._doc.getBarWidth();
-		this._trackAndMuteContainer.scrollTop = this._doc.channelScrollPos * ChannelRow.patternHeight;
-
-        if (document.activeElement != this._patternEditor.modDragValueLabel && this._patternEditor.editingModLabel) {
-            this._patternEditor.stopEditingModLabel(false);
-        }
-
-        this._piano.container.style.display = prefs.showLetters ? "" : "none";
-        this._octaveScrollBar.container.style.display = prefs.showScrollBar ? "" : "none";
-        this._barScrollBar.container.style.display = this._doc.song.barCount > this._doc.trackVisibleBars ? "" : "none";
-        this._volumeBarBox.style.display = this._doc.prefs.displayVolumeBar ? "" : "none";
-        this._globalOscscopeContainer.style.display = this._doc.prefs.showOscilloscope ? "" : "none";
-        this._doc.synth.oscEnabled = this._doc.prefs.showOscilloscope;
-        this._sampleLoadingStatusContainer.style.display = this._doc.prefs.showSampleLoadingStatus ? "" : "none";
-        this._instrumentCopyGroup.style.display = this._doc.prefs.instrumentCopyPaste ? "" : "none";
-        this._instrumentExportGroup.style.display = this._doc.prefs.instrumentImportExport ? "" : "none";
-        if (document.getElementById('text-content'))
-            document.getElementById('text-content')!.style.display = this._doc.prefs.showDescription ? "" : "none";
-
+    // MARK: patternEditorStuffs
+    public patternEditorStuffs = (prefs: Preferences): void => {
         // comment for ctrl+f mobile stuffs
 
-            if (!isMobile) {
+        if (!isMobile) {
                 this._playPauseAreaMobile.style.display = "none";
 
                 if (window.localStorage.getItem("tutorialComplete") != "true") {
@@ -2757,7 +2910,7 @@ export class SongEditor {
 
             if (this._doc.selection.boxSelectionWidth*this._doc.selection.boxSelectionHeight > 1) {
                 this.selectedPatternCounter.innerHTML = String(this._doc.selection.boxSelectionWidth*this._doc.selection.boxSelectionHeight);
-                this.selectedPatternDiv.style.display = this._doc.prefs.selectionCounter ? "" : "none";
+                this.selectedPatternDiv.style.display = prefs.selectionCounter ? "" : "none";
                 this.selectedPatternDiv.style.left = prefs.showLetters ? "40px" : "10px";
                 this.selectedPatternDiv.style.top = prefs.displayShortcutButtons ? "200px" : "10px";
                 this.selectedPatternDiv.style.right = "";
@@ -2765,7 +2918,7 @@ export class SongEditor {
                 this.selectedPatternDiv.style.display = "none";
             }
 
-            if (this._doc.prefs.showDescription == false) {
+            if (prefs.showDescription == false) {
                 beepboxEditorContainer.style.paddingBottom = "0";
                 beepboxEditorContainer.style.borderStyle = "none";
             } else {
@@ -2813,8 +2966,7 @@ export class SongEditor {
             this._duplicateButton.style.left = prefs.showLetters ? "70px" : "40px";   
             this._notesUpButton.style.left = prefs.showLetters ? "40px" : "10px";
             this._notesDownButton.style.left = prefs.showLetters ? "70px" : "40px";
-            this._loopBarButton.style.left = prefs.showLetters ? "40px" : "10px";  
-            this._fullscreenButton.style.display = "none";       
+            this._loopBarButton.style.left = prefs.showLetters ? "40px" : "10px";      
             const secondImage = document.getElementById("secondImage");
             if (secondImage != null) {
             secondImage!.style.minHeight = "100vh"; }
@@ -2828,7 +2980,7 @@ export class SongEditor {
 
             if (this._doc.selection.boxSelectionWidth*this._doc.selection.boxSelectionHeight > 1) {
                 this.selectedPatternCounter.innerHTML = String(this._doc.selection.boxSelectionWidth*this._doc.selection.boxSelectionHeight);
-                this.selectedPatternDiv.style.display = this._doc.prefs.selectionCounter ? "" : "none";
+                this.selectedPatternDiv.style.display = prefs.selectionCounter ? "" : "none";
                 this.selectedPatternDiv.style.right = "104.5%";
                 this.selectedPatternDiv.style.left = "";
                 this.selectedPatternDiv.style.top = prefs.displayShortcutButtons ? "200px" : "10px";
@@ -2863,7 +3015,6 @@ export class SongEditor {
             this._notesUpButton.style.left = "-80px";
             this._notesDownButton.style.left = "-50px"; 
             this._loopBarButton.style.left = "-50px";
-            this._fullscreenButton.style.display = "none";
             beepboxEditorContainer.style.paddingBottom = "";
             beepboxEditorContainer.style.borderStyle = "";
             const secondImage = document.getElementById("secondImage");
@@ -2880,7 +3031,7 @@ export class SongEditor {
 
         this.selectedPatternDiv.style.display = "none";
 
-        if (this._doc.prefs.oldMobileLayout != true) {
+        if (prefs.oldMobileLayout != true) {
             //this._promptContainer.style.left = "50vw";
 
             this._instSettingMode == 1 ? this._instrumentDiv.style.display = "" : this._instrumentDiv.style.display = "none";
@@ -2920,8 +3071,8 @@ export class SongEditor {
             this._playPauseAreaMobile.style.display = this._menuMode == 1 ? "flex" : "none";
         }
 
-        this.mainLayer.style.minHeight = "80vh";
-        beepboxEditorContainer.style.maxHeight = "80vh";
+        this.mainLayer.style.minHeight = "80dvh";
+        beepboxEditorContainer.style.maxHeight = "80dvh";
 
         this._mobilePatternButton.setAttribute("class", this._menuMode == 1 ? "mobilePatternButton focused" : "mobilePatternButton");
         this._mobileTrackButton.setAttribute("class", this._menuMode == 2 ? "mobileTrackButton focused" : "mobileTrackButton");
@@ -2939,7 +3090,7 @@ export class SongEditor {
         const textContentMobile = document.getElementById('text-content');
         textContentMobile!.style.display = "none";
 
-        this._trackAndMuteContainer.style.maxHeight = "85vh";
+        this._trackAndMuteContainer.style.maxHeight = "85dvh";
         playPauseArea!.style.display = "flex";
         playPauseArea!.style.flexDirection = "column";
 
@@ -2991,19 +3142,14 @@ export class SongEditor {
             this._notesDownButton.style.left = prefs.showScrollBar ? "2px" : "2px";
             this._loopBarButton.style.top = prefs.showScrollBar ? "300px" : "300px";
             this._loopBarButton.style.left = prefs.showScrollBar ? "2px" : "2px";
-            this._fullscreenButton.style.display = "none";
             this._zoomInButton.style.display = "none";
             this._zoomOutButton.style.display = "none";
             this._patternArea.style.paddingLeft = prefs.showScrollBar ? "32px" : "32px" ;
             beepboxEditorContainer.style.paddingTop = "0px";
+        }
     }
-        this._patternEditor.render();
-
-        // make the names of these two variables as short as possible for readability
-        // also, these two variables are used for the effects tab as well, should they be renamed?
-        // the theme variables are named "icon" to prevent people getting confused and thinking they're svg
-        const textOnIcon: string = ColorConfig.getComputed("--text-enabled-icon") !== "" ? ColorConfig.getComputed("--text-enabled-icon") : "✓ ";
-        const textOffIcon: string = ColorConfig.getComputed("--text-disabled-icon") !== "" ? ColorConfig.getComputed("--text-disabled-icon") : "　";
+    // MARK: RenderPreferences
+    public renderPreferences = (prefs: Preferences, textOnIcon: string, textOffIcon: string): void =>  {
         const optionCommands: ReadonlyArray<string> = [ // ctrl+f for: preferences stuff
             "Technical",
             (prefs.autoPlay ? textOnIcon : textOffIcon) + "Auto Play on Load",
@@ -3015,6 +3161,7 @@ export class SongEditor {
             (prefs.enableChannelMuting ? textOnIcon : textOffIcon) + "Enable Channel Muting",
             (prefs.instrumentCopyPaste ? textOnIcon : textOffIcon) + "Enable Copy/Paste Buttons",
             (prefs.instrumentImportExport ? textOnIcon : textOffIcon) + "Enable Import/Export Buttons",
+            (prefs.instrumentButtonsAtTop ? textOnIcon : textOffIcon) + "Display instrument buttons at top",
             (prefs.displayBrowserUrl ? textOnIcon : textOffIcon) + "Enable Song Data in URL",
             (prefs.closePromptByClickoff ? textOnIcon : textOffIcon) + "Close Prompts on Click Off",
             (prefs.oldMobileLayout ? textOnIcon : textOffIcon) + "Use the Old mobile layout (Reload)",
@@ -3036,105 +3183,61 @@ export class SongEditor {
             (prefs.frostedGlassBackground ? textOnIcon : textOffIcon) + "Use Frosted Glass Prompt Backdrop",
             (prefs.displayShortcutButtons ? textOnIcon : textOffIcon) + "Display Mobile Shortcut Buttons",
             (prefs.oldModNotes ? textOnIcon : textOffIcon) + "Use Old Mod Notes",
+            (prefs.newEffectMenu ? textOnIcon : textOffIcon) + "Collapsable Effects",
             (prefs.selectionCounter ? textOnIcon : textOffIcon) + "Selection Counter",
+            (prefs.preferencesButton ? textOnIcon : textOffIcon) + "Enable Preferences Button",
             "> Set Layout",
             "> Set Theme",
             "> Set Font",
             "> Custom Theme",
         ];
-                // Technical dropdown
-                const technicalOptionGroup: HTMLOptGroupElement = <HTMLOptGroupElement>this._optionsMenu.children[1];
+        // Technical dropdown
+        const technicalOptionGroup: HTMLOptGroupElement = <HTMLOptGroupElement>this._optionsMenu.children[1]
 
-                // how do you get the length of an optgroup?
-                for (let i: number = 0; i < technicalOptionGroup.children.length; i++) {
-                    const option: HTMLOptionElement = <HTMLOptionElement>technicalOptionGroup.children[i];
-                    if (option.textContent != optionCommands[i + 1]) option.textContent = optionCommands[i + 1];
-                }
-        
-                // Appearance dropdown
-                const appearanceOptionGroup: HTMLOptGroupElement = <HTMLOptGroupElement>this._optionsMenu.children[2];
-        
-                // how do you get the length of an optgroup?
-                for (let i: number = 0; i < appearanceOptionGroup.children.length; i++) { 
-                    const option: HTMLOptionElement = <HTMLOptionElement>appearanceOptionGroup.children[i];
-                    if (option.textContent != optionCommands[i + (technicalOptionGroup.children.length+2)]) option.textContent = optionCommands[i + (technicalOptionGroup.children.length+2)];
+        for (let i: number = 0; i < technicalOptionGroup.children.length; i++) {
+            const option: HTMLOptionElement = <HTMLOptionElement>technicalOptionGroup.children[i];
+            if (option.textContent != optionCommands[i + 1]) option.textContent = optionCommands[i + 1];
         }
 
-        const channel: Channel = this._doc.song.channels[this._doc.channel];
-        const instrumentIndex: number = this._doc.getCurrentInstrument();
-        const instrument: Instrument = channel.instruments[instrumentIndex];
-        const wasActive: boolean = this.mainLayer.contains(document.activeElement);
-        const activeElement: Element | null = document.activeElement;
-        const colors: ChannelColors = ColorConfig.getChannelColor(this._doc.song, this._doc.channel);
+        // Appearance dropdown
+        const appearanceOptionGroup: HTMLOptGroupElement = <HTMLOptGroupElement>this._optionsMenu.children[2];
 
-        for (let i: number = this._effectsSelect.childElementCount - 1; i < Config.effectOrder.length; i++) {
-            this._effectsSelect.appendChild(option({ value: i }));
+        for (let i: number = 0; i < appearanceOptionGroup.children.length; i++) { 
+            const option: HTMLOptionElement = <HTMLOptionElement>appearanceOptionGroup.children[i];
+            if (option.textContent != optionCommands[i + (technicalOptionGroup.children.length+2)]) option.textContent = optionCommands[i + (technicalOptionGroup.children.length+2)];
         }
-        this._effectsSelect.selectedIndex = -1;
-        for (let i: number = 0; i < Config.effectOrder.length; i++) {
-            let effectFlag: number = Config.effectOrder[i];
-            const selected: boolean = ((instrument.effects & (1 << effectFlag)) != 0);
-            const label: string = (selected ? textOnIcon : textOffIcon ) + Config.effectNames[effectFlag];
-            const option: HTMLOptionElement = <HTMLOptionElement>this._effectsSelect.children[i + 1];
-            if (option.textContent != label) option.textContent = label;
-        }
+    }
 
-        setSelectedValue(this._scaleSelect, this._doc.song.scale);
-        this._scaleSelect.title = Config.scales[this._doc.song.scale].realName;
-        setSelectedValue(this._keySelect, Config.keys.length - 1 - this._doc.song.key);
-        this._octaveStepper.value = Math.round(this._doc.song.octave).toString();
-        this._tempoSlider.updateValue(Math.max(0, Math.round(this._doc.song.tempo)));
-        this._tempoStepper.value = Math.round(this._doc.song.tempo).toString();
-        this._songTitleInputBox.updateValue(this._doc.song.title);
-        if (this._doc.synth.isFilterModActive(false, 0, 0, true)) {
-            this._songEqFilterEditor.render(true, this._ctrlHeld || this._shiftHeld);
-        } else {
-            this._songEqFilterEditor.render();
-        }
-
-        this._eqFilterTypeRow.style.setProperty("--text-color-lit", colors.primaryNote);
-        this._eqFilterTypeRow.style.setProperty("--text-color-dim", colors.secondaryNote);
-        this._eqFilterTypeRow.style.setProperty("--background-color-lit", colors.primaryChannel);
-        this._eqFilterTypeRow.style.setProperty("--background-color-dim", colors.secondaryChannel);
-
-        if (instrument.eqFilterType) {
-            this._eqFilterSimpleButton.classList.remove("deactivated");
-            this._eqFilterAdvancedButton.classList.add("deactivated");
-            this._eqFilterRow.style.display = "none";
-            this._eqFilterSimpleCutRow.style.display = "";
-            this._eqFilterSimplePeakRow.style.display = "";
-        } else {
-            this._eqFilterSimpleButton.classList.add("deactivated");
-            this._eqFilterAdvancedButton.classList.remove("deactivated");
-            this._eqFilterRow.style.display = "";
-            this._eqFilterSimpleCutRow.style.display = "none";
-            this._eqFilterSimplePeakRow.style.display = "none";
-        }
-
-        setSelectedValue(this._rhythmSelect, this._doc.song.rhythm);
-
+    // MARK: renderChannelData
+    // Gonna make notes of where some code is so then its easy to determine which sections could be optimized
+    prevChannel = -1;
+    renderChannelData = (prefs: Preferences, instrumentIndex: number, instrument: Instrument, colors: ChannelColors, channel: Channel): void => {
         if (!this._doc.song.getChannelIsMod(this._doc.channel)) {
 
-            this._customInstrumentSettingsGroup.style.display = "";
-            this._panSliderRow.style.display = "";
-            this._panDropdownGroup.style.display = (this._openPanDropdown ? "" : "none");
-            this._detuneSliderRow.style.display = "";
-            this._instrumentVolumeSliderRow.style.display = "";
-            this._instrumentTypeSelectRow.style.setProperty("display", "");
-            this._instrumentSettingsGroup.insertBefore(this._instrumentExportGroup, this._instrumentSettingsGroup.firstChild);
-            this._instrumentSettingsGroup.insertBefore(this._instrumentCopyGroup, this._instrumentSettingsGroup.firstChild);
-            this._instrumentSettingsGroup.insertBefore(this._instrumentsButtonRow, this._instrumentSettingsGroup.firstChild);
-            this._instrumentSettingsGroup.insertBefore(this._instrumentSettingsTextRow, this._instrumentSettingsGroup.firstChild);
-
-            if (this._doc.song.channels[this._doc.channel].name == "") {
-                this._instrumentSettingsTextRow.textContent = "Instrument Settings";
-            }
-            else {
-                this._instrumentSettingsTextRow.textContent = this._doc.song.channels[this._doc.channel].name;
-            }
-
+            this._instrumentSettingsGroup.style.display = "";
             this._modulatorGroup.style.display = "none";
 
+            this._instrumentSettingsGroup.style.color = ColorConfig.getChannelColor(this._doc.song, this._doc.channel).primaryNote;
+
+            if (this.prevChannel != this._doc.channel) {
+                this._instrumentSettingsInputBox.input.placeholder = "Instrument Settings";
+                this.prevChannel = this._doc.channel;
+            }
+
+            // MARK: Pitch/Noise Channel
+            this._customInstrumentSettingsGroup.style.display = "";
+            this._instrumentVolumeSliderRow.style.display = "";
+            this._instrumentTypeSelectRow.style.setProperty("display", "");
+
+            if (prefs.instrumentButtonsAtTop) {
+                this._instrumentSettingsGroup.insertBefore(this._instrumentExportGroup, this._instrumentSettingsGroup.firstChild);
+                this._instrumentSettingsGroup.insertBefore(this._instrumentCopyGroup, this._instrumentSettingsGroup.firstChild);
+            } else {
+                this._instrumentSettingsGroup.appendChild(this._instrumentCopyGroup);
+                this._instrumentSettingsGroup.appendChild(this._instrumentExportGroup);
+            }
+            this._instrumentSettingsGroup.insertBefore(this._instrumentsButtonRow, this._instrumentSettingsGroup.firstChild);
+            
             // Check if current viewed pattern on channel is used anywhere
             // + Check if current instrument on channel is used anywhere
             // + Check if a mod targets this
@@ -3159,351 +3262,23 @@ export class SongEditor {
                 setSelectedValue(this._pitchedPresetSelect, instrument.preset, true);
             }
 
-            if (instrument.type == InstrumentType.noise) {
-                this._chipWaveSelectRow.style.display = "none";
-		    						// advloop addition
-                        this._useChipWaveAdvancedLoopControlsRow.style.display = "none";
-                        this._chipWaveLoopModeSelectRow.style.display = "none";
-                        this._chipWaveLoopStartRow.style.display = "none";
-                        this._chipWaveLoopEndRow.style.display = "none";
-                        this._chipWaveStartOffsetRow.style.display = "none";
-                        this._chipWavePlayBackwardsRow.style.display = "none";
-                        // advloop addition
-                this._chipNoiseSelectRow.style.display = "";
-                setSelectedValue(this._chipNoiseSelect, instrument.chipNoise, true);
-            } else {
-                this._chipNoiseSelectRow.style.display = "none";
-            }
-            if (instrument.type == InstrumentType.spectrum) {
-                this._chipWaveSelectRow.style.display = "none";
-		    						// advloop addition
-                        this._useChipWaveAdvancedLoopControlsRow.style.display = "none";
-                        this._chipWaveLoopModeSelectRow.style.display = "none";
-                        this._chipWaveLoopStartRow.style.display = "none";
-                        this._chipWaveLoopEndRow.style.display = "none";
-                        this._chipWaveStartOffsetRow.style.display = "none";
-                        this._chipWavePlayBackwardsRow.style.display = "none";
-                        // advloop addition
-                this._spectrumRow.style.display = "";
-                this._spectrumEditor.render();
-            } else {
-                this._spectrumRow.style.display = "none";
-            }
-            if (instrument.type == InstrumentType.harmonics || instrument.type == InstrumentType.pickedString) {
-                this._chipWaveSelectRow.style.display = "none";
-		    						// advloop addition
-                        this._useChipWaveAdvancedLoopControlsRow.style.display = "none";
-                        this._chipWaveLoopModeSelectRow.style.display = "none";
-                        this._chipWaveLoopStartRow.style.display = "none";
-                        this._chipWaveLoopEndRow.style.display = "none";
-                        this._chipWaveStartOffsetRow.style.display = "none";
-                        this._chipWavePlayBackwardsRow.style.display = "none";
-                        // advloop addition
-                this._harmonicsRow.style.display = "";
-                this._harmonicsEditor.render();
-            } else {
-                this._harmonicsRow.style.display = "none";
-            }
-            if (instrument.type == InstrumentType.pickedString) {
-                this._chipWaveSelectRow.style.display = "none";
-		    						// advloop addition
-                        this._useChipWaveAdvancedLoopControlsRow.style.display = "none";
-                        this._chipWaveLoopModeSelectRow.style.display = "none";
-                        this._chipWaveLoopStartRow.style.display = "none";
-                        this._chipWaveLoopEndRow.style.display = "none";
-                        this._chipWaveStartOffsetRow.style.display = "none";
-                        this._chipWavePlayBackwardsRow.style.display = "none";
-                        // advloop addition
-                this._stringSustainRow.style.display = "";
-                this._stringSustainSlider.updateValue(instrument.stringSustain);
-                this._stringSustainLabel.textContent = Config.enableAcousticSustain ? "Sustain (" + Config.sustainTypeNames[instrument.stringSustainType].substring(0,1).toUpperCase() + "):" : "Sustain:";
-            } else {
-                this._stringSustainRow.style.display = "none";
-            }
-            if (instrument.type == InstrumentType.drumset) {
-                this._drumsetGroup.style.display = "";
-                this._chipWaveSelectRow.style.display = "none";
-		    						// advloop addition
-                        this._useChipWaveAdvancedLoopControlsRow.style.display = "none";
-                        this._chipWaveLoopModeSelectRow.style.display = "none";
-                        this._chipWaveLoopStartRow.style.display = "none";
-                        this._chipWaveLoopEndRow.style.display = "none";
-                        this._chipWaveStartOffsetRow.style.display = "none";
-                        this._chipWavePlayBackwardsRow.style.display = "none";
-                        // advloop addition
-                this._fadeInOutRow.style.display = "none";
-                for (let i: number = 0; i < Config.drumCount; i++) {
-                    setSelectedValue(this._drumsetEnvelopeSelects[i], instrument.drumsetEnvelopes[i]);
-                    this._drumsetSpectrumEditors[i].render();
-                }
-            } else {
-                this._drumsetGroup.style.display = "none";
-                this._fadeInOutRow.style.display = "";
-                this._fadeInOutEditor.render();
-            }
+            // Instrument setting tabs
+            let instSettingsTabs = prefs.instrumentSettingsSimplifier || isMobile;
+            this._instrumentDiv.style.display = (this._instSettingMode == 1 && instSettingsTabs) || !instSettingsTabs ?  "" : "none";
+            this._effectDiv.style.display = (this._instSettingMode == 2 && instSettingsTabs) || !instSettingsTabs ? "" : "none";
+            this._envelopeDiv.style.display = (this._instSettingMode == 3 && instSettingsTabs) || !instSettingsTabs ? "" : "none";
+            this._instOptionsDiv.style.display = instSettingsTabs ? "" : "none";
 
-            if (instrument.type == InstrumentType.chip) {
-                this._chipWaveSelectRow.style.display = "";
-		    						// advloop addition
-                        this._useChipWaveAdvancedLoopControlsRow.style.display = "";
-                        if (instrument.isUsingAdvancedLoopControls) {
-                            this._chipWaveLoopModeSelectRow.style.display = "";
-                            this._chipWaveLoopStartRow.style.display = "";
-                            this._chipWaveLoopEndRow.style.display = "";
-                            this._chipWaveStartOffsetRow.style.display = "";
-                            this._chipWavePlayBackwardsRow.style.display = "";
-                        } else {
-                            this._chipWaveLoopModeSelectRow.style.display = "none";
-                            this._chipWaveLoopStartRow.style.display = "none";
-                            this._chipWaveLoopEndRow.style.display = "none";
-                            this._chipWaveStartOffsetRow.style.display = "none";
-                            this._chipWavePlayBackwardsRow.style.display = "none";
-                        }
-                        // advloop addition
-                setSelectedValue(this._chipWaveSelect, instrument.chipWave);
-		    						 // advloop addition
-                        this._useChipWaveAdvancedLoopControlsBox.checked = instrument.isUsingAdvancedLoopControls ? true : false;
-                        setSelectedValue(this._chipWaveLoopModeSelect, instrument.chipWaveLoopMode);
-                        this._chipWaveLoopStartStepper.value = instrument.chipWaveLoopStart + "";
-                        // this._chipWaveLoopStartStepper.max = (chipWaveLength - 1) + "";
-                        this._chipWaveLoopEndStepper.value = instrument.chipWaveLoopEnd + "";
-                        // this._chipWaveLoopEndStepper.max = (chipWaveLength - 1) + "";
-                        this._chipWaveStartOffsetStepper.value = instrument.chipWaveStartOffset + "";
-                        // this._chipWaveStartOffsetStepper.max = (chipWaveLength - 1) + "";
-                        this._chipWavePlayBackwardsBox.checked = instrument.chipWavePlayBackwards ? true : false;
-                        // advloop addition
-            }
-
-            if (instrument.type == InstrumentType.customChipWave) {
-                this._customWaveDraw.style.display = "";
-                this._chipWaveSelectRow.style.display = "none";
-		    						// advloop addition
-                        this._useChipWaveAdvancedLoopControlsRow.style.display = "none";
-                        this._chipWaveLoopModeSelectRow.style.display = "none";
-                        this._chipWaveLoopStartRow.style.display = "none";
-                        this._chipWaveLoopEndRow.style.display = "none";
-                        this._chipWaveStartOffsetRow.style.display = "none";
-                        this._chipWavePlayBackwardsRow.style.display = "none";
-                        // advloop addition
-            }
-            else {
-                this._customWaveDraw.style.display = "none";
-            }
-
-            if (instrument.type == InstrumentType.supersaw) {
-				this._supersawDynamismRow.style.display = "";
-				this._supersawSpreadRow.style.display = "";
-				this._supersawShapeRow.style.display = "";
-				this._supersawDynamismSlider.updateValue(instrument.supersawDynamism);
-				this._supersawSpreadSlider.updateValue(instrument.supersawSpread);
-				this._supersawShapeSlider.updateValue(instrument.supersawShape);
-			} else {
-				this._supersawDynamismRow.style.display = "none";
-				this._supersawSpreadRow.style.display = "none";
-				this._supersawShapeRow.style.display = "none";
-			}
-            if (instrument.type == InstrumentType.pwm || instrument.type == InstrumentType.supersaw) {
-                this._chipWaveSelectRow.style.display = "none";
-		    						// advloop addition
-                        this._useChipWaveAdvancedLoopControlsRow.style.display = "none";
-                        this._chipWaveLoopModeSelectRow.style.display = "none";
-                        this._chipWaveLoopStartRow.style.display = "none";
-                        this._chipWaveLoopEndRow.style.display = "none";
-                        this._chipWaveStartOffsetRow.style.display = "none";
-                        this._chipWavePlayBackwardsRow.style.display = "none";
-                        // advloop addition
-                this._pulseWidthRow.style.display = "";
-                this._pulseWidthSlider.input.title = prettyNumber(instrument.pulseWidth) + "%";
-                this._pulseWidthSlider.updateValue(instrument.pulseWidth);
-
-                // this._decimalOffsetRow.style.display = "";
-                this._decimalOffsetSlider.input.title = instrument.decimalOffset / 100 <= 0 ? "none" : "-" + prettyNumber(instrument.decimalOffset / 100) + "%";
-                this._decimalOffsetSlider.updateValue(99 - instrument.decimalOffset);
-
-                // this._pulseWidthDropdownGroup.style.display = "";
-                this._pulseWidthDropdownGroup.style.display = (this._openPulseWidthDropdown ? "" : "none");
-            } else {
-                this._pulseWidthRow.style.display = "none";
-                // this._decimalOffsetRow.style.display = "none";
-                this._pulseWidthDropdownGroup.style.display = "none";
-            }
-
-
-            if (instrument.type == InstrumentType.fm || instrument.type == InstrumentType.fm6op) {
-                this._phaseModGroup.style.display = "";
-                this._feedbackRow2.style.display = "";
-                this._chipWaveSelectRow.style.display = "none";
-		    						// advloop addition
-                        this._useChipWaveAdvancedLoopControlsRow.style.display = "none";
-                        this._chipWaveLoopModeSelectRow.style.display = "none";
-                        this._chipWaveLoopStartRow.style.display = "none";
-                        this._chipWaveLoopEndRow.style.display = "none";
-                        this._chipWaveStartOffsetRow.style.display = "none";
-                        this._chipWavePlayBackwardsRow.style.display = "none";
-                        // advloop addition
-                setSelectedValue(this._algorithmSelect, instrument.algorithm);
-                setSelectedValue(this._feedbackTypeSelect, instrument.feedbackType);
-                this._feedbackAmplitudeSlider.updateValue(instrument.feedbackAmplitude);
-                for (let i: number = 0; i < Config.operatorCount + (instrument.type == InstrumentType.fm6op? 2 : 0); i++) {
-                    const isCarrier: boolean = instrument.type == InstrumentType.fm ? (i < Config.algorithms[instrument.algorithm].carrierCount): (i < instrument.customAlgorithm.carrierCount);
-                    this._operatorRows[i].style.color = isCarrier ? ColorConfig.primaryText : "";
-                    setSelectedValue(this._operatorFrequencySelects[i], instrument.operators[i].frequency);
-                    this._operatorAmplitudeSliders[i].updateValue(instrument.operators[i].amplitude);
-                    setSelectedValue(this._operatorWaveformSelects[i], instrument.operators[i].waveform);
-                    this._operatorWaveformPulsewidthSliders[i].updateValue(instrument.operators[i].pulseWidth);
-                    this._operatorWaveformPulsewidthSliders[i].input.title = "" + Config.pwmOperatorWaves[instrument.operators[i].pulseWidth].name;
-                    this._operatorDropdownGroups[i].style.color = isCarrier ? ColorConfig.primaryText : "";
-                    const operatorName: string = (isCarrier ? "Voice " : "Modulator ") + (i + 1);
-                    this._operatorFrequencySelects[i].title = operatorName + " Frequency";
-                    this._operatorAmplitudeSliders[i].input.title = operatorName + (isCarrier ? " Volume" : " Amplitude");
-                    this._operatorDropdownGroups[i].style.display = (this._openOperatorDropdowns[i] ? "" : "none");
-                    if (instrument.operators[i].waveform == 2) {
-                        this._operatorWaveformPulsewidthSliders[i].container.style.display = "";
-                        this._operatorWaveformHints[i].style.display = "none";
-                    } else {
-                        this._operatorWaveformPulsewidthSliders[i].container.style.display = "none";
-                        this._operatorWaveformHints[i].style.display = "";
-                    }
-                }
-                if (instrument.type == InstrumentType.fm6op){
-                    setSelectedValue(this._algorithm6OpSelect, instrument.algorithm6Op);
-                    setSelectedValue(this._feedback6OpTypeSelect, instrument.feedbackType6Op);
-                    this._customAlgorithmCanvas.redrawCanvas();
-                    this._algorithm6OpSelectRow.style.display = "";
-                    this._feedback6OpRow1.style.display = "";
-                    this._operatorRows[4].style.display = "";
-                    this._operatorRows[5].style.display = "";
-                    this._operatorDropdownGroups[4].style.display = (this._openOperatorDropdowns[4] ? "" : "none");
-                    this._operatorDropdownGroups[5].style.display = (this._openOperatorDropdowns[5] ? "" : "none");
-                    this._algorithmSelectRow.style.display = "none";
-                    this._feedbackRow1.style.display = "none";
-                }else{
-                    this._algorithm6OpSelectRow.style.display = "none";
-                    this._feedback6OpRow1.style.display = "none";
-                    this._operatorRows[4].style.display = "none";
-                    this._operatorRows[5].style.display = "none";
-                    this._operatorDropdownGroups[4].style.display = "none";
-                    this._operatorDropdownGroups[5].style.display = "none";
-                    this._feedbackRow1.style.display = "";
-                    this._algorithmSelectRow.style.display = "";
-                }
-            }
-            else {
-                this._algorithm6OpSelectRow.style.display = "none";
-                this._feedback6OpRow1.style.display = "none";
-                this._algorithmSelectRow.style.display = "none";
-                this._phaseModGroup.style.display = "none";
-                this._feedbackRow1.style.display = "none";
-                this._feedbackRow2.style.display = "none";
-            }
-            this._pulseWidthSlider.input.title = prettyNumber(instrument.pulseWidth) + "%";
-
-            if (effectsIncludeTransition(instrument.effects)) {
-                this._transitionRow.style.display = "";
-                if (this._openTransitionDropdown)
-                    this._transitionDropdownGroup.style.display = "";
-                setSelectedValue(this._transitionSelect, instrument.transition);
-                this._slideSpeedRow.style.display = (Config.transitions[instrument.transition].slides == true) ? "" : "none";
-                this._slideSpeedSlider.input.title = "x" + prettyNumber(49 - instrument.slideTicks);
-                this._slideSpeedDisplay.textContent = "x" + prettyNumber(49 - instrument.slideTicks);
-                //this._slideSpeedSlider.input.title, this._slideSpeedDisplay.textContent = "x" + prettyNumber((61 - instrument.slideTicks) / (Config.partsPerBeat * Config.ticksPerPart));
-                this._slideSpeedSlider.updateValue(instrument.slideTicks);
-            } else {
-                this._transitionDropdownGroup.style.display = "none";
-                this._transitionRow.style.display = "none";
-            }
-
-            if (effectsIncludeChord(instrument.effects)) {
-                this._chordSelectRow.style.display = "";
-                this._chordDropdown.style.display = (instrument.chord == Config.chords.dictionary["arpeggio"].index) || (instrument.chord == Config.chords.dictionary["strum"].index) ? "" : "none";
-                this._chordDropdownGroup.style.display = (((instrument.chord == Config.chords.dictionary["arpeggio"].index) || (instrument.chord == Config.chords.dictionary["strum"].index)) && this._openChordDropdown) ? "" : "none";
-                setSelectedValue(this._chordSelect, instrument.chord);
-                this._twoNoteArpRow.style.display = instrument.chord == Config.chords.dictionary["arpeggio"].index ? "" : "none";
-                this._arpeggioSpeedRow.style.display = instrument.chord == Config.chords.dictionary["arpeggio"].index ? "" : "none";
-                this._strumSpeedRow.style.display = instrument.chord == Config.chords.dictionary["strum"].index ? "" : "none";
-            } else {
-                this._chordSelectRow.style.display = "none";
-                this._chordDropdown.style.display = "none";
-                this._chordDropdownGroup.style.display = "none";
-            }
-
-            if (effectsIncludePitchShift(instrument.effects)) {
-                this._pitchShiftRow.style.display = "";
-                this._pitchShiftSlider.updateValue(instrument.pitchShift);
-                this._pitchShiftSlider.input.title = (instrument.pitchShift - Config.pitchShiftCenter) + " semitone(s)";
-                for (const marker of this._pitchShiftFifthMarkers) {
-                    marker.style.display = prefs.showFifth || prefs.advancedColorScheme ? "" : "none";
-                }
-            } else {
-                this._pitchShiftRow.style.display = "none";
-            }
-
-            if (effectsIncludeDetune(instrument.effects)) {
-                this._detuneSliderRow.style.display = "";
-                this._detuneSlider.updateValue(instrument.detune - Config.detuneCenter);
-                this._detuneSlider.input.title = (Synth.detuneToCents(instrument.detune)) + " cent(s)";
-            } else {
-                this._detuneSliderRow.style.display = "none";
-            }
-
-            if (effectsIncludeVibrato(instrument.effects)) {
-                this._vibratoSelectRow.style.display = "";
-                if (this._openVibratoDropdown)
-                    this._vibratoDropdownGroup.style.display = "";
-                setSelectedValue(this._vibratoSelect, instrument.vibrato);
-            } else {
-                this._vibratoDropdownGroup.style.display = "none";
-                this._vibratoSelectRow.style.display = "none";
-            }
-
-            if (effectsIncludeNoteFilter(instrument.effects)) {
-
-                this._noteFilterTypeRow.style.setProperty("--text-color-lit", colors.primaryNote);
-                this._noteFilterTypeRow.style.setProperty("--text-color-dim", colors.secondaryNote);
-                this._noteFilterTypeRow.style.setProperty("--background-color-lit", colors.primaryChannel);
-                this._noteFilterTypeRow.style.setProperty("--background-color-dim", colors.secondaryChannel);
-                this._noteFilterTypeRow.style.display = "";
-
-                if (this._doc.synth.isFilterModActive(true, this._doc.channel, this._doc.getCurrentInstrument())) {
-                    this._noteFilterEditor.render(true, this._ctrlHeld || this._shiftHeld);
-                }
-                else {
-                    this._noteFilterEditor.render();
-                }
-
-                if (instrument.noteFilterType) {
-                    this._noteFilterSimpleButton.classList.remove("deactivated");
-                    this._noteFilterAdvancedButton.classList.add("deactivated");
-                    this._noteFilterRow.style.display = "none";
-                    this._noteFilterSimpleCutRow.style.display = "";
-                    this._noteFilterSimplePeakRow.style.display = "";
-                } else {
-                    this._noteFilterSimpleButton.classList.add("deactivated");
-                    this._noteFilterAdvancedButton.classList.remove("deactivated");
-                    this._noteFilterRow.style.display = "";
-                    this._noteFilterSimpleCutRow.style.display = "none";
-                    this._noteFilterSimplePeakRow.style.display = "none";
-                }
-            } else {
-                this._noteFilterRow.style.display = "none";
-                this._noteFilterSimpleCutRow.style.display = "none";
-                this._noteFilterSimplePeakRow.style.display = "none";
-                this._noteFilterTypeRow.style.display = "none";
-            }
-
-            if (this._doc.prefs.instrumentSettingsSimplifier) {
-                const colors: ChannelColors = ColorConfig.getChannelColor(this._doc.song, this._doc.channel);
+            if (instSettingsTabs) {
                 this._instOptionsDiv.style.setProperty("--text-color-lit", colors.primaryNote);
                 this._instOptionsDiv.style.setProperty("--text-color-dim", colors.secondaryNote);
                 this._instOptionsDiv.style.setProperty("--background-color-lit", colors.primaryChannel);
                 this._instOptionsDiv.style.setProperty("--background-color-dim", colors.secondaryChannel);
 
-                this._instrumentDiv.style.display = (this._instSettingMode == 1) ?  "" : "none";
-                this._effectDiv.style.display = (this._instSettingMode == 2) ? "" : "none";
-                this._envelopeDiv.style.display = (this._instSettingMode == 3) ? "" : "none";
                 this._mobileInstSettingsButton.style.color = (this._instSettingMode == 1) ? "var(--text-color-lit)" : "var(--text-color-dim)";
                 this._mobileEffectsButton.style.color = (this._instSettingMode == 2) ? "var(--text-color-lit)" : "var(--text-color-dim)";
                 this._mobileEnvelopesButton.style.color = (this._instSettingMode == 3) ? "var(--text-color-lit)" : "var(--text-color-dim)";
+
                 this._mobileInstSettingsButton.style.background = (this._instSettingMode == 1) ? "": "#fff0";
                 this._mobileEffectsButton.style.background = (this._instSettingMode == 2) ? "": "#fff0";
                 this._mobileEnvelopesButton.style.background = (this._instSettingMode == 3) ? "": "#fff0";
@@ -3513,128 +3288,143 @@ export class SongEditor {
                 this._instSettingMode == 3 ? this._mobileEnvelopesButton.classList.remove("deactivated") : this._mobileEnvelopesButton.classList.add("deactivated");
 
                 this._loopBarButton.style.display = prefs.displayShortcutButtons ? "" : "none"; 
-                this._instOptionsDiv.style.display = "";
-            } else {
-                if (!isMobile) {
-                    this._instrumentDiv.style.display = "";
-                    this._effectDiv.style.display = "";
-                    this._envelopeDiv.style.display = "";
-                    this._instOptionsDiv.style.display = "none";
+            } 
+
+            // MARK: Render inst types
+
+            // Leaving comments for readability
+            const getInstType = instrument.type;
+            const advLoopingEnabled = instrument.isUsingAdvancedLoopControls && getInstType == InstrumentType.chip;
+
+            // Chip
+            this._chipWaveSelectRow.style.display = getInstType == InstrumentType.chip ? "" : "none";
+            this._useChipWaveAdvancedLoopControlsRow.style.display = getInstType == InstrumentType.chip ? "" : "none";
+            this._chipWaveLoopModeSelectRow.style.display = advLoopingEnabled ? "" : "none";
+            this._chipWaveLoopStartRow.style.display = advLoopingEnabled ? "" : "none";
+            this._chipWaveLoopEndRow.style.display = advLoopingEnabled ? "" : "none";
+            this._chipWaveStartOffsetRow.style.display = advLoopingEnabled ? "" : "none";
+            this._chipWavePlayBackwardsRow.style.display = advLoopingEnabled ? "" : "none";
+
+            if (getInstType == InstrumentType.chip) {
+                setSelectedValue(this._chipWaveSelect, instrument.chipWave);
+                this._useChipWaveAdvancedLoopControlsBox.checked = instrument.isUsingAdvancedLoopControls ? true : false;
+                setSelectedValue(this._chipWaveLoopModeSelect, instrument.chipWaveLoopMode);
+                this._chipWaveLoopStartStepper.value = instrument.chipWaveLoopStart + "";
+                this._chipWaveLoopEndStepper.value = instrument.chipWaveLoopEnd + "";
+                this._chipWaveStartOffsetStepper.value = instrument.chipWaveStartOffset + "";
+                this._chipWavePlayBackwardsBox.checked = instrument.chipWavePlayBackwards ? true : false;
+            }
+
+            // Custom Chip
+            this._customWaveDraw.style.display = getInstType == InstrumentType.customChipWave ? "" : "none";
+
+            if (getInstType == InstrumentType.customChipWave) {
+                this._customWaveDrawCanvas.redrawCanvas();
+                if (this.prompt instanceof CustomChipPrompt) this.prompt.customChipCanvas.render();
+            }
+
+            // Pulse Width
+            const isPwmOrSuperSaw = getInstType == InstrumentType.pwm || getInstType == InstrumentType.supersaw;
+            this._pulseWidthRow.style.display = isPwmOrSuperSaw ? "" : "none";
+            this._pulseWidthDropdownGroup.style.display = (this._openPulseWidthDropdown && isPwmOrSuperSaw) ? "" : "none";
+            if (isPwmOrSuperSaw) {
+                this._pulseWidthSlider.input.title = prettyNumber(instrument.pulseWidth) + "%";
+                this._pulseWidthSlider.updateValue(instrument.pulseWidth);
+                this._decimalOffsetSlider.input.title = instrument.decimalOffset / 100 <= 0 ? "none" : "-" + prettyNumber(instrument.decimalOffset / 100) + "%";
+                this._decimalOffsetSlider.updateValue(99 - instrument.decimalOffset);
+            } 
+            this._pwmSliderInputBox.value = instrument.pulseWidth + "";
+
+            // FM
+            const isFM = instrument.type == InstrumentType.fm || instrument.type == InstrumentType.fm6op;
+            this._algorithm6OpSelectRow.style.display = getInstType == InstrumentType.fm6op ? "" : "none";
+            this._feedback6OpRow1.style.display = getInstType == InstrumentType.fm6op ? "" : "none";
+            this._algorithmSelectRow.style.display = getInstType == InstrumentType.fm ? "" : "none";
+            this._phaseModGroup.style.display = isFM ? "" : "none";
+            this._feedbackRow1.style.display = getInstType == InstrumentType.fm ? "" : "none";
+            this._feedbackRow2.style.display = isFM ? "" : "none";
+            this._operatorRows[4].style.display = getInstType == InstrumentType.fm6op ? "" : "none";
+            this._operatorRows[5].style.display = getInstType == InstrumentType.fm6op ? "" : "none";
+
+            this._operatorDropdownGroups[4].style.display = (this._openOperatorDropdowns[4] && getInstType == InstrumentType.fm6op ? "" : "none");
+            this._operatorDropdownGroups[5].style.display = (this._openOperatorDropdowns[5] && getInstType == InstrumentType.fm6op ? "" : "none");
+
+            if (isFM) {
+                setSelectedValue(this._algorithmSelect, instrument.algorithm);
+                setSelectedValue(this._feedbackTypeSelect, instrument.feedbackType);
+                this._feedbackAmplitudeSlider.updateValue(instrument.feedbackAmplitude);
+                for (let i: number = 0; i < Config.operatorCount + (instrument.type == InstrumentType.fm6op? 2 : 0); i++) {
+                    const isCarrier: boolean = instrument.type == InstrumentType.fm ? (i < Config.algorithms[instrument.algorithm].carrierCount): (i < instrument.customAlgorithm.carrierCount);
+                    this._operatorRows[i].style.color = isCarrier ? ColorConfig.primaryText : "";
+                    setSelectedValue(this._operatorFrequencySelects[i], instrument.operators[i].frequency);
+                    this._operatorAmplitudeSliders[i].updateValue(instrument.operators[i].amplitude);
+                    setSelectedValue(this._operatorWaveformSelects[i], instrument.operators[i].waveform);
+
+                    this._operatorWaveformPulsewidthSliders[i].updateValue(instrument.operators[i].pulseWidth);
+                    this._operatorWaveformPulsewidthSliders[i].input.title = "" + Config.pwmOperatorWaves[instrument.operators[i].pulseWidth].name;
+                    this._operatorDropdownGroups[i].style.color = isCarrier ? ColorConfig.primaryText : "";
+
+                    const operatorName: string = (isCarrier ? "Voice " : "Modulator ") + (i + 1);
+                    this._operatorFrequencySelects[i].title = operatorName + " Frequency";
+                    this._operatorAmplitudeSliders[i].input.title = operatorName + (isCarrier ? " Volume" : " Amplitude");
+                    this._operatorDropdownGroups[i].style.display = (this._openOperatorDropdowns[i] ? "" : "none");
+                    this._operatorWaveformPulsewidthSliders[i].container.style.display = instrument.operators[i].waveform == 2 ? "" : "none";
+                    this._operatorWaveformHints[i].style.display = instrument.operators[i].waveform == 2 ? "none" : "";
                 }
+                if (instrument.type == InstrumentType.fm6op){
+                    setSelectedValue(this._algorithm6OpSelect, instrument.algorithm6Op);
+                    setSelectedValue(this._feedback6OpTypeSelect, instrument.feedbackType6Op);
+                    this._customAlgorithmCanvas.redrawCanvas();
+                } 
             }
 
-            if (effectsIncludeDistortion(instrument.effects)) {
-                this._distortionRow.style.display = "";
-                if (instrument.type == InstrumentType.chip || instrument.type == InstrumentType.customChipWave || instrument.type == InstrumentType.pwm || instrument.type == InstrumentType.supersaw)
-                    this._aliasingRow.style.display = "";
-                else
-                    this._aliasingRow.style.display = "none";
-                this._distortionSlider.updateValue(instrument.distortion);
-            } else {
-                this._distortionRow.style.display = "none";
-                this._aliasingRow.style.display = "none";
-            }
+            // Supersaw
+            this._supersawDynamismRow.style.display = getInstType == InstrumentType.supersaw ? "" : "none";
+			this._supersawSpreadRow.style.display = getInstType == InstrumentType.supersaw ? "" : "none";
+			this._supersawShapeRow.style.display = getInstType == InstrumentType.supersaw ? "" : "none";
+            if (getInstType == InstrumentType.supersaw) {
+				this._supersawDynamismSlider.updateValue(instrument.supersawDynamism);
+				this._supersawSpreadSlider.updateValue(instrument.supersawSpread);
+				this._supersawShapeSlider.updateValue(instrument.supersawShape);
+			} 
 
-            if (effectsIncludeInvertWave(instrument.effects)) {
-                this._invertWaveRow.style.display = "";
-            } else {
-                this._invertWaveRow.style.display = "none";
-            }
+            // Harmonics / Picked String
+            this._harmonicsRow.style.display = getInstType == InstrumentType.harmonics || getInstType == InstrumentType.pickedString ? "" : "none";
+            if (getInstType == InstrumentType.harmonics || getInstType == InstrumentType.pickedString) this._harmonicsEditor.render();
+            
+            // Picked String
+            this._stringSustainRow.style.display = getInstType == InstrumentType.pickedString ? "" : "none";
+            if (getInstType == InstrumentType.pickedString) {
+                this._stringSustainSlider.updateValue(instrument.stringSustain);
+                this._stringSustainLabel.textContent = Config.enableAcousticSustain ? "Sustain (" + Config.sustainTypeNames[instrument.stringSustainType].substring(0,1).toUpperCase() + "):" : "Sustain:";
+            } 
 
-            if (effectsIncludeBitcrusher(instrument.effects)) {
-                this._bitcrusherQuantizationRow.style.display = "";
-                this._bitcrusherFreqRow.style.display = "";
-                this._bitcrusherQuantizationSlider.updateValue(instrument.bitcrusherQuantization);
-                this._bitcrusherFreqSlider.updateValue(instrument.bitcrusherFreq);
-            } else {
-                this._bitcrusherQuantizationRow.style.display = "none";
-                this._bitcrusherFreqRow.style.display = "none";
-            }
+            // Spectrum
+            this._spectrumRow.style.display = getInstType == InstrumentType.spectrum ? "" : "none";
+            if (getInstType == InstrumentType.spectrum) this._spectrumEditor.render();
 
-            if (effectsIncludePanning(instrument.effects)) {
-                this._panSliderRow.style.display = "";
-                if (this._openPanDropdown)
-                    this._panDropdownGroup.style.display = "";
-                this._panSlider.updateValue(instrument.pan);
-            } else {
-                this._panSliderRow.style.display = "none";
-                this._panDropdownGroup.style.display = "none";
-            }
+            // Noise
+            this._chipNoiseSelectRow.style.display = getInstType == InstrumentType.noise ? "" : "none";
+            if (getInstType == InstrumentType.noise) setSelectedValue(this._chipNoiseSelect, instrument.chipNoise, true);
 
-            if (effectsIncludeChorus(instrument.effects)) {
-                this._chorusRow.style.display = "";
-                this._chorusSlider.updateValue(instrument.chorus);
-            } else {
-                this._chorusRow.style.display = "none";
-            }
-
-            if (effectsIncludeEcho(instrument.effects)) {
-                this._echoSustainRow.style.display = "";
-                this._echoSustainSlider.updateValue(instrument.echoSustain);
-                this._echoDelayRow.style.display = "";
-                this._echoDelaySlider.updateValue(instrument.echoDelay);
-                this._echoDelaySlider.input.title = (Math.round((instrument.echoDelay + 1) * Config.echoDelayStepTicks / (Config.ticksPerPart * Config.partsPerBeat) * 1000) / 1000) + " beat(s)";
-            } else {
-                this._echoSustainRow.style.display = "none";
-                this._echoDelayRow.style.display = "none";
-            }
-
-            if (effectsIncludeReverb(instrument.effects)) {
-                this._reverbRow.style.display = "";
-                this._reverbSlider.updateValue(instrument.reverb);
-            } else {
-                this._reverbRow.style.display = "none";
-            }
-
-            if (effectsIncludeRM(instrument.effects)) {
-                this._ringModContainerRow.style.display = "";
-                this._ringModSlider.updateValue(instrument.ringModulation);
-                this._ringModHzSlider.updateValue(instrument.ringModulationHz);
-                this._rmHzOffsetSlider.updateValue(instrument.rmHzOffset-Config.rmHzOffsetCenter);
-                setSelectedValue(this._ringModWaveSelect, instrument.rmWaveformIndex);
-                this._ringModPulsewidthSlider.updateValue(instrument.rmPulseWidth);
-            } else {
-                this._ringModContainerRow.style.display = "none";
-            }
-
-            if (effectsIncludePhaser(instrument.effects)) {
-                    this._phaserMixRow.style.display = "";
-                    this._phaserMixSlider.updateValue(instrument.phaserMix);
-                    this._phaserFreqRow.style.display = "";
-                    this._phaserFreqSlider.updateValue(instrument.phaserFreq);
-                    this._phaserFeedbackRow.style.display = "";
-                    this._phaserFeedbackSlider.updateValue(instrument.phaserFeedback);
-                    this._phaserStagesRow.style.display = "";
-                    this._phaserStagesSlider.updateValue(instrument.phaserStages);
-                } else {
-                    this._phaserMixRow.style.display = "none";
-                    this._phaserFreqRow.style.display = "none";
-                    this._phaserFeedbackRow.style.display = "none";
-                    this._phaserStagesRow.style.display = "none";
+            // Drumset
+            this._drumsetGroup.style.display = getInstType == InstrumentType.drumset ? "" : "none";
+            this._fadeInOutRow.style.display = getInstType == InstrumentType.drumset ? "none" : "";
+            if (getInstType == InstrumentType.drumset) {
+                for (let i: number = 0; i < Config.drumCount; i++) {
+                    setSelectedValue(this._drumsetEnvelopeSelects[i], instrument.drumsetEnvelopes[i]);
+                    this._drumsetSpectrumEditors[i].render();
                 }
+            } else {
+                this._fadeInOutEditor.render();
+            }
 
-                if (effectsIncludeNoteRange(instrument.effects)) {
-                    this._upperNoteLimitRow.style.display = "";
-                    this._lowerNoteLimitRow.style.display = "";
-                    this._upperNoteLimitInputBox.value = String(instrument.upperNoteLimit);
-                    this._lowerNoteLimitInputBox.value = String(instrument.lowerNoteLimit);
-                } else {
-                    this._upperNoteLimitRow.style.display = "none";
-                    this._lowerNoteLimitRow.style.display = "none";
-                }
+            // Unison
+            const canUseUnison = getInstType != InstrumentType.fm && getInstType != InstrumentType.fm6op && getInstType != InstrumentType.supersaw;
 
-                if (effectsIncludeGranular(instrument.effects)) {
-                    this._granularContainerRow.style.display = "";
-                    this._granularSlider.updateValue(instrument.granular);
-                    this._grainSizeSlider.updateValue(instrument.grainSize);
-                    this._grainAmountsSlider.updateValue(instrument.grainAmounts);
-                    this._grainRangeSlider.updateValue(instrument.grainRange);
-                } else {
-                    this._granularContainerRow.style.display = "none";
-                }
-
-            if (instrument.type == InstrumentType.chip || instrument.type == InstrumentType.customChipWave || instrument.type == InstrumentType.harmonics || instrument.type == InstrumentType.pickedString || instrument.type == InstrumentType.spectrum || instrument.type == InstrumentType.pwm || instrument.type == InstrumentType.noise) {
-                this._unisonSelectRow.style.display = "";
+            this._unisonSelectRow.style.display = canUseUnison ? "" : "none";
+            this._unisonDropdownGroup.style.display = canUseUnison && this._openUnisonDropdown ? "" : "none";
+            if (canUseUnison) {
                 setSelectedValue(this._unisonSelect, instrument.unison);
                 this._unisonVoicesInputBox.value = instrument.unisonVoices + "";
                 this._unisonSpreadInputBox.value = instrument.unisonSpread + "";
@@ -3643,18 +3433,223 @@ export class SongEditor {
                 this._unisonSignInputBox.value = instrument.unisonSign + "";
                 this._unisonBuzzesBox.checked = instrument.unisonBuzzes ? true : false;
                 this._unisonBuzzesBoxRow.style.display = (instrument.unison == Config.unisons.length ? "" : "none"); // hide unless custom
-                this._unisonDropdownGroup.style.display = (this._openUnisonDropdown ? "" : "none");
-            } else {
-                this._unisonSelectRow.style.display = "none";
-                this._unisonDropdownGroup.style.display = "none";
+            } 
+
+            // MARK: Render effects
+            const transitionIncluded = effectsIncludeTransition(instrument.effects);
+            const chordIncluded = effectsIncludeChord(instrument.effects);
+            const pitchShiftIncluded = effectsIncludePitchShift(instrument.effects);
+            const detuneIncluded = effectsIncludeDetune(instrument.effects);
+            const vibratoIncluded = effectsIncludeVibrato(instrument.effects);
+            const noteFilterIncluded = effectsIncludeNoteFilter(instrument.effects);
+            const distortionIncluded = effectsIncludeDistortion(instrument.effects);
+            const invertWaveIncluded = effectsIncludeInvertWave(instrument.effects);
+            const bitcrusherIncluded = effectsIncludeBitcrusher(instrument.effects);
+            const panningIncluded = effectsIncludePanning(instrument.effects);
+            const chorusIncluded = effectsIncludeChorus(instrument.effects);
+            const echoIncluded = effectsIncludeEcho(instrument.effects);
+            const reverbIncluded = effectsIncludeReverb(instrument.effects);
+            const rmIncluded = effectsIncludeRM(instrument.effects);
+            const phaserIncluded = effectsIncludePhaser(instrument.effects);
+            const noteRangeIncluded = effectsIncludeNoteRange(instrument.effects);
+            const granularIncluded = effectsIncludeGranular(instrument.effects);
+
+            // Transition Type
+            this._transitionDropdownGroup.style.display = transitionIncluded && this._openTransitionDropdown ? "" : "none";
+            this._transitionContainerRow.style.display = transitionIncluded ? "flex" : "none";
+            if (transitionIncluded) {
+                setSelectedValue(this._transitionSelect, instrument.transition);
+                this._slideSpeedRow.style.display = (Config.transitions[instrument.transition].slides == true) ? "" : "none";
+                this._slideSpeedSlider.input.title = "x" + prettyNumber(49 - instrument.slideTicks);
+                this._slideSpeedDisplay.textContent = "x" + prettyNumber(49 - instrument.slideTicks);
+                this._slideSpeedSlider.updateValue(instrument.slideTicks);
+            } 
+
+            // Chord Type
+            const hasChordDropdown = (instrument.chord == Config.chords.dictionary["arpeggio"].index) || (instrument.chord == Config.chords.dictionary["strum"].index);
+            this._chordContainerRow.style.display = chordIncluded ? "flex" : "none";
+            this._chordDropdown.style.display = hasChordDropdown && chordIncluded ? "" : "none";
+            this._chordDropdownGroup.style.display = (hasChordDropdown && this._openChordDropdown) && chordIncluded ? "" : "none";
+            if (chordIncluded) {
+                setSelectedValue(this._chordSelect, instrument.chord);
+                this._twoNoteArpRow.style.display = instrument.chord == Config.chords.dictionary["arpeggio"].index ? "" : "none";
+                this._arpeggioSpeedRow.style.display = instrument.chord == Config.chords.dictionary["arpeggio"].index ? "" : "none";
+                this._strumSpeedRow.style.display = instrument.chord == Config.chords.dictionary["strum"].index ? "" : "none";
+
+                this._arpeggioSpeedSlider.updateValue(instrument.arpeggioSpeed);
+                this._arpeggioSpeedSlider.input.title = "x" + prettyNumber(Config.arpSpeedScale[instrument.arpeggioSpeed]);
+                this._arpeggioSpeedDisplay.textContent = "x" + prettyNumber(Config.arpSpeedScale[instrument.arpeggioSpeed]);
+                this._strumSpeedSlider.updateValue(instrument.strumParts);
+                this._strumSpeedSlider.input.title = prettyNumber(instrument.strumParts / Config.partsPerBeat) + " beat(s)";
+                this._strumSpeedDisplay.textContent = prettyNumber(instrument.strumParts / Config.partsPerBeat) + " beat(s)";
+            } 
+
+            // Pitch Shift
+            this._pitchShiftContainerRow.style.display = pitchShiftIncluded ? "flex" : "none";
+            if (pitchShiftIncluded) {
+                this._pitchShiftSlider.updateValue(instrument.pitchShift);
+                this._pitchShiftSlider.input.title = (instrument.pitchShift - Config.pitchShiftCenter) + " semitone(s)";
+                for (const marker of this._pitchShiftFifthMarkers) {
+                    marker.style.display = prefs.showFifth || prefs.advancedColorScheme ? "" : "none";
+                }
+            } 
+
+            // Detune
+            this._detuneContainerRow.style.display = detuneIncluded ? "flex" : "none";
+            if (detuneIncluded) {
+                this._detuneSlider.updateValue(instrument.detune - Config.detuneCenter);
+                this._detuneSlider.input.title = (Synth.detuneToCents(instrument.detune)) + " cent(s)";
+                this._detuneSliderInputBox.value = (instrument.detune - Config.detuneCenter) + "";
+            } 
+
+            // Vibrato
+            this._vibratoContainerRow.style.display = vibratoIncluded ? "flex" : "none";
+            this._vibratoDropdownGroup.style.display = this._openVibratoDropdown && vibratoIncluded ? "" : "none";
+            if (vibratoIncluded) { 
+                setSelectedValue(this._vibratoSelect, instrument.vibrato);
+                setSelectedValue(this._vibratoTypeSelect, instrument.vibratoType);
+
+                this._vibratoDepthSlider.updateValue(Math.round(instrument.vibratoDepth * 25));
+                this._vibratoDelaySlider.updateValue(Math.round(instrument.vibratoDelay));
+                this._vibratoSpeedSlider.updateValue(instrument.vibratoSpeed);
+
+                this._vibratoDelaySlider.input.title = "" + Math.round(instrument.vibratoDelay);
+                this._vibratoDepthSlider.input.title = "" + instrument.vibratoDepth;
+                this._vibratoSpeedSlider.input.title = "x" + instrument.vibratoSpeed / 10;
+                this._vibratoSpeedDisplay.textContent = "x" + instrument.vibratoSpeed / 10;
             }
 
-            if (this._openEnvelopeDropdown)
-            this._envelopeDropdownGroup.style.display = "";
-                else
-            this._envelopeDropdownGroup.style.display = "none";
+            // Note Filter
+            this._noteFilterContainerRow.style.display = noteFilterIncluded ? "flex" : "none";
+            this._noteFilterRow.style.display = noteFilterIncluded && instrument.noteFilterType ? "none" : "";
+            this._noteFilterSimpleCutRow.style.display = noteFilterIncluded && instrument.noteFilterType ? "" : "none";
+            this._noteFilterSimplePeakRow.style.display = noteFilterIncluded && instrument.noteFilterType ? "" : "none";
+            this._noteFilterTypeRow.style.display = noteFilterIncluded ? "" : "none";
+            if (noteFilterIncluded) {
+                this._noteFilterTypeRow.style.setProperty("--text-color-lit", colors.primaryNote);
+                this._noteFilterTypeRow.style.setProperty("--text-color-dim", colors.secondaryNote);
+                this._noteFilterTypeRow.style.setProperty("--background-color-lit", colors.primaryChannel);
+                this._noteFilterTypeRow.style.setProperty("--background-color-dim", colors.secondaryChannel);
 
+                this._doc.synth.isFilterModActive(true, this._doc.channel, this._doc.getCurrentInstrument()) ?
+                    this._noteFilterEditor.render() : this._noteFilterEditor.render(true, this._ctrlHeld || this._shiftHeld);
+
+                if (instrument.noteFilterType) {
+                    this._noteFilterSimpleButton.classList.remove("deactivated");
+                    this._noteFilterAdvancedButton.classList.add("deactivated");
+                } else {
+                    this._noteFilterSimpleButton.classList.add("deactivated");
+                    this._noteFilterAdvancedButton.classList.remove("deactivated");
+                }
+                this._noteFilterSimpleCutSlider.updateValue(instrument.noteFilterSimpleCut);
+                this._noteFilterSimplePeakSlider.updateValue(instrument.noteFilterSimplePeak);
+            } 
+
+            // Distortion
+            const hasAliasing = instrument.type == InstrumentType.chip || instrument.type == InstrumentType.customChipWave || instrument.type == InstrumentType.pwm || instrument.type == InstrumentType.supersaw;
+            this._distortionContainerRow.style.display = distortionIncluded ? "flex" : "none";
+            this._aliasingRow.style.display = distortionIncluded && hasAliasing ? "" : "none";
+            if (distortionIncluded) this._distortionSlider.updateValue(instrument.distortion);
+
+            // Bitcrusher
+            this._bitcrusherContainerRow.style.display = bitcrusherIncluded ? "flex" : "none";
+            if (bitcrusherIncluded) {
+                this._bitcrusherQuantizationSlider.updateValue(instrument.bitcrusherQuantization);
+                this._bitcrusherFreqSlider.updateValue(instrument.bitcrusherFreq);
+            }
+
+            // Panning
+            this._panSliderRow.style.display = panningIncluded ? "flex" : "none";
+            this._panDropdownGroup.style.display = panningIncluded && this._openPanDropdown ? "" : "none";
+            if (panningIncluded) { 
+                this._panSlider.updateValue(instrument.pan);
+                this._panSliderInputBox.value = instrument.pan + "";
+
+                this._panDelaySlider.updateValue(instrument.panDelay);
+                this._panDelaySlider.input.title = "" + instrument.panDelay;
+            }
+
+            // Chorus
+            this._chorusContainerRow.style.display = chorusIncluded ? "flex" : "none";
+            if (chorusIncluded) this._chorusSlider.updateValue(instrument.chorus);
+
+            // Echo
+            this._echoContainerRow.style.display = echoIncluded ? "flex" : "none";
+            if (echoIncluded) {
+                this._echoSustainSlider.updateValue(instrument.echoSustain);
+                this._echoDelaySlider.updateValue(instrument.echoDelay);
+                this._echoDelaySlider.input.title = (Math.round((instrument.echoDelay + 1) * Config.echoDelayStepTicks / (Config.ticksPerPart * Config.partsPerBeat) * 1000) / 1000) + " beat(s)";
+            } 
+
+            // Reverb
+            this._reverbContainerRow.style.display = reverbIncluded ? "flex" : "none";
+            if (this._openReverbDropdown) this._reverbDropdownGroup.style.display = reverbIncluded ? "" : "";
+            if (reverbIncluded) {
+                this._reverbSlider.updateValue(instrument.reverb);
+                this._reverbWetSlider.updateValue(instrument.reverbWet);
+                this._reverbDrySlider.updateValue(instrument.reverbDry);
+            } 
+
+            // Ring Mod
+            this._ringModContainerRow.style.display = rmIncluded ? "flex" : "none";
+            if (rmIncluded) {
+                this._ringModSlider.updateValue(instrument.ringModulation);
+                this._ringModHzSlider.updateValue(instrument.ringModulationHz);
+                this._rmHzOffsetSlider.updateValue(instrument.rmHzOffset-Config.rmHzOffsetCenter);
+                setSelectedValue(this._ringModWaveSelect, instrument.rmWaveformIndex);
+                this._ringModPulsewidthSlider.updateValue(instrument.rmPulseWidth);
+            } 
+
+            this._rmHzOffsetSliderInputBox.value = (instrument.rmHzOffset - Config.rmHzOffsetCenter) + "";
+            this._ringModHzNum.innerHTML = (clamp(1,4600,Math.floor(20 * Math.pow(4400 / 20,Math.min(1.0, instrument.ringModulationHz / (Config.ringModHzRange - 1))))+(instrument.rmHzOffset-Config.rmHzOffsetCenter))) + " ("+ (Math.floor(20 * Math.pow(4400 / 20,Math.min(1.0, instrument.ringModulationHz / (Config.ringModHzRange - 1))))) + ")";
+
+            // Phaser
+            this._phaserContainerRow.style.display = phaserIncluded ? "flex" : "none";
+            if (phaserIncluded) {
+                this._phaserMixSlider.updateValue(instrument.phaserMix);
+                this._phaserFreqSlider.updateValue(instrument.phaserFreq);
+                this._phaserFeedbackSlider.updateValue(instrument.phaserFeedback);
+                this._phaserStagesSlider.updateValue(instrument.phaserStages);
+            } 
+
+            // Invert Wave
+            this._invertWaveContainerRow.style.display = invertWaveIncluded ? "flex" : "none";
+
+            // Note range
+            this._noteRangeContainerRow.style.display = noteRangeIncluded ? "flex" : "none";
+            if (noteRangeIncluded) {
+                this._upperNoteLimitInputBox.value = String(instrument.upperNoteLimit);
+                this._lowerNoteLimitInputBox.value = String(instrument.lowerNoteLimit);
+
+                this._upperNoteLimitRow.firstChild!.textContent = "Upper Note Limit [" + Piano.getPitchNameAlwaysOctave(
+                    (instrument.upperNoteLimit + Config.keys[this._doc.song.key].basePitch) % Config.pitchesPerOctave,
+                    instrument.upperNoteLimit,
+                    this._doc.song.octave)
+                    + "]:";
+                    
+                this._lowerNoteLimitRow.firstChild!.textContent = "Lower Note Limit [" + Piano.getPitchNameAlwaysOctave(
+                    (instrument.lowerNoteLimit + Config.keys[this._doc.song.key].basePitch) % Config.pitchesPerOctave,
+                    instrument.lowerNoteLimit,
+                    this._doc.song.octave)
+                    + "]:";
+            } 
+
+            // Granular
+            this._granularContainerRow.style.display = granularIncluded ? "flex" : "none";
+            if (granularIncluded) {
+                this._granularSlider.updateValue(instrument.granular);
+                this._grainSizeSlider.updateValue(instrument.grainSize);
+                this._grainAmountsSlider.updateValue(instrument.grainAmounts);
+                this._grainRangeSlider.updateValue(instrument.grainRange);
+            }
+
+            // MARK: Envelopes
+            this._envelopeDropdownGroup.style.display = this._openEnvelopeDropdown ? "" : "none";
             this._envelopeEditor.render();
+
+            this._envelopeSpeedSlider.updateValue(instrument.envelopeSpeed);
+            this._envelopeSpeedSlider.input.title = "x" + prettyNumber(Config.arpSpeedScale[instrument.envelopeSpeed]);
+            this._envelopeSpeedDisplay.textContent = "x" + prettyNumber(Config.arpSpeedScale[instrument.envelopeSpeed]);
 
             for (let chordIndex: number = 0; chordIndex < Config.chords.length; chordIndex++) {
                 let hidden: boolean = (!Config.instrumentTypeHasSpecialInterval[instrument.type] && Config.chords[chordIndex].customInterval);
@@ -3668,137 +3663,54 @@ export class SongEditor {
                 }
             }
 
-            this._instrumentSettingsGroup.style.color = ColorConfig.getChannelColor(this._doc.song, this._doc.channel).primaryNote;
-
-            setSelectedValue(this._transitionSelect, instrument.transition);
-            setSelectedValue(this._vibratoSelect, instrument.vibrato);
-            setSelectedValue(this._vibratoTypeSelect, instrument.vibratoType);
-            setSelectedValue(this._chordSelect, instrument.chord);
-            this._panSliderInputBox.value = instrument.pan + "";
-            this._pwmSliderInputBox.value = instrument.pulseWidth + "";
-            this._detuneSliderInputBox.value = (instrument.detune - Config.detuneCenter) + "";
-            this._rmHzOffsetSliderInputBox.value = (instrument.rmHzOffset - Config.rmHzOffsetCenter) + "";
-            this._ringModHzNum.innerHTML = (clamp(1,4600,Math.floor(20 * Math.pow(4400 / 20,Math.min(1.0, instrument.ringModulationHz / (Config.ringModHzRange - 1))))+(instrument.rmHzOffset-Config.rmHzOffsetCenter))) + " ("+ (Math.floor(20 * Math.pow(4400 / 20,Math.min(1.0, instrument.ringModulationHz / (Config.ringModHzRange - 1))))) + ")";
             if (this._doc.synth.isFilterModActive(false, 0, 0, true)) {
                 this._songEqFilterEditor.render(true, this._ctrlHeld || this._shiftHeld);
             } else {
                 this._songEqFilterEditor.render();
             }
+
             this._instrumentVolumeSlider.updateValue(instrument.volume);
             this._instrumentVolumeSliderInputBox.value = "" + (instrument.volume);
-            this._vibratoDepthSlider.updateValue(Math.round(instrument.vibratoDepth * 25));
-            this._vibratoDelaySlider.updateValue(Math.round(instrument.vibratoDelay));
-            this._vibratoSpeedSlider.updateValue(instrument.vibratoSpeed);
-            setSelectedValue(this._vibratoTypeSelect, instrument.vibratoType);
-            this._arpeggioSpeedSlider.updateValue(instrument.arpeggioSpeed);
-            this._strumSpeedSlider.updateValue(instrument.strumParts);
-            this._panDelaySlider.updateValue(instrument.panDelay);
-            this._vibratoDelaySlider.input.title = "" + Math.round(instrument.vibratoDelay);
-            this._vibratoDepthSlider.input.title = "" + instrument.vibratoDepth;
-            this._vibratoSpeedSlider.input.title = "x" + instrument.vibratoSpeed / 10;
-            this._vibratoSpeedDisplay.textContent = "x" + instrument.vibratoSpeed / 10;
-            this._panDelaySlider.input.title = "" + instrument.panDelay;
-            this._arpeggioSpeedSlider.input.title = "x" + prettyNumber(Config.arpSpeedScale[instrument.arpeggioSpeed]);
-            this._arpeggioSpeedDisplay.textContent = "x" + prettyNumber(Config.arpSpeedScale[instrument.arpeggioSpeed]);
-            this._strumSpeedSlider.input.title = prettyNumber(instrument.strumParts / Config.partsPerBeat) + " beat(s)";
-            this._strumSpeedDisplay.textContent = prettyNumber(instrument.strumParts / Config.partsPerBeat) + " beat(s)";
+
             this._eqFilterSimpleCutSlider.updateValue(instrument.eqFilterSimpleCut);
             this._eqFilterSimplePeakSlider.updateValue(instrument.eqFilterSimplePeak);
-            this._noteFilterSimpleCutSlider.updateValue(instrument.noteFilterSimpleCut);
-            this._noteFilterSimplePeakSlider.updateValue(instrument.noteFilterSimplePeak);
-            this._envelopeSpeedSlider.updateValue(instrument.envelopeSpeed);
-            this._envelopeSpeedSlider.input.title = "x" + prettyNumber(Config.arpSpeedScale[instrument.envelopeSpeed]);
-            this._envelopeSpeedDisplay.textContent = "x" + prettyNumber(Config.arpSpeedScale[instrument.envelopeSpeed]);
-
-            this._upperNoteLimitRow.firstChild!.textContent = "Upper Note Limit [" + Piano.getPitchNameAlwaysOctave(
-                (instrument.upperNoteLimit + Config.keys[this._doc.song.key].basePitch) % Config.pitchesPerOctave,
-                instrument.upperNoteLimit,
-                this._doc.song.octave)
-                + "]:"
-            this._lowerNoteLimitRow.firstChild!.textContent = "Lower Note Limit [" + Piano.getPitchNameAlwaysOctave(
-                (instrument.lowerNoteLimit + Config.keys[this._doc.song.key].basePitch) % Config.pitchesPerOctave,
-                instrument.lowerNoteLimit,
-                this._doc.song.octave)
-                 + "]:"
-
-            if (instrument.type == InstrumentType.customChipWave) {
-                this._customWaveDrawCanvas.redrawCanvas();
-                if (this.prompt instanceof CustomChipPrompt) {
-                    this.prompt.customChipCanvas.render();
-                }
-            }
 
             this._renderInstrumentBar(channel, instrumentIndex, colors);
         }
-        // Options for mod channel
+        // MARK: Mod channel
         else {
+
+            this._instrumentSettingsGroup.style.display = "none";
+            this._modulatorGroup.style.display = "";
+            this._modulatorGroup.style.color = ColorConfig.getChannelColor(this._doc.song, this._doc.channel).primaryNote;
+
+            this._customInstrumentSettingsGroup.style.display = "none";
+            this._instrumentVolumeSliderRow.style.display = "none";
+            this._instrumentTypeSelectRow.style.setProperty("display", "none");
+            this._instrumentSettingsGroup.style.color = ColorConfig.getChannelColor(this._doc.song, this._doc.channel).primaryNote;
+
+            if (this.prevChannel != this._doc.channel) {
+                this._instrumentSettingsInputBox.input.placeholder = "Modulator Settings";
+                this.prevChannel = this._doc.channel;
+            }
+
             this._usageCheck(this._doc.channel, instrumentIndex);
 
             this._pitchedPresetSelect.style.display = "none";
             this._drumPresetSelect.style.display = "none";
             $("#pitchPresetSelect").parent().hide();
             $("#drumPresetSelect").parent().hide();
-            this._modulatorGroup.insertBefore(this._instrumentExportGroup, this._modulatorGroup.firstChild);
-            this._modulatorGroup.insertBefore(this._instrumentCopyGroup, this._modulatorGroup.firstChild);
-
+            if (prefs.instrumentButtonsAtTop) {
+                this._modulatorGroup.insertBefore(this._instrumentExportGroup, this._modulatorGroup.firstChild);
+                this._modulatorGroup.insertBefore(this._instrumentCopyGroup, this._modulatorGroup.firstChild);
+            } else {
+                this._modulatorGroup.appendChild(this._instrumentCopyGroup);
+                this._modulatorGroup.appendChild(this._instrumentExportGroup);
+            }
             this._modulatorGroup.insertBefore(this._instrumentsButtonRow, this._modulatorGroup.firstChild);
-            this._modulatorGroup.insertBefore(this._instrumentSettingsTextRow, this._modulatorGroup.firstChild);
-            if (this._doc.song.channels[this._doc.channel].name == "") {
-                this._instrumentSettingsTextRow.textContent = "Modulator Settings";
-            }
-            else {
-                this._instrumentSettingsTextRow.textContent = this._doc.song.channels[this._doc.channel].name;
-            }
 
-            if (this._doc.prefs.instrumentSettingsSimplifier == true) {
-                    this._instOptionsDiv.style.display = "none";
-            }
-
-            this._chipNoiseSelectRow.style.display = "none";
-            this._chipWaveSelectRow.style.display = "none";
-							 // advloop addition
-                    this._useChipWaveAdvancedLoopControlsRow.style.display = "none";
-                    this._chipWaveLoopModeSelectRow.style.display = "none";
-                    this._chipWaveLoopStartRow.style.display = "none";
-                    this._chipWaveLoopEndRow.style.display = "none";
-                    this._chipWaveStartOffsetRow.style.display = "none";
-                    this._chipWavePlayBackwardsRow.style.display = "none";
-                    // advloop addition
-            this._spectrumRow.style.display = "none";
-            this._harmonicsRow.style.display = "none";
-            this._transitionRow.style.display = "none";
-            this._chordSelectRow.style.display = "none";
-            this._chordDropdownGroup.style.display = "none";
-            //this._filterCutoffRow.style.display = "none";
-            //this._filterResonanceRow.style.display = "none";
-            //this._filterEnvelopeRow.style.display = "none";
-            this._drumsetGroup.style.display = "none";
-            this._customWaveDraw.style.display = "none";
-            this._supersawDynamismRow.style.display = "none";
-			this._supersawSpreadRow.style.display = "none";
-			this._supersawShapeRow.style.display = "none";
-            this._algorithmSelectRow.style.display = "none";
-            this._phaseModGroup.style.display = "none";
-            this._feedbackRow1.style.display = "none";
-            this._feedbackRow2.style.display = "none";
-            //this._pulseEnvelopeRow.style.display = "none";
-            this._pulseWidthRow.style.display = "none";
-            // this._decimalOffsetRow.style.display = "none";
-            this._vibratoSelectRow.style.display = "none";
-            this._vibratoDropdownGroup.style.display = "none";
-            this._envelopeDropdownGroup.style.display = "none";
-            //this._intervalSelectRow.style.display = "none";
-            this._detuneSliderRow.style.display = "none";
-            this._panSliderRow.style.display = "none";
-            this._panDropdownGroup.style.display = "none";
-            this._pulseWidthDropdownGroup.style.display = "none";
-            this._unisonDropdownGroup.style.display = "none";
-
-            this._modulatorGroup.style.display = "";
-            this._modulatorGroup.style.color = ColorConfig.getChannelColor(this._doc.song, this._doc.channel).primaryNote;
-
+            // MARK: Add mod options
             for (let mod: number = 0; mod < Config.modCount; mod++) {
-
                 let instrument: Instrument = this._doc.song.channels[this._doc.channel].instruments[this._doc.getCurrentInstrument()];
                 let modChannel: number = Math.max(0, instrument.modChannels[mod]);
                 let modInstrument: number = instrument.modInstruments[mod];
@@ -3888,7 +3800,6 @@ export class SongEditor {
                     const unusedSettingList: string[] = [];
 
                     // Make sure these names match the names declared for modulators in SynthConfig.ts.
-
                     settingList.push("none");
 
                     // Populate mod setting options for the song scope.
@@ -3906,52 +3817,51 @@ export class SongEditor {
                         settingList.push("song ring modulation");
                         settingList.push("song pitch shift");
                         settingList.push("song eq");
-                    }
-                    // Populate mod setting options for instrument scope.
-                    else {
-
+                    } else { // Populate mod setting options for instrument scope.
                         settingList.push("note volume");
                         settingList.push("mix volume");
 
                         // Build a list of target instrument indices, types and other info. It will be a single type for a single instrument, but with "all" and "active" it could be more.
                         // All or active are included together. Active allows any to be set, just in case the user fiddles with which are active later.
                         let tgtInstrumentTypes: InstrumentType[] = [];
-                        let anyInstrumentAdvancedEQ:   boolean = false,
-                            anyInstrumentSimpleEQ:     boolean = false,
-                            anyInstrumentAdvancedNote: boolean = false,
-                            anyInstrumentSimpleNote:   boolean = false,
-                            anyInstrumentArps:         boolean = false,
-                            anyInstrumentPitchShifts:  boolean = false,
-                            anyInstrumentDetunes:      boolean = false,
-                            anyInstrumentVibratos:     boolean = false,
-                            anyInstrumentNoteFilters:  boolean = false,
-                            anyInstrumentDistorts:     boolean = false,
-                            anyInstrumentBitcrushes:   boolean = false,
-                            anyInstrumentPans:         boolean = false,
-                            anyInstrumentChorus:       boolean = false,
-                            anyInstrumentEchoes:       boolean = false,
-                            anyInstrumentReverbs:      boolean = false,
-                            anyInstrumentRMs:          boolean = false,
-                            anyInstrumentPhasers:          boolean = false,
-                            anyInstrumentGranulars: boolean = false,
-                            anyInstrumentHasEnvelopes:   boolean = false;
-                        let allInstrumentPitchShifts:  boolean = true,
-                            allInstrumentNoteFilters:  boolean = true,
-                            allInstrumentDetunes:      boolean = true,
-                            allInstrumentVibratos:     boolean = true,
-                            allInstrumentDistorts:     boolean = true,
-                            allInstrumentBitcrushes:   boolean = true,
-                            allInstrumentPans:         boolean = true,
-                            allInstrumentChorus:       boolean = true,
-                            allInstrumentEchoes:       boolean = true,
-                            allInstrumentReverbs:      boolean = true,
-                            anyInstrumentInvertWave:   boolean = true,
-                            allInstrumentGranulars:    boolean = true;
+                        let anyAdvancedEQ:   boolean = false,
+                            anySimpleEQ:     boolean = false,
+                            anyArps:         boolean = false,
+                            anyPitchShifts:  boolean = false,
+                            anyDetunes:      boolean = false,
+                            anyVibratos:     boolean = false,
+                            anyNoteFilters:  boolean = false,
+                            anyAdvancedNote: boolean = false,
+                            anySimpleNote:   boolean = false,
+                            anyDistorts:     boolean = false,
+                            anyBitcrushes:   boolean = false,
+                            anyPans:         boolean = false,
+                            anyChorus:       boolean = false,
+                            anyEchoes:       boolean = false,
+                            anyReverbs:      boolean = false,
+                            anyRMs:          boolean = false,
+                            anyPhasers:      boolean = false,
+                            anyInvertWave:   boolean = false,
+                            anyGranulars:    boolean = false,
+                            anyHasEnvelopes: boolean = false,
+                            allPitchShifts:   boolean = true,
+                            allNoteFilters:   boolean = true,
+                            allDetunes:       boolean = true,
+                            allVibratos:      boolean = true,
+                            allDistorts:      boolean = true,
+                            allBitcrushes:    boolean = true,
+                            allPans:          boolean = true,
+                            allChorus:        boolean = true,
+                            allEchoes:        boolean = true,
+                            allReverbs:       boolean = true,
+                            allInvertWave:    boolean = true,
+                            allGranulars:     boolean = true;
+
                         let instrumentCandidates: number[] = [];
                         if (modInstrument >= channel.instruments.length) {
                             for (let i: number = 0; i < channel.instruments.length; i++) {
-                                instrumentCandidates.push(i);
-                            }
+                                instrumentCandidates.push(i); 
+                            }                  
                         } else {
                             instrumentCandidates.push(modInstrument);
                         }
@@ -3960,107 +3870,45 @@ export class SongEditor {
 
                             if (!tgtInstrumentTypes.includes(channel.instruments[instrumentIndex].type))
                                 tgtInstrumentTypes.push(channel.instruments[instrumentIndex].type);
-                            if (channel.instruments[instrumentIndex].eqFilterType)
-                                anyInstrumentSimpleEQ = true;
-                            else
-                                anyInstrumentAdvancedEQ = true;
-                            if (effectsIncludeChord(channel.instruments[instrumentIndex].effects) && channel.instruments[instrumentIndex].getChord().arpeggiates) {
-                                anyInstrumentArps = true;
-                            }
-                            if (effectsIncludePitchShift(channel.instruments[instrumentIndex].effects)) {
-                                anyInstrumentPitchShifts = true;
-                            }
-                            if (effectsIncludeDetune(channel.instruments[instrumentIndex].effects)) {
-                                anyInstrumentDetunes = true;
-                            }
-                            else {
-                                allInstrumentDetunes = false;
-                            }
-                            if (effectsIncludeVibrato(channel.instruments[instrumentIndex].effects)) {
-                                anyInstrumentVibratos = true;
-                            }
-                            else {
-                                allInstrumentVibratos = false;
-                            }
-                            if (effectsIncludeNoteFilter(channel.instruments[instrumentIndex].effects)) {
-                                anyInstrumentNoteFilters = true;
-                                if (channel.instruments[instrumentIndex].noteFilterType)
-                                    anyInstrumentSimpleNote = true;
-                                else
-                                    anyInstrumentAdvancedNote = true;
-                            }
-                            else {
-                                allInstrumentNoteFilters = false;
-                            }
-                            if (effectsIncludeDistortion(channel.instruments[instrumentIndex].effects)) {
-                                anyInstrumentDistorts = true;
-                            }
-                            else {
-                                allInstrumentDistorts = false;
-                            }
-                            if (effectsIncludeBitcrusher(channel.instruments[instrumentIndex].effects)) {
-                                anyInstrumentBitcrushes = true;
-                            }
-                            else {
-                                allInstrumentBitcrushes = false;
-                            }
-                            if (effectsIncludePanning(channel.instruments[instrumentIndex].effects)) {
-                                anyInstrumentPans = true;
-                            }
-                            else {
-                                allInstrumentPans = false;
-                            }
-                            if (effectsIncludeChorus(channel.instruments[instrumentIndex].effects)) {
-                                anyInstrumentChorus = true;
-                            }
-                            else {
-                                allInstrumentChorus = false;
-                            }
-                            if (effectsIncludeEcho(channel.instruments[instrumentIndex].effects)) {
-                                anyInstrumentEchoes = true;
-                            }
-                            else {
-                                allInstrumentEchoes = false;
-                            }
-                            if (effectsIncludeReverb(channel.instruments[instrumentIndex].effects)) {
-                                anyInstrumentReverbs = true;
-                            }
-                            else {
-                                allInstrumentReverbs = false;
-                            }
-                            if (effectsIncludeRM(channel.instruments[instrumentIndex].effects)) {
-                                anyInstrumentRMs = true;
-                            }
-                            else {
-                                anyInstrumentRMs = false;
-                            }
-                            if (effectsIncludePhaser(channel.instruments[instrumentIndex].effects)) {
-                                anyInstrumentPhasers = true;
-                            }
-                            else {
-                                anyInstrumentPhasers = false;
-                            }
-                            if (effectsIncludeInvertWave(channel.instruments[instrumentIndex].effects)) {
-                                anyInstrumentInvertWave = true;
-                            }
-                            else {
-                                anyInstrumentInvertWave = false;
-                            }
-                            if (effectsIncludeGranular(channel.instruments[instrumentIndex].effects)) {
-                                anyInstrumentGranulars = true;
-                            }
-                            else {
-                                allInstrumentGranulars = false;
-                            }
-                            if (channel.instruments[instrumentIndex].envelopes.length > 0) {
-                                anyInstrumentHasEnvelopes = true;
-                            }
 
+                                anyAdvancedEQ   ||= channel.instruments[instrumentIndex].eqFilterType;
+                                anySimpleEQ     ||= !anyAdvancedEQ;
+                                anyArps         ||= effectsIncludeChord(channel.instruments[instrumentIndex].effects) && channel.instruments[instrumentIndex].getChord().arpeggiates;
+                                anyPitchShifts  ||= effectsIncludePitchShift(channel.instruments[instrumentIndex].effects);
+                                anyDetunes      ||= effectsIncludeDetune(channel.instruments[instrumentIndex].effects);
+                                anyVibratos     ||= effectsIncludeVibrato(channel.instruments[instrumentIndex].effects);
+                                anyNoteFilters  ||= effectsIncludeNoteFilter(channel.instruments[instrumentIndex].effects);
+                                anyAdvancedNote ||= anyNoteFilters && !channel.instruments[instrumentIndex].noteFilterType;
+                                anySimpleNote   ||= anyNoteFilters && channel.instruments[instrumentIndex].noteFilterType;
+                                anyDistorts     ||= effectsIncludeDistortion(channel.instruments[instrumentIndex].effects);
+                                anyBitcrushes   ||= effectsIncludeBitcrusher(channel.instruments[instrumentIndex].effects);
+                                anyPans         ||= effectsIncludePanning(channel.instruments[instrumentIndex].effects);
+                                anyChorus       ||= effectsIncludeChorus(channel.instruments[instrumentIndex].effects);
+                                anyEchoes       ||= effectsIncludeEcho(channel.instruments[instrumentIndex].effects);
+                                anyReverbs      ||= effectsIncludeReverb(channel.instruments[instrumentIndex].effects);
+                                anyRMs          ||= effectsIncludeRM(channel.instruments[instrumentIndex].effects);
+                                anyPhasers      ||= effectsIncludePhaser(channel.instruments[instrumentIndex].effects);
+                                anyInvertWave   ||= effectsIncludeInvertWave(channel.instruments[instrumentIndex].effects);
+                                anyGranulars    ||= effectsIncludeGranular(channel.instruments[instrumentIndex].effects);
+                                anyHasEnvelopes ||= channel.instruments[instrumentIndex].envelopes.length > 0;
+                                allPitchShifts  &&= effectsIncludePitchShift(channel.instruments[instrumentIndex].effects);
+                                allNoteFilters  &&= effectsIncludeNoteFilter(channel.instruments[instrumentIndex].effects);
+                                allDetunes      &&= effectsIncludeDetune(channel.instruments[instrumentIndex].effects);
+                                allVibratos     &&= effectsIncludeVibrato(channel.instruments[instrumentIndex].effects);
+                                allDistorts     &&= effectsIncludeDistortion(channel.instruments[instrumentIndex].effects);
+                                allBitcrushes   &&= effectsIncludeBitcrusher(channel.instruments[instrumentIndex].effects);
+                                allPans         &&= effectsIncludePanning(channel.instruments[instrumentIndex].effects);   
+                                allChorus       &&= effectsIncludeChorus(channel.instruments[instrumentIndex].effects);    
+                                allEchoes       &&= effectsIncludeEcho(channel.instruments[instrumentIndex].effects);      
+                                allReverbs      &&= effectsIncludeReverb(channel.instruments[instrumentIndex].effects);    
+                                allInvertWave   &&= effectsIncludeInvertWave(channel.instruments[instrumentIndex].effects);
+                                allGranulars    &&= effectsIncludeGranular(channel.instruments[instrumentIndex].effects);   
                         }
-                        if (anyInstrumentAdvancedEQ) {
+
+                        if (anyAdvancedEQ) {
                             settingList.push("eq filter");
                         }
-                        if (anyInstrumentSimpleEQ) {
+                        if (anySimpleEQ) {
                             settingList.push("eq filt cut");
                             settingList.push("eq filt peak");
                         }
@@ -4092,110 +3940,112 @@ export class SongEditor {
                         if (tgtInstrumentTypes.includes(InstrumentType.pickedString)) {
                             settingList.push("sustain");
                         }
-                        if (anyInstrumentArps) {
+                        if (anyArps) {
                             settingList.push("arp speed");
                             settingList.push("reset arp");
                         }
-                        if (anyInstrumentPitchShifts) {
+                        if (anyPitchShifts) {
                             settingList.push("pitch shift");
                         }
-                        if (!allInstrumentPitchShifts) {
+                        if (!allPitchShifts) {
                             unusedSettingList.push("+ pitch shift");
                         }
-                        if (anyInstrumentDetunes) {
+                        if (anyDetunes) {
                             settingList.push("detune");
                         }
-                        if (!allInstrumentDetunes) {
+                        if (!allDetunes) {
                             unusedSettingList.push("+ detune");
                         }
-                        if (anyInstrumentVibratos) {
+                        if (anyVibratos) {
                             settingList.push("vibrato depth");
                             settingList.push("vibrato speed");
                             settingList.push("vibrato delay");
                         }
-                        if (!allInstrumentVibratos) {
+                        if (!allVibratos) {
                             unusedSettingList.push("+ vibrato depth");
                             unusedSettingList.push("+ vibrato speed");
                             unusedSettingList.push("+ vibrato delay");
                         }
-                        if (anyInstrumentNoteFilters) {
-                            if (anyInstrumentAdvancedNote) {
+                        if (anyNoteFilters) {
+                            if (anyAdvancedNote) {
                                 settingList.push("note filter");
                             }
-                            if (anyInstrumentSimpleNote) {
+                            if (anySimpleNote) {
                                 settingList.push("note filt cut");
                                 settingList.push("note filt peak");
                             }
                         }
-                        if (!allInstrumentNoteFilters) {
+                        if (!allNoteFilters) {
                             unusedSettingList.push("+ note filter");
                         }
-                        if (anyInstrumentDistorts) {
+                        if (anyDistorts) {
                             settingList.push("distortion");
                         }
-                        if (!allInstrumentDistorts) {
+                        if (!allDistorts) {
                             unusedSettingList.push("+ distortion");
                         }
-                        if (anyInstrumentBitcrushes) {
+                        if (anyBitcrushes) {
                             settingList.push("bit crush");
                             settingList.push("freq crush");
                         }
-                        if (!allInstrumentBitcrushes) {
+                        if (!allBitcrushes) {
                             unusedSettingList.push("+ bit crush");
                             unusedSettingList.push("+ freq crush");
                         }
-                        if (anyInstrumentPans) {
+                        if (anyPans) {
                             settingList.push("pan");
                             settingList.push("pan delay");
                         }
-                        if (!allInstrumentPans) {
+                        if (!allPans) {
                             unusedSettingList.push("+ pan");
                             unusedSettingList.push("+ pan delay");
                         }
-                        if (anyInstrumentChorus) {
+                        if (anyChorus) {
                             settingList.push("chorus");
                         }
-                        if (!allInstrumentChorus) {
+                        if (!allChorus) {
                             unusedSettingList.push("+ chorus");
                         }
-                        if (anyInstrumentEchoes) {
+                        if (anyEchoes) {
                             settingList.push("echo");
-                            // Disabled currently!
-                            //settingList.push("echo delay");
                         }
-                        if (!allInstrumentEchoes) {
+                        if (!allEchoes) {
                             unusedSettingList.push("+ echo");
-                            //unusedSettingList.push("echo delay");
                         }
-                        if (anyInstrumentReverbs) {
+                        if (anyReverbs) {
                             settingList.push("reverb");
+                            settingList.push("reverb wet");
+                            settingList.push("reverb dry");
                         }
-                        if (!allInstrumentReverbs) {
+                        if (!allReverbs) {
                             unusedSettingList.push("+ reverb");
                         }
-                        if (anyInstrumentHasEnvelopes) {
+                        if (anyHasEnvelopes) {
                             settingList.push("envelope speed");
                         }
-                        if (anyInstrumentRMs) {
+                        if (anyRMs) {
                             settingList.push("ring modulation");
                             settingList.push("ring mod hertz");
                         }
-                        if (anyInstrumentPhasers) {
+                        if (anyPhasers) {
                             settingList.push("phaser");
                             settingList.push("phaser frequency");
                             settingList.push("phaser feedback");
                             settingList.push("phaser stages");
                         }
-                        if (anyInstrumentInvertWave) {
+                        if (anyInvertWave) {
                             settingList.push("invert wave");
                         }
-                        if (anyInstrumentGranulars) {
+                        if (!allInvertWave) {
+                            unusedSettingList.push("+ invert wave");
+                        }
+                        if (anyGranulars) {
                             settingList.push("granular");
                             settingList.push("grain freq");
                             settingList.push("grain size");
                             settingList.push("grain range");
                         }
-                        if (!allInstrumentGranulars) {
+                        if (!allGranulars) {
                             unusedSettingList.push("+ granular");
                             unusedSettingList.push("+ grain freq");
                             unusedSettingList.push("+ grain size");
@@ -4231,16 +4081,16 @@ export class SongEditor {
                 //Hide instrument select if channel is "none" or "song"
                 if (instrument.modChannels[mod] < 0) {
                     ((this._modInstrumentBoxes[mod].parentElement) as HTMLDivElement).style.display = "none";
-                    $("#modInstrumentText" + mod).get(0).style.display = "none";
-                    $("#modChannelText" + mod).get(0).innerText = "Channel:";
+                    $("#modInstrumentText" + mod).get(0)!.style.display = "none";
+                    $("#modChannelText" + mod).get(0)!.innerText = "Channel:";
 
                     //Hide setting select if channel is "none"
                     if (instrument.modChannels[mod] == -2) {
-                        $("#modSettingText" + mod).get(0).style.display = "none";
+                        $("#modSettingText" + mod).get(0)!.style.display = "none";
                         ((this._modSetBoxes[mod].parentElement) as HTMLDivElement).style.display = "none";
                     }
                     else {
-                        $("#modSettingText" + mod).get(0).style.display = "";
+                        $("#modSettingText" + mod).get(0)!.style.display = "";
                         ((this._modSetBoxes[mod].parentElement) as HTMLDivElement).style.display = "";
                     }
 
@@ -4250,9 +4100,9 @@ export class SongEditor {
                 }
                 else {
                     ((this._modInstrumentBoxes[mod].parentElement) as HTMLDivElement).style.display = (channel.instruments.length > 1) ? "" : "none";
-                    $("#modInstrumentText" + mod).get(0).style.display = (channel.instruments.length > 1) ? "" : "none";
-                    $("#modChannelText" + mod).get(0).innerText = (channel.instruments.length > 1) ? "Ch:" : "Channel:";
-                    $("#modSettingText" + mod).get(0).style.display = "";
+                    $("#modInstrumentText" + mod).get(0)!.style.display = (channel.instruments.length > 1) ? "" : "none";
+                    $("#modChannelText" + mod).get(0)!.innerText = (channel.instruments.length > 1) ? "Ch:" : "Channel:";
+                    $("#modSettingText" + mod).get(0)!.style.display = "";
                     ((this._modSetBoxes[mod].parentElement) as HTMLDivElement).style.display = "";
 
                     this._modTargetIndicators[mod].style.setProperty("fill", ColorConfig.indicatorPrimary);
@@ -4263,8 +4113,8 @@ export class SongEditor {
                 let useSongEq: boolean = filterType == "song eq";
                 if (useSongEq) filterType = "eq filter";
                 if (filterType == "eq filter" || filterType == "note filter") {
-                    $("#modFilterText" + mod).get(0).style.display = "";
-                    $("#modSettingText" + mod).get(0).style.setProperty("margin-bottom", "2px");
+                    $("#modFilterText" + mod).get(0)!.style.display = "";
+                    $("#modSettingText" + mod).get(0)!.style.setProperty("margin-bottom", "2px");
 
                     let useInstrument: number = instrument.modInstruments[mod];
                     let modChannel: Channel = this._doc.song.channels[Math.max(0, instrument.modChannels[mod])];
@@ -4318,7 +4168,6 @@ export class SongEditor {
                         }
                         buildOptions(this._modFilterBoxes[mod], dotList);
                     }
-
                     if (isSimple || instrument.modFilterTypes[mod] >= this._modFilterBoxes[mod].length) {
                         this._modFilterBoxes[mod].classList.add("invalidSetting");
                         instrument.invalidModulators[mod] = true;
@@ -4330,18 +4179,14 @@ export class SongEditor {
                         this._modFilterBoxes[mod].insertBefore(option({ value: useName, style: "color: red;" }, useName), this._modFilterBoxes[mod].children[0]);
                         this._modFilterBoxes[mod].selectedIndex = 0;
 
-                    }
-                    else {
+                    } else {
                         this._modFilterBoxes[mod].classList.remove("invalidSetting");
                         instrument.invalidModulators[mod] = false;
                         this._modFilterBoxes[mod].selectedIndex = instrument.modFilterTypes[mod];
                     }
-
-
-
                 } else {
-                    $("#modFilterText" + mod).get(0).style.display = "none";
-                    $("#modSettingText" + mod).get(0).style.setProperty("margin-bottom", "0.9em");
+                    $("#modFilterText" + mod).get(0)!.style.display = "none";
+                    $("#modSettingText" + mod).get(0)!.style.setProperty("margin-bottom", "0.9em");
 
                 }
             }
@@ -4353,18 +4198,7 @@ export class SongEditor {
                 if (!option.hasAttribute("hidden")) {
                     option.setAttribute("hidden", "");
                 }
-
             }
-
-            //this._instrumentSelectRow.style.display = "none";
-
-            this._customInstrumentSettingsGroup.style.display = "none";
-            this._panSliderRow.style.display = "none";
-            this._panDropdownGroup.style.display = "none";
-            this._instrumentVolumeSliderRow.style.display = "none";
-            this._instrumentTypeSelectRow.style.setProperty("display", "none");
-
-            this._instrumentSettingsGroup.style.color = ColorConfig.getChannelColor(this._doc.song, this._doc.channel).primaryNote;
 
             // Force piano to re-show, if channel is modulator
             if (this._doc.channel >= this._doc.song.pitchChannelCount + this._doc.song.noiseChannelCount) {
@@ -4372,8 +4206,145 @@ export class SongEditor {
             }
 
             this._renderInstrumentBar(channel, instrumentIndex, colors);
-
         }
+    }
+
+    // for custom fonts
+    private static readonly _mobileUIStyleElement: HTMLStyleElement = document.head.appendChild(HTML.style({ type: "text/css" }));
+
+    public static setMobileUi(name: string): void {
+        let mobileUI: string = this.mobileUI[name];
+            if (mobileUI == undefined) mobileUI = this.mobileUI["horizontal"];
+            this._mobileUIStyleElement.textContent = mobileUI;
+        }
+
+        public static getMobileUi(): string {
+            return this._mobileUIStyleElement.textContent as string;
+        } 
+
+    // MARK: whenUpdated
+    public whenUpdated = (): void => {
+        const prefs: Preferences = this._doc.prefs;
+        this._muteEditor.container.style.display = prefs.enableChannelMuting ? "" : "none";
+        const trackBounds: DOMRect = this._trackVisibleArea.getBoundingClientRect();
+        this._doc.trackVisibleBars = Math.floor((trackBounds.right - trackBounds.left - (prefs.enableChannelMuting ? 32 : 0)) / this._doc.getBarWidth());
+        this._doc.trackVisibleChannels = Math.floor((trackBounds.bottom - trackBounds.top - 30) / ChannelRow.patternHeight);
+        for (let i: number = this._doc.song.pitchChannelCount + this._doc.song.noiseChannelCount; i < this._doc.song.channels.length; i++) {
+            const channel: Channel = this._doc.song.channels[i];
+            for (let j: number = 0; j < channel.instruments.length; j++) {
+                this._doc.synth.determineInvalidModulators(channel.instruments[j]);
+            }
+        }
+        this._loopTypeEvent();
+        this._barScrollBar.render();
+        this._trackEditor.render();
+        this._muteEditor.render();
+
+        this.effectRowsDisplay();
+
+        this._trackAndMuteContainer.scrollLeft = this._doc.barScrollPos * this._doc.getBarWidth();
+		this._trackAndMuteContainer.scrollTop = this._doc.channelScrollPos * ChannelRow.patternHeight;
+
+        if (document.activeElement != this._patternEditor.modDragValueLabel && this._patternEditor.editingModLabel) {
+            this._patternEditor.stopEditingModLabel(false);
+        }
+
+        this._piano.container.style.display = prefs.showLetters ? "" : "none";
+        if (this.prompt instanceof PreferencesPrompt) {
+            this._piano.forceRender();
+            if (this._doc.prefs.frostedGlassBackground == true) {
+                this._promptContainerBG.style.backgroundColor = "rgba(0,0,0, 0)"; 
+                this._promptContainerBG.style.backdropFilter = "brightness(0.9) blur(14px)"; 
+                this._promptContainerBG.style.opacity = "1";
+            } else {
+                this._promptContainerBG.style.backgroundColor = "var(--editor-background)"; 
+                this._promptContainerBG.style.backdropFilter = ""; 
+                this._promptContainerBG.style.opacity = "0.5"; 
+            }
+        }
+        this._octaveScrollBar.container.style.display = prefs.showScrollBar ? "" : "none";
+        this._barScrollBar.container.style.display = this._doc.song.barCount > this._doc.trackVisibleBars ? "" : "none";
+        this._volumeBarBox.style.display = prefs.displayVolumeBar ? "" : "none";
+        this._globalOscscopeContainer.style.display = prefs.showOscilloscope ? "" : "none";
+        this._doc.synth.oscEnabled = prefs.showOscilloscope;
+        this._sampleLoadingStatusContainer.style.display = prefs.showSampleLoadingStatus ? "" : "none";
+        this._instrumentCopyGroup.style.display = prefs.instrumentCopyPaste ? "" : "none";
+        this._instrumentExportGroup.style.display = prefs.instrumentImportExport ? "" : "none";
+
+        let _prefDropdown = document.getElementById('prefDropdown');
+
+        this._optionsButton.style.display = prefs.preferencesButton ? "" : "none";
+        if (_prefDropdown) _prefDropdown.style.display = prefs.preferencesDropdown ? "" : "none";
+        this._optionsButton.setAttribute('class', prefs.preferencesDropdown ? "preferencesButton" : "menu preferences");
+        this._optionsButton.innerHTML = prefs.preferencesDropdown ? "" : "Preferences...";
+        if (document.getElementById('text-content'))
+            document.getElementById('text-content')!.style.display = prefs.showDescription ? "" : "none";
+
+        this.patternEditorStuffs(prefs);
+        this._patternEditor.render();
+
+        // make the names of these two variables as short as possible for readability
+        // also, these two variables are used for the effects tab as well, should they be renamed?
+        // the theme variables are named "icon" to prevent people getting confused and thinking they're svg
+        const textOnIcon: string = ColorConfig.getComputed("--text-enabled-icon") !== "" ? ColorConfig.getComputed("--text-enabled-icon") : "✓ ";
+        const textOffIcon: string = ColorConfig.getComputed("--text-disabled-icon") !== "" ? ColorConfig.getComputed("--text-disabled-icon") : "　";
+        this.renderPreferences(prefs, textOnIcon, textOffIcon);
+
+        const channel: Channel = this._doc.song.channels[this._doc.channel];
+        const instrumentIndex: number = this._doc.getCurrentInstrument();
+        const instrument: Instrument = channel.instruments[instrumentIndex];
+        const wasActive: boolean = this.mainLayer.contains(document.activeElement);
+        const activeElement: Element | null = document.activeElement;
+        const colors: ChannelColors = ColorConfig.getChannelColor(this._doc.song, this._doc.channel);
+
+        for (let i: number = this._effectsSelect.childElementCount - 1; i < Config.effectOrder.length; i++) {
+            this._effectsSelect.appendChild(option({ value: i }));
+        }
+        this._effectsSelect.selectedIndex = -1;
+        for (let i: number = 0; i < Config.effectOrder.length; i++) {
+            let effectFlag: number = Config.effectOrder[i];
+            const selected: boolean = ((instrument.effects & (1 << effectFlag)) != 0);
+            const label: string = (selected ? textOnIcon : textOffIcon ) + Config.effectNames[effectFlag];
+            const option: HTMLOptionElement = <HTMLOptionElement>this._effectsSelect.children[i + 1];
+            if (option.textContent != label) option.textContent = label;
+        }
+
+        setSelectedValue(this._scaleSelect, this._doc.song.scale);
+        this._scaleSelect.title = Config.scales[this._doc.song.scale].realName;
+        setSelectedValue(this._keySelect, Config.keys.length - 1 - this._doc.song.key);
+        this._octaveStepper.value = Math.round(this._doc.song.octave).toString();
+        this._tempoSlider.updateValue(Math.max(0, Math.round(this._doc.song.tempo)));
+        this._tempoStepper.value = Math.round(this._doc.song.tempo).toString();
+        this._songTitleInputBox.updateValue(this._doc.song.title);
+        this._instrumentSettingsInputBox.updateValue(this._doc.song.channels[this._doc.channel].name);
+        if (this._doc.synth.isFilterModActive(false, 0, 0, true)) {
+            this._songEqFilterEditor.render(true, this._ctrlHeld || this._shiftHeld);
+        } else {
+            this._songEqFilterEditor.render();
+        }
+
+        this._eqFilterTypeRow.style.setProperty("--text-color-lit", colors.primaryNote);
+        this._eqFilterTypeRow.style.setProperty("--text-color-dim", colors.secondaryNote);
+        this._eqFilterTypeRow.style.setProperty("--background-color-lit", colors.primaryChannel);
+        this._eqFilterTypeRow.style.setProperty("--background-color-dim", colors.secondaryChannel);
+
+        if (instrument.eqFilterType) {
+            this._eqFilterSimpleButton.classList.remove("deactivated");
+            this._eqFilterAdvancedButton.classList.add("deactivated");
+            this._eqFilterRow.style.display = "none";
+            this._eqFilterSimpleCutRow.style.display = "";
+            this._eqFilterSimplePeakRow.style.display = "";
+        } else {
+            this._eqFilterSimpleButton.classList.add("deactivated");
+            this._eqFilterAdvancedButton.classList.remove("deactivated");
+            this._eqFilterRow.style.display = "";
+            this._eqFilterSimpleCutRow.style.display = "none";
+            this._eqFilterSimplePeakRow.style.display = "none";
+        }
+
+        setSelectedValue(this._rhythmSelect, this._doc.song.rhythm);
+
+        this.renderChannelData(prefs, instrumentIndex, instrument, colors, channel);
 
         this._instrumentSettingsGroup.style.color = colors.primaryNote;
 
@@ -4438,37 +4409,38 @@ export class SongEditor {
             this._ringModWaveText.style.display = "";
         }
 
-        }
-
-        public handleModRecording(): void {
-            window.clearTimeout(this._modRecTimeout);
-            const lastChange: Change | null = this._doc.checkLastChange();
-            if ((this._ctrlHeld || this._shiftHeld) && lastChange != null && this._doc.synth.playing) {
-                const changedPatterns = this._patternEditor.setModSettingsForChange(lastChange, this);
-                if (this._doc.continuingModRecordingChange != null) {
-                    this._modRecTimeout = window.setTimeout(() => { this.handleModRecording(); }, 10);
-                    this._doc.recordingModulators = true;
-
-                    if (changedPatterns)
-                        this._trackEditor.render();
-                }
-            }
-            else if (this._doc.recordingModulators) {
-                this._doc.recordingModulators = false;
-                // A dummy change that pushes history state.
-                this._doc.record(new ChangeHoldingModRecording(this._doc, null, null, null));
-            }
-            if (this._doc.song.showSongDetails && EditorConfig.showSongDetailsAlert && this._doc.prefs.promptSongDetails) {
-                alert(
-                (this._doc.song.title != "" ? this._doc.song.title : "Untitled") +
-                (this._doc.song.author != "" ? "\n\nBy " + this._doc.song.author : "") +
-                (this._doc.song.description != "" ? "\n\n\n" + this._doc.song.description : "")
-                );
-            }
-            // always set showSongDetailsAlert to false, as if you set it to false in the if block it'll pop up when you change the "Prompt Song Details on Load" preference
-            EditorConfig.showSongDetailsAlert = false
     }
 
+    // MARK: handleModRecording
+    public handleModRecording(): void {
+        window.clearTimeout(this._modRecTimeout);
+        const lastChange: Change | null = this._doc.checkLastChange();
+        if ((this._ctrlHeld || this._shiftHeld) && lastChange != null && this._doc.synth.playing) {
+            const changedPatterns = this._patternEditor.setModSettingsForChange(lastChange, this);
+            if (this._doc.continuingModRecordingChange != null) {
+                this._modRecTimeout = window.setTimeout(() => { this.handleModRecording(); }, 10);
+                this._doc.recordingModulators = true;
+                if (changedPatterns)
+                    this._trackEditor.render();
+            }
+        }
+        else if (this._doc.recordingModulators) {
+            this._doc.recordingModulators = false;
+            // A dummy change that pushes history state.
+            this._doc.record(new ChangeHoldingModRecording(this._doc, null, null, null));
+        }
+        if (this._doc.song.showSongDetails && EditorConfig.showSongDetailsAlert && this._doc.prefs.promptSongDetails) {
+            alert(
+            (this._doc.song.title != "" ? this._doc.song.title : "Untitled") +
+            (this._doc.song.author != "" ? "\n\nBy " + this._doc.song.author : "") +
+            (this._doc.song.description != "" ? "\n\n\n" + this._doc.song.description : "")
+            );
+        }
+        // always set showSongDetailsAlert to false, as if you set it to false in the if block it'll pop up when you change the "Prompt Song Details on Load" preference
+        EditorConfig.showSongDetailsAlert = false
+    }
+
+    // MARK: _renderInstrumentBar
     private _renderInstrumentBar(channel: Channel, instrumentIndex: number, colors: ChannelColors) {
         if (this._doc.song.layeredInstruments || this._doc.song.patternInstruments) {
             this._instrumentsButtonRow.style.display = "";
@@ -4548,6 +4520,7 @@ export class SongEditor {
         }
     }
 
+    // MARK: updatePlayButton
     public updatePlayButton = (): void => {
         if (this._renderedIsPlaying != this._doc.synth.playing || this._renderedIsRecording != this._doc.synth.recording || this._renderedShowRecordButton != this._doc.prefs.showRecordButton || this._renderedCtrlHeld != this._ctrlHeld) {
             this._renderedIsPlaying = this._doc.synth.playing;
@@ -4757,7 +4730,7 @@ export class SongEditor {
         }
 
         // Defer to actively editing song title, channel name, or mod label
-        if (document.activeElement == this._songTitleInputBox.input || this._patternEditor.editingModLabel || document.activeElement == this._muteEditor._channelNameInput.input) {
+        if (document.activeElement == this._songTitleInputBox.input || document.activeElement == this._instrumentSettingsInputBox.input || this._patternEditor.editingModLabel || document.activeElement == this._muteEditor._channelNameInput.input) {
             // Enter/esc returns focus to form
             if (event.keyCode == 13 || event.keyCode == 27) {
                 this.mainLayer.focus();
@@ -4885,6 +4858,15 @@ export class SongEditor {
                 } else {
                     if (needControlForShortcuts == (event.ctrlKey || event.metaKey)) {
                         this._openPrompt("songRecovery");
+                    }
+                }
+                event.preventDefault();
+                break;
+            case 188: // ,
+                if (canPlayNotes) break;
+                if (needControlForShortcuts == (event.ctrlKey || event.metaKey)) {
+                    if (event.shiftKey) {
+                        this._openPrompt("preferences");
                     }
                 }
                 event.preventDefault();
@@ -5283,6 +5265,29 @@ export class SongEditor {
                         event.preventDefault();
                     }
                 }
+                break;
+            case 84: // t
+                if (!this._doc.prefs.newEffectMenu) break;
+                if (event.altKey) {
+                    if (hiddenEffects.length > 0) {
+                        for (let i = 0; i < hiddenEffects.length; i++) {
+                            const element = document.getElementById(hiddenEffects[i]);
+                            const elementLabel = document.getElementById(hiddenEffects[i] + "Label");
+                            element.setAttribute("class", "effectGroup");
+                            elementLabel.setAttribute("class", "effectLabel");
+                        }
+                        hiddenEffects.splice(0);
+                    } else {
+                        const effectGroupVisible = document.getElementsByClassName("effectGroup");
+                        const effectLabelVisible = document.getElementsByClassName("effectLabel");
+                        for (let i = 0; i < effectGroupVisible.length; i++) {
+                            effectGroupVisible[i].className = "effectGroup hidden";
+                            effectLabelVisible[i].className = "effectLabel hidden";
+                            hiddenEffects.push(effectGroupVisible[i].id);
+                        }
+                    }
+                } 
+                event.preventDefault();
                 break;
             case 79: // o
                 if (canPlayNotes) break;
@@ -6139,11 +6144,6 @@ export class SongEditor {
                         this._loopEditor.setLoopAt(this._doc.synth.loopBarStart, this._doc.synth.loopBarEnd);
     }
 
-    private _goFullscreen = (): void => {
-        this.isMobileFullscreen = ! this.isMobileFullscreen;
-        this._doc.notifier.changed();
-    }
-
     private _fileMenuHandler = (event: Event): void => {
         switch (this._fileMenu.value) {
             case "new":
@@ -6168,19 +6168,41 @@ export class SongEditor {
                 (<any>navigator).share({ url: new URL("#" + this._doc.song.toBase64String(), location.href).href });
                 break;
             case "shortenUrl":
-                    let shortenerStrategy: string = "https://tinyurl.com/api-create.php?url=";
-                    const localShortenerStrategy: string | null = window.localStorage.getItem("shortenerStrategySelect");
-    
-                    // if (localShortenerStrategy == "beepboxnet") shortenerStrategy = "https://www.beepbox.net/api-create.php?url=";
-                    if (localShortenerStrategy == "isgd") shortenerStrategy = "https://is.gd/create.php?format=simple&url=";
-    
-                    window.open(shortenerStrategy + encodeURIComponent(new URL("#" + this._doc.song.toBase64String(), location.href).href));
+
+                const shorteners = {
+                    "wackybox": {
+                        maxLength: 128000,
+                        altName: "wackybox.org",
+                        encode: encodeURIComponent,
+                        shortenerStrategy: "https://wackybox.org/api-create.php?url="
+                    },
+                    "isgd": {
+                        maxLength: 5000,
+                        altName: "is.gd",
+                        encode: encodeURIComponent,
+                        shortenerStrategy: "https://is.gd/create.php?format=simple&url="
+                    }
+                }
+
+                const shortener = shorteners[(this._doc.prefs.shortenerStrategySelect as keyof typeof shorteners) || "wackybox"]
+
+                const uri: string = shortener.encode(new URL("#" + this._doc.song.toBase64String(), location.href).href);
+                const uriLength: number = uri.length;
+
+                if (uriLength > shortener.maxLength) {
+                    this.notify(`Unable to shorten url; Link is too large for ${shortener.altName}\n Max size: ${shortener.maxLength}. Your song: ${uriLength}`);
+                    break;
+                }
+                this.closeNotif(); //no need to keep open on a successful shorten
+
+                window.open(shortener.shortenerStrategy + uri);
                 break;
             case "configureShortener":
                     this._openPrompt("configureShortener");
                 break;
             case "viewPlayer":
-                location.href = "player/#song=" + this._doc.song.toBase64String();
+                const isIndexHmtl = location.pathname.includes("index.html") ? "index.html" : "";
+                location.href =  `player/${isIndexHmtl}#song=` + this._doc.song.toBase64String();
                 break;
             case "copyEmbed":
                 this._copyTextToClipboard(`<iframe width="384" height="60" style="border: none;" src="${new URL("player/#song=" + this._doc.song.toBase64String(), location.href).href}"></iframe>`);
@@ -6329,8 +6351,16 @@ export class SongEditor {
             case "oldModNotes":
                 this._doc.prefs.oldModNotes = !this._doc.prefs.oldModNotes;
                 break;
+            case "newEffectMenu":
+                this._doc.prefs.newEffectMenu = !this._doc.prefs.newEffectMenu;
+
+                //this.effectRowsDisplay();
+                break;
             case "selectionCounter":
                 this._doc.prefs.selectionCounter = !this._doc.prefs.selectionCounter;
+                break;    
+            case "preferencesButton":
+                this._doc.prefs.preferencesButton = !this._doc.prefs.preferencesButton;
                 break;    
             case "layout":
                 this._openPrompt("layout");
@@ -6371,6 +6401,9 @@ export class SongEditor {
             case "instrumentImportExport":
                 this._doc.prefs.instrumentImportExport = !this._doc.prefs.instrumentImportExport;
                 break;
+            case "instrumentButtonsAtTop":
+                this._doc.prefs.instrumentButtonsAtTop = !this._doc.prefs.instrumentButtonsAtTop;
+                break;
             case "frostedGlassBackground":
                 this._doc.prefs.frostedGlassBackground = !this._doc.prefs.frostedGlassBackground;
                 break;
@@ -6388,6 +6421,23 @@ export class SongEditor {
         this._optionsMenu.selectedIndex = 0;
         this._doc.notifier.changed();
         this._doc.prefs.save();
+    }
+
+     public notify(message: string) {
+        (this._notifierPopup.lastElementChild! as HTMLParagraphElement).innerText = message;
+        this._notifierPopup.classList.add("show");
+    }
+
+    public closeNotif() {
+        this._notifierPopup.classList.remove("show");
+    }
+
+    effectRowsDisplay() {
+        const effectRows = document.getElementsByClassName("effectRow");
+
+        for (let i = 0; i < effectRows.length; i++) {
+            effectRows[i].className = this._doc.prefs.newEffectMenu ? "effectRow effectExt" : "effectRow";
+        }
     }
 
     private _customWavePresetHandler = (event: Event): void => {

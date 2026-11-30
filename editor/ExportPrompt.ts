@@ -64,7 +64,7 @@ export class ExportPrompt implements Prompt {
         option({ value: "html" }, "Export to .html file."),
     );
     private readonly _removeWhitespace: HTMLInputElement = input({ type: "checkbox" });
-    private readonly _removeWhitespaceDiv: HTMLDivElement = div({ style: "vertical-align: middle; align-items: center; justify-content: space-between; margin-bottom: 14px;" },
+    private readonly _removeWhitespaceDiv: HTMLDivElement = div({ style: "align-items: center; justify-content: space-between; margin-bottom: 14px; display: flex;" },
     "Remove Whitespace: ", this._removeWhitespace);
     private readonly _oggWarning: HTMLDivElement = div({ style: "vertical-align: middle; align-items: center; justify-content: space-between; margin-bottom: 14px;" },
     "Warning: .ogg files aren't supported on as many devices as mp3 or wav. So Playback might not be possible on specific devices.");
@@ -102,14 +102,9 @@ export class ExportPrompt implements Prompt {
         ),
         div({ style: "display: table; width: 100%; margin-bottom: 14px;" },
             div({ style: "display: table-row;" },
-                div({ style: "display: table-cell;" }, "Intro:"),
-                div({ style: "display: table-cell;" }, "Loop Count:"),
-                div({ style: "display: table-cell;" }, "Outro:"),
-            ),
-            div({ style: "display: table-row; margin-bottom: 14px;" },
-                div({ style: "display: table-cell; vertical-align: middle;" }, this._enableIntro),
-                div({ style: "display: table-cell; vertical-align: middle;" }, this._loopDropDown),
-                div({ style: "display: table-cell; vertical-align: middle;" }, this._enableOutro),
+                div({ style: "display: table-cell;" }, "Intro:", this._enableIntro),
+                div({ style: "display: table-cell;" }, "Loop Count:", this._loopDropDown),
+                div({ style: "display: flex; flex-direction: column; align-items: center;" }, "Outro:", this._enableOutro),
             ),
         ),
         this._removeWhitespaceDiv,
@@ -150,13 +145,13 @@ export class ExportPrompt implements Prompt {
             this._formatSelect.value = lastExportFormat;
         }
 
-        const lastExportWhitespace: boolean = window.localStorage.getItem("exportWhitespace") == "true";
+        const lastExportWhitespace: boolean = this._doc.prefs.removeWhitespace;
         if (lastExportWhitespace != null) {
             this._removeWhitespace.checked = lastExportWhitespace;
         }
 
         if (this._formatSelect.value == "json") {
-            this._removeWhitespaceDiv.style.display = "block";
+            this._removeWhitespaceDiv.style.display = "flex";
         } else {
             this._removeWhitespaceDiv.style.display = "none";
         }
@@ -183,7 +178,7 @@ export class ExportPrompt implements Prompt {
         this._enableOutro.addEventListener("click", () => { (this._computedSamplesLabel.firstChild as Text).textContent = this._doc.samplesToTime(this._doc.synth.getTotalSamples(this._enableIntro.checked, this._enableOutro.checked, +this._loopDropDown.value - 1)); });
         this._enableIntro.addEventListener("click", () => { (this._computedSamplesLabel.firstChild as Text).textContent = this._doc.samplesToTime(this._doc.synth.getTotalSamples(this._enableIntro.checked, this._enableOutro.checked, +this._loopDropDown.value - 1)); });
         this._loopDropDown.addEventListener("change", () => { (this._computedSamplesLabel.firstChild as Text).textContent = this._doc.samplesToTime(this._doc.synth.getTotalSamples(this._enableIntro.checked, this._enableOutro.checked, +this._loopDropDown.value - 1)); });
-        this._formatSelect.addEventListener("change", () => { if (this._formatSelect.value == "json") { this._removeWhitespaceDiv.style.display = "block"; } else {  this._removeWhitespaceDiv.style.display = "none"; } });
+        this._formatSelect.addEventListener("change", () => { if (this._formatSelect.value == "json") { this._removeWhitespaceDiv.style.display = "flex"; } else {  this._removeWhitespaceDiv.style.display = "none"; } });
         this._formatSelect.addEventListener("change", () => { 
             if (this._formatSelect.value == "ogg") {
                 this._oggWarning.style.display = "block";
@@ -197,9 +192,9 @@ export class ExportPrompt implements Prompt {
                 this._opusWarning.style.display = "none";
             }
         });
-        this.container.addEventListener("keydown", this._whenKeyPressed);
+        
 
-        this._fileName.value = _doc.song.title;
+        this._fileName.value = _doc.song.title.length != 0 ? _doc.song.title : "AbyssBox-Song";
         ExportPrompt._validateFileName(null, this._fileName);
 
         (this._computedSamplesLabel.firstChild as Text).textContent = this._doc.samplesToTime(this._doc.synth.getTotalSamples(this._enableIntro.checked, this._enableOutro.checked, +this._loopDropDown.value - 1));
@@ -225,13 +220,6 @@ export class ExportPrompt implements Prompt {
         this._loopDropDown.removeEventListener("blur", ExportPrompt._validateNumber);
         this._exportButton.removeEventListener("click", this._export);
         this._cancelButton.removeEventListener("click", this._close);
-        this.container.removeEventListener("keydown", this._whenKeyPressed);
-    }
-
-    private _whenKeyPressed = (event: KeyboardEvent): void => {
-        if ((<Element>event.target).tagName != "BUTTON" && event.keyCode == 13) { // Enter key
-            this._export();
-        }
     }
 
     private static _validateFileName(event: Event | null, use?: HTMLInputElement): void {
@@ -259,7 +247,7 @@ export class ExportPrompt implements Prompt {
         input.value = Math.floor(Math.max(Number(input.min), Math.min(Number(input.max), Number(input.value)))) + "";
     }
 
-    private _export = (): void => {
+    public _export = (): void => {
         if (this.outputStarted == true)
             return;
         window.localStorage.setItem("exportFormat", this._formatSelect.value);
@@ -741,7 +729,7 @@ export class ExportPrompt implements Prompt {
                 writeEventTime(0);
                 writer.writeUint8(MidiEventType.meta);
                 writer.writeMidi7Bits(MidiMetaEventMessage.text);
-                writer.writeMidiAscii("Composed with jummbus.bitbucket.io");
+                writer.writeMidiAscii("Composed with AbyssBox");
 
                 writeEventTime(0);
                 writer.writeUint8(MidiEventType.meta);
