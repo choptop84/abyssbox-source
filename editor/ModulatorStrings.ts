@@ -174,7 +174,8 @@ export const modulatorStrings = {
 },
     ["grain size"] : { 
         pianoName: "Grain Size", 
-        promptName: "Grain Size", promptDesc: [ "This setting controls the grain size of the granular effect in your instrument.", "The number shown in the mod channel is multiplied by 40 to get the actual grain size." ,"[OVERWRITING] [$LO - $HI]" ] 
+        promptName: "Grain Size", 
+        promptDesc: [ "This setting controls the grain size of the granular effect in your instrument.", "The number shown in the mod channel is multiplied by 40 to get the actual grain size." ,"[OVERWRITING] [$LO - $HI]" ] 
 },
     ["grain range"] : {  
         pianoName: "Grain Range", 
@@ -195,6 +196,30 @@ export const modulatorStrings = {
         promptName: "Reverb Dry Volume", 
         promptDesc: [ "This setting controls the volume of the dry samples in your reverb, just like the reverb (Dry) slider.", "At $LO, your instrument will have no wetness. At $HI, it will be at maximum.", "[OVERWRITING] [$LO - $HI]"]
     },
-        
+    ["reset envelope"] : { 
+        pianoName: "ResetEnv",
+        promptName: "Reset Envelope", 
+        promptDesc: ["This setting functions a lot like the reset arp modulator. Wherever a note is placed, the envelope of this instrument at the specified index will reset at the very start of that note. ", "[$LO - $HI]",]
+    },
+    ["individual envelope lower bound"] : {  
+        pianoName: "IndvEnvLow", 
+        promptName: "Individual Envelope Lower Bound", 
+        promptDesc: ["This setting controls the envelope lower bound", "At $LO, your envelope will output an upper envelope bound to 0, and at $HI your envelope will output an upper envelope bound to 2.", "This settings will not work if your lower envelope bound is higher than your upper envelope bound", ]
+    },    
+    ["individual envelope upper bound"]:{  
+        pianoName: "IndvEnvUp", 
+        promptName: "Individual Envelope Upper Bound", 
+        promptDesc: ["This setting controls the envelope upper bound", "At $LO, your envelope will output a 0 to lower envelope bound, and at $HI your envelope will output a 2 to lower envelope bound.", "This settings will not work if your lower envelope bound is higher than your upper envelope bound", ]
+    },
+    ["pitch envelope start"] : {
+        pianoName: "PitchStart", 
+        promptName: "Pitch Envelope Start Note", 
+        promptDesc: ["This setting controls the pitch envelope's start note", "At $LO, your pitch envelope will begin computing at the lowest pitch, and at $HI your pitch envelope will only begin computing at the highest pitch.", "This settings will not work properly if your start note is higher than your end note", ]
+    },
+    ["pitch envelope end"] : {
+        pianoName: "PitchEnd", 
+        promptName: "Pitch Envelope End Note", 
+        promptDesc: ["This setting controls the pitch envelope's end note'", "At $HI, your pitch envelope will stop computing at the highest pitch, and at $LO your pitch envelope will stop computing at the lowest pitch.", "This settings will not work properly if your start note is higher than your end note", ]
+    },    
 
 };

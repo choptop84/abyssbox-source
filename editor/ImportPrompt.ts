@@ -76,7 +76,7 @@ export class ImportPrompt implements Prompt {
 		this._cancelButton.addEventListener("click", this._close);
 		this._importButton.addEventListener("click", this._importCategoryButton);
 		this._exportButton.addEventListener("click", this._exportCategoryButton);
-		if (this._doc.prompt == "export" || this._doc.prompt == "quickExport") {
+		if (this._doc.prompt.prompt == "export" || this._doc.prompt.prompt == "quickExport") {
 			this._exportCategoryButton();
 		}
 
@@ -555,7 +555,7 @@ export class ImportPrompt implements Prompt {
 				const presetValue: number = EditorConfig.nameToPresetValue("standard drumset")!;
 				const preset: Preset = EditorConfig.valueToPreset(presetValue)!;
 				const instrument: Instrument = new Instrument(false, false);
-					instrument.fromJsonObject(preset.settings, false, false, false, false, 1);
+					instrument.fromJsonObject(preset.settings, false, false, false, false, this._doc.song.sequences, 1);
 					
 				instrument.preset = presetValue;
 				channel.instruments.push(instrument);
@@ -707,7 +707,7 @@ export class ImportPrompt implements Prompt {
 										instrumentByProgram[currentProgram] = instrument;
 											
 										if (presetValue != null && preset != null && (preset.isNoise == true) == isNoiseChannel) {
-												instrument.fromJsonObject(preset.settings, isNoiseChannel, isModChannel, false, false, 1);
+												instrument.fromJsonObject(preset.settings, isNoiseChannel, isModChannel, false, false, this._doc.song.sequences, 1);
 											instrument.preset = presetValue;
 										} else {
 											instrument.setTypeAndReset(isModChannel ? InstrumentType.mod : (isNoiseChannel ? InstrumentType.noise : InstrumentType.chip), isNoiseChannel, isModChannel);

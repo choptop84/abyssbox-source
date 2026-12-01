@@ -294,7 +294,7 @@ const enum SongTagCode {
 	patternCount        = CharCode.j, // added in BeepBox URL version 3
 	key                 = CharCode.k, // added in BeepBox URL version 2
 	loopStart           = CharCode.l, // added in BeepBox URL version 2
-	reverb              = CharCode.m, // added in BeepBox URL version 5, DEPRECATED
+	sequences            = CharCode.m, // added in BeepBox URL version 5, DEPRECATED
 	channelCount        = CharCode.n, // added in BeepBox URL version 6
 	channelOctave       = CharCode.o, // added in BeepBox URL version 3
 	patterns            = CharCode.p, // added in BeepBox URL version 2
@@ -388,6 +388,10 @@ class BitFieldReader {
             bitCount--;
         }
         return result;
+    }
+
+    public base64CharsRead(): number {
+        return Math.ceil(this._readIndex / 6);
     }
 
     /**
@@ -1495,6 +1499,89 @@ export class FilterSettings {
     }
 }
 
+export class SequenceSettings {
+    //sequence dimensions
+    public height: number = 4;
+    public length: number = 4;
+    //the value for each index of the sequence. If an index is blank interpret as a 0
+    public values: number[] = [1, 4, 1, 2];
+    //whether or not to interpolate between values (smooth curve vs stepped curve)
+    public interpolated: boolean = false;
+    //whether or not to loop the sequence
+    public looped: boolean = true;
+
+    constructor() {
+        this.reset();
+    }
+
+    reset() {
+        this.height = 4;
+        this.length = 4;
+        this.values = [0, 3, 1, 2];
+        this.interpolated = false;
+        this.looped = true;
+    }
+
+    public toJsonObject(): Object {
+        const sequenceObject: any = {
+            "height": this.height,
+            "length": this.length,
+            "values": this.values,
+            "interpolated": this.interpolated,
+            "looped": this.looped
+        };
+        return sequenceObject;
+    }
+
+    public fromJsonObject(sequenceObject: any, format: string): void {
+        this.reset();
+        if (sequenceObject["height"] != undefined) {
+            this.height = sequenceObject["height"];
+        }
+
+        if (sequenceObject["length"] != undefined) {
+            this.length = sequenceObject["length"];
+        }
+
+        if (sequenceObject["values"] != undefined) {
+            this.values = sequenceObject["values"];
+        }
+
+        if (sequenceObject["interpolated"] != undefined) {
+            this.interpolated = sequenceObject["interpolated"];
+        }
+
+        if (sequenceObject["looped"] != undefined) {
+            this.looped = sequenceObject["looped"];
+        }
+    }
+
+    public copy(): SequenceSettings {
+        const copy = new SequenceSettings();
+        copy.height = this.height;
+        copy.length = this.length;
+        copy.values = this.values.slice();
+        copy.interpolated = this.interpolated;
+        copy.looped = this.looped;
+        return copy;
+    }
+
+    public isSame(other: SequenceSettings): boolean {
+        if (this.height != other.height) return false;
+        else if (this.length != other.length) return false;
+        else if (this.interpolated != other.interpolated) return false;
+        else if (this.looped != other.looped) return false;
+        else {
+            for (var i = 0; i < this.length; i++) {
+                if (other.values[i] != this.values[i]) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+}
+
 export class EnvelopeSettings {
     public target: number = 0;
     public index: number = 0;
@@ -1510,11 +1597,16 @@ export class EnvelopeSettings {
     public perEnvelopeUpperBound: number = 1;
     //modulation support
     public tempEnvelopeSpeed: number | null = null;
+    public tempEnvelopeLowerBound: number | null = null;
+    public tempEnvelopeUpperBound: number | null = null;
+    public tempPitchStart: number | null = null;
+    public tempPitchEnd: number | null = null;
     //pseudo random
     public steps: number = 2;
     public seed: number = 2;
     //lfo
     public waveform: number = BaseWaveTypes.sine;
+    public discrete: boolean = false;
 
     constructor(public isNoiseEnvelope: boolean) {
         this.reset();
@@ -1532,12 +1624,15 @@ export class EnvelopeSettings {
         this.perEnvelopeLowerBound = 0;
         this.perEnvelopeUpperBound = 1;
         this.tempEnvelopeSpeed = null;
+        this.tempEnvelopeLowerBound = null;
+        this.tempEnvelopeUpperBound = null;
         this.steps = 2;
         this.seed = 2;
         this.waveform = BaseWaveTypes.sine;
+        this.discrete = false;
     }
 
-    public toJsonObject(): Object {
+    public toJsonObject(sequenceSettings?: SequenceSettings): Object {
         const envelopeObject: any = {
             "target": Config.instrumentAutomationTargets[this.target].name,
             "envelope": Config.newEnvelopes[this.envelope].name,
@@ -1545,6 +1640,7 @@ export class EnvelopeSettings {
             "perEnvelopeSpeed": this.perEnvelopeSpeed,
             "perEnvelopeLowerBound": this.perEnvelopeLowerBound,
             "perEnvelopeUpperBound": this.perEnvelopeUpperBound,
+            "discrete": this.discrete,
         };
         if (Config.instrumentAutomationTargets[this.target].maxCount > 1) {
             envelopeObject["index"] = this.index;
@@ -1558,6 +1654,10 @@ export class EnvelopeSettings {
             envelopeObject["waveform"] = this.waveform;
         } else if (Config.newEnvelopes[this.envelope].name == "lfo") {
             envelopeObject["waveform"] = this.waveform;
+            envelopeObject["steps"] = this.steps;
+        } else if (Config.newEnvelopes[this.envelope].name == "sequence") {
+            envelopeObject["waveform"] = this.waveform;
+            if (sequenceSettings) envelopeObject["sequenceSettings"] = sequenceSettings.toJsonObject();
         }
         return envelopeObject;
     }
@@ -1670,6 +1770,12 @@ export class EnvelopeSettings {
             this.waveform = envelopeObject["waveform"];
         } else {
             this.waveform = BaseWaveTypes.sine;
+        }
+
+        if (envelopeObject["discrete"] != undefined) {
+            this.discrete = envelopeObject["discrete"];
+        } else {
+            this.discrete = false;
         }
     }
 }
@@ -2167,7 +2273,7 @@ export class Instrument {
         }
     }
 
-    public toJsonObject(): Object {
+    public toJsonObject(songSequences?: SequenceSettings[]): Object {
         const instrumentObject: any = {
             "type": Config.instrumentTypeNames[this.type],
             "volume": this.volume,
@@ -2175,8 +2281,7 @@ export class Instrument {
             "eqFilterType": this.eqFilterType,
             "eqSimpleCut": this.eqFilterSimpleCut,
             "eqSimplePeak": this.eqFilterSimplePeak,
-            "envelopeSpeed": this.envelopeSpeed,
-            "discreteEnvelope": this.discreteEnvelope,
+            "envelopeSpeed": this.envelopeSpeed
         };
 
         if (this.preset != this.type) {
@@ -2427,7 +2532,7 @@ export class Instrument {
 
         const envelopes: any[] = [];
         for (let i = 0; i < this.envelopeCount; i++) {
-            envelopes.push(this.envelopes[i].toJsonObject());
+            envelopes.push(this.envelopes[i].toJsonObject(Config.newEnvelopes[this.envelopes[i].envelope].type == EnvelopeType.sequence && songSequences ? songSequences[this.envelopes[i].waveform] : undefined));
         }
         instrumentObject["envelopes"] = envelopes;
 
@@ -2435,7 +2540,7 @@ export class Instrument {
     }
 
 
-    public fromJsonObject(instrumentObject: any, isNoiseChannel: boolean, isModChannel: boolean, useSlowerRhythm: boolean, useFastTwoNoteArp: boolean, legacyGlobalReverb: number = 0, jsonFormat: string = Config.jsonFormat): void {
+    public fromJsonObject(instrumentObject: any, isNoiseChannel: boolean, isModChannel: boolean, useSlowerRhythm: boolean, useFastTwoNoteArp: boolean, songSequences: SequenceSettings[], legacyGlobalReverb: number = 0, jsonFormat: string = Config.jsonFormat): void {
         if (instrumentObject == undefined) instrumentObject = {};
 
         const format: string = jsonFormat.toLowerCase();
@@ -2463,13 +2568,6 @@ export class Instrument {
         }
 
         this.envelopeSpeed = instrumentObject["envelopeSpeed"] != undefined ?  clamp(0, Config.modulators.dictionary["envelope speed"].maxRawVol + 1, instrumentObject["envelopeSpeed"] | 0) : 12;
-
-        if (instrumentObject["discreteEnvelope"] != undefined) {
-            this.discreteEnvelope = instrumentObject["discreteEnvelope"];
-        }
-        else {
-            this.discreteEnvelope = false;
-        }
 
         if (Array.isArray(instrumentObject["effects"])) {
             let effects: number = 0;
@@ -3183,7 +3281,35 @@ export class Instrument {
                     } else {
                         envelopeInverse = tempEnvelope.inverse;
                     }
-                    this.addEnvelope(tempEnvelope.target, tempEnvelope.index, tempEnvelope.envelope, true, pitchEnvelopeStart, pitchEnvelopeEnd, envelopeInverse, tempEnvelope.perEnvelopeSpeed, tempEnvelope.perEnvelopeLowerBound, tempEnvelope.perEnvelopeUpperBound, tempEnvelope.steps, tempEnvelope.seed, tempEnvelope.waveform);
+                    let discreteEnvelope: boolean;
+                    if (instrumentObject["discreteEnvelope"] != undefined) {
+                        discreteEnvelope = instrumentObject["discreteEnvelope"];
+                    } else {
+                        discreteEnvelope = tempEnvelope.discrete;
+                    }
+                    if (Config.newEnvelopes[tempEnvelope.envelope].type == EnvelopeType.sequence && envelopeArray[i]["sequenceSettings"]) { //also find the sequence
+                        const potentialSequence: SequenceSettings = new SequenceSettings();
+                        potentialSequence.fromJsonObject(envelopeArray[i]["sequenceSettings"], Config.jsonFormat);
+                        //does the sequence already exist?
+                        let found: number = -1;
+                        for (let seq: number = 0; seq < songSequences.length; seq++) {
+                            const sequence: SequenceSettings = songSequences[seq];
+                            if (sequence.isSame(potentialSequence)) {
+                                found = seq;
+                                break;
+                            }
+                        }
+                        if (found > -1) {
+                            tempEnvelope.waveform = found;
+                        } else {
+                            //do we have room to add a sequence? If not, we can't add it
+                            if (songSequences.length < Config.maxEnvelopeSequenceCount) {
+                                tempEnvelope.waveform = songSequences.length;
+                                songSequences.push(potentialSequence);
+                            }
+                        }
+                    }
+                    this.addEnvelope(tempEnvelope.target, tempEnvelope.index, tempEnvelope.envelope, true, pitchEnvelopeStart, pitchEnvelopeEnd, envelopeInverse, tempEnvelope.perEnvelopeSpeed, tempEnvelope.perEnvelopeLowerBound, tempEnvelope.perEnvelopeUpperBound, tempEnvelope.steps, tempEnvelope.seed, tempEnvelope.waveform, discreteEnvelope);
                 }
             }
         }
@@ -3231,7 +3357,7 @@ export class Instrument {
         return 440.0 * Math.pow(2.0, (pitch - 69.0) / 12.0);
     }
 
-    public addEnvelope(target: number, index: number, envelope: number, newEnvelopes: boolean, start: number = 0, end: number = -1, inverse: boolean = false, perEnvelopeSpeed: number = -1, perEnvelopeLowerBound: number = 0, perEnvelopeUpperBound: number = 1, steps: number = 2, seed: number = 2, waveform: number = BaseWaveTypes.sine): void {
+    public addEnvelope(target: number, index: number, envelope: number, newEnvelopes: boolean, start: number = 0, end: number = -1, inverse: boolean = false, perEnvelopeSpeed: number = -1, perEnvelopeLowerBound: number = 0, perEnvelopeUpperBound: number = 1, steps: number = 2, seed: number = 2, waveform: number = BaseWaveTypes.sine, discrete: boolean = false): void {
         end = end != -1 ? end : this.isNoiseInstrument ? Config.drumCount - 1 : Config.maxPitch; //find default if none is given
         perEnvelopeSpeed = perEnvelopeSpeed != -1 ? perEnvelopeSpeed : newEnvelopes ? 1 : Config.envelopes[envelope].speed; //find default if none is given
         let makeEmpty: boolean = false;
@@ -3255,6 +3381,7 @@ export class Instrument {
         envelopeSettings.steps = steps;
         envelopeSettings.seed = seed;
         envelopeSettings.waveform = waveform;
+        envelopeSettings.discrete = discrete;
         this.envelopeCount++;
     }
 
@@ -3271,6 +3398,9 @@ export class Instrument {
         }
         if (automationTarget.effect != null && (this.effects & (1 << automationTarget.effect)) == 0) {
             return false;
+        }
+        if (automationTarget.name == "arpeggioSpeed") {
+            return effectsIncludeChord(this.effects) && this.chord == Config.chords.dictionary["arpeggio"].index;
         }
         if (automationTarget.isFilter) {
             //if (automationTarget.perNote) {
@@ -3342,7 +3472,7 @@ export class Song {
     private static readonly _oldestUltraBoxVersion: number = 1;
     private static readonly _latestUltraBoxVersion: number = 6;
     private static readonly _oldestSlarmoosBoxVersion: number = 1;
-    private static readonly _latestSlarmoosBoxVersion: number = 4;
+    private static readonly _latestSlarmoosBoxVersion: number = 5;
     private static readonly _oldestAbyssBoxVersion: number = 1;
     private static readonly _latestAbyssBoxVersion: number = 4;
     // One-character variant detection at the start of URL to distinguish variants such as JummBox, Or Goldbox. "j" and "g" respectively
@@ -3389,6 +3519,7 @@ export class Song {
     public eqSubFilters: (FilterSettings | null)[] = [];
     public tmpEqFilterStart: FilterSettings | null;
     public tmpEqFilterEnd: FilterSettings | null;
+    public sequences: SequenceSettings[] = [new SequenceSettings()];
 
     constructor(string?: string) {
         if (string != undefined) {
@@ -3683,6 +3814,19 @@ export class Song {
                     buffer.push(base64IntToCharCode[point.type], base64IntToCharCode[Math.round(point.freq)], base64IntToCharCode[Math.round(point.gain)]);
                 }
             }
+        }
+
+        buffer.push(SongTagCode.sequences, base64IntToCharCode[this.sequences.length]);
+        for (let seq: number = 0; seq < this.sequences.length; seq++) {
+            const sequence: SequenceSettings = this.sequences[seq];
+            buffer.push(base64IntToCharCode[sequence.height], base64IntToCharCode[sequence.length]);
+            const writer = new BitFieldWriter();
+            const powerOf2 = Math.log2(Synth.fittingPowerOfTwo(sequence.height+1));
+            for (let j: number = 0; j < sequence.length; j++) {
+                writer.write(powerOf2, sequence.values[j]);
+            }
+            writer.encodeBase64(buffer);
+            buffer.push(base64IntToCharCode[+sequence.interpolated + 2 * +sequence.looped]);
         }
 
         buffer.push(SongTagCode.channelNames);
@@ -4065,9 +4209,15 @@ export class Song {
                         if (instrument.envelopes[envelopeIndex].waveform == BaseWaveTypes.steppedSaw || instrument.envelopes[envelopeIndex].waveform == BaseWaveTypes.steppedTri) {
                             buffer.push(base64IntToCharCode[instrument.envelopes[envelopeIndex].steps]);
                         }
+                        //sequence
+                    } else if (Config.newEnvelopes[instrument.envelopes[envelopeIndex].envelope].type == EnvelopeType.sequence) {
+                        buffer.push(base64IntToCharCode[instrument.envelopes[envelopeIndex].waveform]);
                     }
                     //inverse
-                    buffer.push(base64IntToCharCode[(+instrument.envelopes[envelopeIndex].inverse)] ? base64IntToCharCode[(+instrument.envelopes[envelopeIndex].inverse)] : base64IntToCharCode[0]);
+                    let checkboxValues: number = +instrument.envelopes[envelopeIndex].discrete;
+                    checkboxValues = checkboxValues << 1;
+                    checkboxValues += +instrument.envelopes[envelopeIndex].inverse;
+                    buffer.push(base64IntToCharCode[checkboxValues] ? base64IntToCharCode[checkboxValues] : base64IntToCharCode[0]);
                     //midbox envelope port
                     if (Config.newEnvelopes[instrument.envelopes[envelopeIndex].envelope].name != "pitch" && Config.newEnvelopes[instrument.envelopes[envelopeIndex].envelope].name != "note size" && Config.newEnvelopes[instrument.envelopes[envelopeIndex].envelope].name != "punch" && Config.newEnvelopes[instrument.envelopes[envelopeIndex].envelope].name != "none") {
                         buffer.push(base64IntToCharCode[Config.perEnvelopeSpeedToIndices[instrument.envelopes[envelopeIndex].perEnvelopeSpeed]]);
@@ -4142,7 +4292,11 @@ export class Song {
                         }
 
                         //write envelope info only if needed
-                        if (Config.modulators[instrument.modulators[mod]].name == "individual envelope speed") {
+                        if (Config.modulators[instrument.modulators[mod]].name == "individual envelope speed" ||
+                            Config.modulators[instrument.modulators[mod]].name == "reset envelope" ||
+                            Config.modulators[instrument.modulators[mod]].name == "individual envelope lower bound" ||
+                            Config.modulators[instrument.modulators[mod]].name == "individual envelope upper bound"
+                        ) {
                             bits.write(6, modEnvelope);
                         }
                     }
@@ -4285,10 +4439,10 @@ export class Song {
                         curPart = note.end;
                     }
 
-                    if (curPart < this.beatsPerBar * Config.partsPerBeat + (+isModChannel)) {
+                    if (curPart < this.partsPerPattern+ (+isModChannel)) {
                         bits.write(2, 0); // rest
                         if (isModChannel) bits.write(1, 0); // positive offset
-                        bits.writePartDuration(this.beatsPerBar * Config.partsPerBeat + (+isModChannel) - curPart);
+                        bits.writePartDuration(this.partsPerPattern+ (+isModChannel) - curPart);
                     }
                 } else {
                     bits.write(1, 0);
@@ -4623,13 +4777,29 @@ export class Song {
             case SongTagCode.loopType: {
                 this.loopType = base64CharCodeToInt[compressed.charCodeAt(charIndex++)];
             } break;
-            case SongTagCode.reverb: {
+            case SongTagCode.sequences: {
                 if (beforeNine && fromBeepBox) {
                     legacyGlobalReverb = base64CharCodeToInt[compressed.charCodeAt(charIndex++)] * 12;
                     legacyGlobalReverb = clamp(0, Config.reverbRange, legacyGlobalReverb);
                 } else if ((fromJummBox && beforeFive) || (beforeFour && fromGoldBox)) {
                     legacyGlobalReverb = base64CharCodeToInt[compressed.charCodeAt(charIndex++)];
                     legacyGlobalReverb = clamp(0, Config.reverbRange, legacyGlobalReverb);
+                } else if (fromSlarmoosBox || fromAbyssBox && !beforeFour) {
+                    const sequenceCount: number = base64CharCodeToInt[compressed.charCodeAt(charIndex++)];
+                    for (let seq: number = 0; seq < sequenceCount; seq++) {
+                        this.sequences[seq] = new SequenceSettings()
+                        this.sequences[seq].height = base64CharCodeToInt[compressed.charCodeAt(charIndex++)];
+                        this.sequences[seq].length = base64CharCodeToInt[compressed.charCodeAt(charIndex++)];
+                        const reader = new BitFieldReader(compressed, charIndex, charIndex + this.sequences[seq].length);
+                        const powerOf2 = Math.log2(Synth.fittingPowerOfTwo(this.sequences[seq].height+1));
+                        for (let j: number = 0; j < this.sequences[seq].length; j++) {
+                            this.sequences[seq].values[j] = reader.read(powerOf2);
+                        }
+                        charIndex += reader.base64CharsRead();
+                        const bools: number = base64CharCodeToInt[compressed.charCodeAt(charIndex++)];
+                        this.sequences[seq].interpolated = (bools & 1) == 1;
+                        this.sequences[seq].looped = (bools & 2) == 2;
+                    }
                 } else {
                     // Do nothing, BeepBox v9+ do not support song-wide reverb - JummBox still does via modulator.
                 }
@@ -5317,7 +5487,7 @@ export class Song {
                     }
                 } else {
                     // songeq
-                    if (fromAbyssBox && !beforeFour) { //double check that it's from a valid version
+                    if ((fromAbyssBox || fromSlarmoosBox) && !beforeFour) { //double check that it's from a valid version
                         const originalControlPointCount: number = base64CharCodeToInt[compressed.charCodeAt(charIndex++)];
                         this.eqFilter.controlPointCount = clamp(0, Config.filterMaxPoints + 1, originalControlPointCount);
                         for (let i: number = this.eqFilter.controlPoints.length; i < this.eqFilter.controlPointCount; i++) {
@@ -5514,6 +5684,11 @@ export class Song {
                                     | (base64CharCodeToInt[compressed.charCodeAt(charIndex++)] << (6 * 1))
                                     | (base64CharCodeToInt[compressed.charCodeAt(charIndex++)] << (6 * 0))
                                 ) >>> 0;
+                        } 
+                        else if (fromSlarmoosBox && !beforeFive) {
+                        instrument.effects = (base64CharCodeToInt[compressed.charCodeAt(charIndex++)] << 12) 
+                                            | (base64CharCodeToInt[compressed.charCodeAt(charIndex++)] << 6) 
+                                            | (base64CharCodeToInt[compressed.charCodeAt(charIndex++)]);
                         } else {
                             instrument.effects = (base64CharCodeToInt[compressed.charCodeAt(charIndex++)] << 6) | (base64CharCodeToInt[compressed.charCodeAt(charIndex++)]); 
                         }
@@ -5995,9 +6170,12 @@ export class Song {
                 } else {
                     const envelopeCount: number = clamp(0, Config.maxEnvelopeCount + 1, base64CharCodeToInt[compressed.charCodeAt(charIndex++)]);
                     // JB v6 adds some envelope options here in the sequence.
+                    let envelopeDiscrete: boolean = false;
                     if ((fromJummBox && !beforeSix) || (fromUltraBox && !beforeFive)|| (fromAbyssBox)||fromSlarmoosBox) {
                         instrument.envelopeSpeed = clamp(0, Config.modulators.dictionary["envelope speed"].maxRawVol + 1, base64CharCodeToInt[compressed.charCodeAt(charIndex++)]);
-                        instrument.discreteEnvelope = (base64CharCodeToInt[compressed.charCodeAt(charIndex++)]) ? true : false;
+                        if (!fromSlarmoosBox || !fromAbyssBox || (fromSlarmoosBox && beforeFive) || (fromAbyssBox && beforeFour)) {
+                            envelopeDiscrete = (base64CharCodeToInt[compressed.charCodeAt(charIndex++)]) ? true : false;
+                        }
                     }
                     for (let i: number = 0; i < envelopeCount; i++) {
                         const target: number = clamp(0, Config.instrumentAutomationTargets.length, base64CharCodeToInt[compressed.charCodeAt(charIndex++)]);
@@ -6034,6 +6212,11 @@ export class Song {
                         let seed: number = 2;
                         let waveform: number = BaseWaveTypes.sine;
                         //pull out unique envelope setting values first, then general ones
+                        if (fromSlarmoosBox && !beforeFive || fromAbyssBox && !beforeFour) {
+                            if (Config.newEnvelopes[envelope].type == EnvelopeType.sequence) {
+                                waveform = base64CharCodeToInt[compressed.charCodeAt(charIndex++)];
+                            }
+                        }
                         if ((fromAbyssBox && !beforeThree)||fromSlarmoosBox) {
                             if (Config.newEnvelopes[envelope].name == "lfo") { 
                                 waveform = clamp(0, BaseWaveTypes.length, base64CharCodeToInt[compressed.charCodeAt(charIndex++)]);
@@ -6046,17 +6229,22 @@ export class Song {
                                 waveform = clamp(0, RandomEnvelopeTypes.length,base64CharCodeToInt[compressed.charCodeAt(charIndex++)]); //we use waveform for the random type as well
                             }
                             if (Config.newEnvelopes[envelope].name == "pitch") { 
-                                if (!instrument.isNoiseInstrument) {
-                                    let pitchEnvelopeCompact: number = base64CharCodeToInt[compressed.charCodeAt(charIndex++)];
-                                    pitchEnvelopeStart = clamp(0, Config.maxPitch, pitchEnvelopeCompact * 64 + base64CharCodeToInt[compressed.charCodeAt(charIndex++)]);
-                                    pitchEnvelopeCompact = base64CharCodeToInt[compressed.charCodeAt(charIndex++)];
-                                    pitchEnvelopeEnd = clamp(0, Config.maxPitch, pitchEnvelopeCompact * 64 + base64CharCodeToInt[compressed.charCodeAt(charIndex++)]);    
-                                } else {
-                                    pitchEnvelopeStart = clamp(0, Config.drumCount-1, base64CharCodeToInt[compressed.charCodeAt(charIndex++)]);
-                                    pitchEnvelopeEnd = clamp(0, Config.drumCount - 1, base64CharCodeToInt[compressed.charCodeAt(charIndex++)]);
+                                    if (!instrument.isNoiseInstrument) {
+                                        let pitchEnvelopeCompact: number = base64CharCodeToInt[compressed.charCodeAt(charIndex++)];
+                                        pitchEnvelopeStart = clamp(0, Config.maxPitch, pitchEnvelopeCompact * 64 + base64CharCodeToInt[compressed.charCodeAt(charIndex++)]);
+                                        pitchEnvelopeCompact = base64CharCodeToInt[compressed.charCodeAt(charIndex++)];
+                                        pitchEnvelopeEnd = clamp(0, Config.maxPitch, pitchEnvelopeCompact * 64 + base64CharCodeToInt[compressed.charCodeAt(charIndex++)]);    
+                                    } else {
+                                        pitchEnvelopeStart = clamp(0, Config.drumCount-1, base64CharCodeToInt[compressed.charCodeAt(charIndex++)]);
+                                        pitchEnvelopeEnd = clamp(0, Config.drumCount - 1, base64CharCodeToInt[compressed.charCodeAt(charIndex++)]);
+                                    }
                                 }
-                            } 
-                            envelopeInverse = base64CharCodeToInt[compressed.charCodeAt(charIndex++)] == 1 ? true : false;
+                            let checkboxValues: number = base64CharCodeToInt[compressed.charCodeAt(charIndex++)];
+                            if (fromSlarmoosBox && !beforeFive) {
+                                envelopeDiscrete = (checkboxValues >> 1) == 1 ? true : false;
+                                
+                            }
+                            envelopeInverse = (checkboxValues & 1) == 1 ? true : false;
                             if (Config.newEnvelopes[envelope].name != "pitch" && Config.newEnvelopes[envelope].name != "note size" && Config.newEnvelopes[envelope].name != "punch" && Config.newEnvelopes[envelope].name != "none") {
                                 perEnvelopeSpeed = Config.perEnvelopeSpeedIndices[base64CharCodeToInt[compressed.charCodeAt(charIndex++)]];
                             }
@@ -6075,7 +6263,12 @@ export class Song {
                                 }
                             }
                         }
-                        instrument.addEnvelope(target, index, envelope, true, pitchEnvelopeStart, pitchEnvelopeEnd, envelopeInverse, perEnvelopeSpeed, perEnvelopeLowerBound, perEnvelopeUpperBound, steps, seed, waveform);
+                        if (perEnvelopeLowerBound > perEnvelopeUpperBound) {
+                            [perEnvelopeLowerBound, perEnvelopeUpperBound] = [perEnvelopeUpperBound, perEnvelopeLowerBound];
+                            envelopeInverse = !envelopeInverse;
+                        }
+
+                        instrument.addEnvelope(target, index, envelope, true, pitchEnvelopeStart, pitchEnvelopeEnd, envelopeInverse, perEnvelopeSpeed, perEnvelopeLowerBound, perEnvelopeUpperBound, steps, seed, waveform, envelopeDiscrete);
                     }
                 }
             } break;
@@ -6292,7 +6485,11 @@ export class Song {
                                     instrument.modFilterTypes[mod] = bits.read(6);
                                 }
 
-                                if (Config.modulators[instrument.modulators[mod]].name == "individual envelope speed") {
+                                if (Config.modulators[instrument.modulators[mod]].name == "individual envelope speed" ||
+                                    Config.modulators[instrument.modulators[mod]].name == "reset envelope" ||
+                                    Config.modulators[instrument.modulators[mod]].name == "individual envelope lower bound" ||
+                                    Config.modulators[instrument.modulators[mod]].name == "individual envelope upper bound"
+                                ) {
                                     instrument.modEnvelopeNumbers[mod] = bits.read(6);
                                 }
 
@@ -6389,7 +6586,7 @@ export class Song {
                         let noteCount: number = 0;
                         // Due to arbitrary note positioning, mod channels don't end the count until curPart actually exceeds the max
                         // Example of the below while " curPart < 8 * 24 + (0 or 1)"
-                        while (curPart < this.beatsPerBar * Config.partsPerBeat + (+isModChannel)) {
+                        while (curPart < this.partsPerPattern+ (+isModChannel)) {
                             //console.log(bits.readSilent(1));
                             const useOldShape: boolean = bits.read(1) == 1;
                             let newNote: boolean = false;
@@ -7026,6 +7223,7 @@ export class Song {
             //"outroBars": this.barCount - this.loopStart - this.loopLength; // derive this from bar arrays?
             //"patternCount": this.patternsPerChannel, // derive this from pattern arrays?
             "songEq": this.eqFilter.toJsonObject(),
+            "sequences": this.sequences.map(seq => seq.toJsonObject()),
             "layeredInstruments": this.layeredInstruments,
             "patternInstruments": this.patternInstruments,
             "channels": channelArray,
@@ -7547,6 +7745,17 @@ export class Song {
             }
         }
 
+        if (jsonObject["sequences"] != undefined) {
+            this.sequences = [];
+            for (const sequence of jsonObject["sequences"]) {
+                const seq = new SequenceSettings();
+                if (sequence == undefined) continue;
+                seq.fromJsonObject(sequence, jsonFormat);
+                this.sequences.push(seq);
+            }
+            console.log(this.sequences)
+        }
+
         let maxInstruments: number = 1;
         let maxPatterns: number = 1;
         let maxBars: number = 1;
@@ -7623,7 +7832,7 @@ export class Song {
                         if (i >= this.getMaxInstrumentsPerChannel()) break;
                         const instrument: Instrument = new Instrument(isNoiseChannel, isModChannel);
                         channel.instruments[i] = instrument;
-                        instrument.fromJsonObject(instrumentObjects[i], isNoiseChannel, isModChannel, false, false, legacyGlobalReverb, format);
+                        instrument.fromJsonObject(instrumentObjects[i], isNoiseChannel, isModChannel, false, false, this.sequences, legacyGlobalReverb, format);
                     }
 
                 }
@@ -7950,6 +8159,8 @@ class EnvelopeComputer {
     public nextSlideRatioEnd: number = 0.0;
 
     public startPinTickAbsolute: number | null = null;
+    private startPinTickDefaultPitch: number | null = null;
+    private startPinTickPitch: number | null = null;
 
     public readonly envelopeStarts: number[] = [];
     public readonly envelopeEnds: number[] = [];
@@ -7983,9 +8194,11 @@ class EnvelopeComputer {
         this.drumsetFilterEnvelopeStart = 0.0;
         this.drumsetFilterEnvelopeEnd = 0.0;
         this.startPinTickAbsolute = null;
+        this.startPinTickDefaultPitch = null;
+        this.startPinTickPitch = null
     }
 
-    public computeEnvelopes(instrument: Instrument, currentPart: number, tickTimeStart: number[], tickTimeStartReal: number, secondsPerTick: number, tone: Tone | null, timeScale: number[], instrumentState: InstrumentState, synth: Synth): void {
+    public computeEnvelopes(instrument: Instrument, currentPart: number, tickTimeStart: number[], tickTimeStartReal: number, secondsPerTick: number, tone: Tone | null, timeScale: number[], instrumentState: InstrumentState, synth: Synth, channelIndex: number, instrumentIndex: number, perNote: boolean): void {
         const secondsPerTickUnscaled: number = secondsPerTick;
         const transition: Transition = instrument.getTransition();
         if (tone != null && tone.atNoteStart && !transition.continues && !tone.forceContinueAtStart) {
@@ -8006,24 +8219,17 @@ class EnvelopeComputer {
                 this._noteSizeFinal = Config.noteSizeMax;
             }
         }
-        const tickTimeEnd: number[] = [];
         const tickTimeEndReal: number = tickTimeStartReal + 1.0;
-        const noteSecondsStart: number[] = [];
         const noteSecondsStartUnscaled: number = this.noteSecondsEndUnscaled;
-        const noteSecondsEnd: number[] = [];
         const noteSecondsEndUnscaled: number = noteSecondsStartUnscaled + secondsPerTickUnscaled;
         const noteTicksStart: number = this.noteTicksEnd;
         const noteTicksEnd: number = noteTicksStart + 1.0;
-        const prevNoteSecondsStart: number[] = [];
-        const prevNoteSecondsEnd: number[] = [];
         const prevNoteSecondsStartUnscaled: number = this.prevNoteSecondsEndUnscaled;
         const prevNoteSecondsEndUnscaled: number = prevNoteSecondsStartUnscaled + secondsPerTickUnscaled;
         const prevNoteTicksStart: number = this.prevNoteTicksEnd;
         const prevNoteTicksEnd: number = prevNoteTicksStart + 1.0;
 
         const beatsPerTick: number = 1.0 / (Config.ticksPerPart * Config.partsPerBeat);
-        const beatTimeStart: number[] = [];
-        const beatTimeEnd: number[] = [];
 
         let noteSizeStart: number = this._noteSizeFinal;
         let noteSizeEnd: number = this._noteSizeFinal;
@@ -8037,13 +8243,18 @@ class EnvelopeComputer {
         let prevSlideRatioEnd: number = 0.0;
         let nextSlideRatioStart: number = 0.0;
         let nextSlideRatioEnd: number = 0.0;
-        if (tone == null) this.startPinTickAbsolute = null;
+        if (tone == null) {
+            this.startPinTickAbsolute = null;
+            this.startPinTickDefaultPitch = null;
+        }
         if (tone != null && tone.note != null && !tone.passedEndOfNote) {
             const endPinIndex: number = tone.note.getEndPinIndex(currentPart);
             const startPin: NotePin = tone.note.pins[endPinIndex - 1];
             const endPin: NotePin = tone.note.pins[endPinIndex];
             const startPinTick = (tone.note.start + startPin.time) * Config.ticksPerPart;
-            if (this.startPinTickAbsolute == null || (!(transition.continues || transition.slides)) && tone.passedEndOfNote) this.startPinTickAbsolute = startPinTick + synth.computeTicksSinceStart(true); //for random per note
+            if (this.startPinTickAbsolute == null || (!(transition.continues || transition.slides)) && (tone.passedEndOfNote || tone.atNoteStart)) this.startPinTickAbsolute = startPinTick + synth.computeTicksSinceStart(true); //for random per note
+            if (this.startPinTickDefaultPitch == null ||/* (!(transition.continues || transition.slides)) &&*/ (tone.passedEndOfNote || tone.atNoteStart)) this.startPinTickDefaultPitch = this.getPitchValue(instrument, tone, instrumentState, false);
+            if (!tone.passedEndOfNote) this.startPinTickPitch = this.getPitchValue(instrument, tone, instrumentState, true);
             const endPinTick: number = (tone.note.start + endPin.time) * Config.ticksPerPart;
             const ratioStart: number = (tickTimeStartReal - startPinTick) / (endPinTick - startPinTick);
             const ratioEnd: number = (tickTimeEndReal - startPinTick) / (endPinTick - startPinTick);
@@ -8055,7 +8266,7 @@ class EnvelopeComputer {
                 const noteEndTick: number = tone.noteEndPart * Config.ticksPerPart;
                 const noteLengthTicks: number = noteEndTick - noteStartTick;
                 const maximumSlideTicks: number = noteLengthTicks * 0.5;
-                const slideTicks: number = Math.min(maximumSlideTicks, instrument.slideTicks);
+                const slideTicks: number = Math.min(maximumSlideTicks, transition.slideTicks);
                 if (tone.prevNote != null && !tone.forceContinueAtStart) {
                     if (tickTimeStartReal - noteStartTick < slideTicks) {
                         prevSlideStart = true;
@@ -8086,8 +8297,10 @@ class EnvelopeComputer {
             let automationTarget: AutomationTarget;
             let targetIndex: number;
             let envelope: Envelope;
-
+            let startNote: number = 0;
+            let endNote: number = instrument.isNoiseInstrument ? Config.drumCount - 1 : Config.maxPitch;
             let inverse: boolean = false;
+            let isDiscrete: boolean = false;
             let perEnvelopeSpeed: number = 1;
             let globalEnvelopeSpeed: number = 1;
             let envelopeSpeed: number = perEnvelopeSpeed * globalEnvelopeSpeed;
@@ -8098,6 +8311,11 @@ class EnvelopeComputer {
             let seed: number = 2;
             let waveform: number = BaseWaveTypes.sine;
             let startPinTickAbsolute: number = this.startPinTickAbsolute || 0.0;
+            let defaultPitch: number = this.startPinTickDefaultPitch || 0.0;
+            let sequence: SequenceSettings | null = null;
+            let tickTimeEnd: number = 0;
+            let beatTimeStart: number = 0;
+            let beatTimeEnd: number = 0;
             if (envelopeIndex == instrument.envelopeCount) {
                 if (usedNoteSize /*|| !this._perNote*/) break;
                 // Special case: if no other envelopes used note size, default to applying it to note volume.
@@ -8110,55 +8328,96 @@ class EnvelopeComputer {
                 targetIndex = envelopeSettings.index;
                 envelope = Config.newEnvelopes[envelopeSettings.envelope];
                 inverse = instrument.envelopes[envelopeIndex].inverse;
+                isDiscrete = instrument.envelopes[envelopeIndex].discrete;
                 perEnvelopeSpeed = instrument.envelopes[envelopeIndex].perEnvelopeSpeed;
-                globalEnvelopeSpeed = Math.pow(instrument.envelopeSpeed, 2) / 144;
-                envelopeSpeed = perEnvelopeSpeed == 0 || globalEnvelopeSpeed == 0 ? perEnvelopeSpeed + globalEnvelopeSpeed : perEnvelopeSpeed * globalEnvelopeSpeed;
-                const boundsCorrect: boolean = instrument.envelopes[envelopeIndex].perEnvelopeLowerBound <= instrument.envelopes[envelopeIndex].perEnvelopeUpperBound;
-                perEnvelopeLowerBound = boundsCorrect ? instrument.envelopes[envelopeIndex].perEnvelopeLowerBound : 0;
-                perEnvelopeUpperBound = boundsCorrect ? instrument.envelopes[envelopeIndex].perEnvelopeUpperBound : 1;
+                startNote = instrument.envelopes[envelopeIndex].pitchEnvelopeStart;
+                endNote = instrument.envelopes[envelopeIndex].pitchEnvelopeEnd;
+                if (synth.isModActive(Config.modulators.dictionary["pitch envelope start"].index, channelIndex, instrumentIndex) && instrument.envelopes[envelopeIndex].tempPitchStart != null) { //modulation
+                    startNote = instrument.envelopes[envelopeIndex].tempPitchStart!;
+                } else {
+                    instrument.envelopes[envelopeIndex].tempPitchStart = null;
+                }
+                if (synth.isModActive(Config.modulators.dictionary["pitch envelope end"].index, channelIndex, instrumentIndex) && instrument.envelopes[envelopeIndex].tempPitchEnd != null) { //modulation
+                    endNote = instrument.envelopes[envelopeIndex].tempPitchEnd!;
+                } else {
+                    instrument.envelopes[envelopeIndex].tempPitchEnd = null;
+                }
+                if (synth.isModActive(Config.modulators.dictionary["individual envelope speed"].index, channelIndex, instrumentIndex) && instrument.envelopes[envelopeIndex].tempEnvelopeSpeed != null) { //modulation
+                    perEnvelopeSpeed = instrument.envelopes[envelopeIndex].tempEnvelopeSpeed!;
+                }
+                let unratioedEnvelopeSpeed = instrument.envelopeSpeed;
+                if (synth.isModActive(Config.modulators.dictionary["envelope speed"].index, channelIndex, instrumentIndex) && instrument.envelopes[envelopeIndex].tempEnvelopeSpeed != null) { //modulation
+                    unratioedEnvelopeSpeed = Math.max(0, Math.min(Config.arpSpeedScale.length - 1, synth.getModValue(Config.modulators.dictionary["envelope speed"].index, channelIndex, instrumentIndex, false)));
+                }
+                globalEnvelopeSpeed = Math.pow(unratioedEnvelopeSpeed, 2) / 144;
+                envelopeSpeed = perEnvelopeSpeed * globalEnvelopeSpeed;
+
+                perEnvelopeLowerBound = instrument.envelopes[envelopeIndex].perEnvelopeLowerBound;
+                perEnvelopeUpperBound = instrument.envelopes[envelopeIndex].perEnvelopeUpperBound;
+                if (synth.isModActive(Config.modulators.dictionary["individual envelope lower bound"].index, channelIndex, instrumentIndex) && instrument.envelopes[envelopeIndex].tempEnvelopeLowerBound != null) { //modulation
+                    perEnvelopeLowerBound = instrument.envelopes[envelopeIndex].tempEnvelopeLowerBound!;
+                } else {
+                    instrument.envelopes[envelopeIndex].tempEnvelopeLowerBound = null;
+                }
+                if (synth.isModActive(Config.modulators.dictionary["individual envelope upper bound"].index, channelIndex, instrumentIndex) && instrument.envelopes[envelopeIndex].tempEnvelopeUpperBound != null) { //modulation
+                    perEnvelopeUpperBound = instrument.envelopes[envelopeIndex].tempEnvelopeUpperBound!;
+                } else {
+                    instrument.envelopes[envelopeIndex].tempEnvelopeUpperBound = null;
+                }
+                if (!(perEnvelopeLowerBound <= perEnvelopeUpperBound)) { //reset bounds if incorrect
+                    perEnvelopeLowerBound = 0;
+                    perEnvelopeUpperBound = 1;
+                }
                 timeSinceStart = synth.computeTicksSinceStart();
                 steps = instrument.envelopes[envelopeIndex].steps;
                 seed = instrument.envelopes[envelopeIndex].seed;
-                if (instrument.envelopes[envelopeIndex].waveform >= (envelope.name == "lfo" ? BaseWaveTypes.length : RandomEnvelopeTypes.length)) {
+                if (instrument.envelopes[envelopeIndex].waveform >=
+                    (envelope.type == EnvelopeType.lfo ? BaseWaveTypes.length :
+                    (envelope.type == EnvelopeType.pseudorandom ? RandomEnvelopeTypes.length : synth.song!.sequences.length))
+                ) {
                     instrument.envelopes[envelopeIndex].waveform = 0; //make sure that waveform is a proper index
                 }
                 waveform = instrument.envelopes[envelopeIndex].waveform;
+
+                if (envelope.type == EnvelopeType.sequence) sequence = synth.song?.sequences[waveform] || null;
 
                 if (!timeScale[envelopeIndex]) timeScale[envelopeIndex] = 0;
 
                 const secondsPerTickScaled: number = secondsPerTick * timeScale[envelopeIndex];
                 if (!tickTimeStart[envelopeIndex]) tickTimeStart[envelopeIndex] = 0; //prevents tremolos from causing a NaN width error
-                tickTimeEnd[envelopeIndex] = tickTimeStart[envelopeIndex] ? tickTimeStart[envelopeIndex] + timeScale[envelopeIndex] : timeScale[envelopeIndex];
-                noteSecondsStart[envelopeIndex] = this.noteSecondsEnd[envelopeIndex] ? this.noteSecondsEnd[envelopeIndex] : 0;
-                prevNoteSecondsStart[envelopeIndex] = this.prevNoteSecondsEnd[envelopeIndex] ? this.prevNoteSecondsEnd[envelopeIndex] : 0;
-                noteSecondsEnd[envelopeIndex] = noteSecondsStart[envelopeIndex] ? noteSecondsStart[envelopeIndex] + secondsPerTickScaled : secondsPerTickScaled;
-                prevNoteSecondsEnd[envelopeIndex] = prevNoteSecondsStart[envelopeIndex] ? prevNoteSecondsStart[envelopeIndex] + secondsPerTickScaled : secondsPerTickScaled;
-                beatTimeStart[envelopeIndex] = tickTimeStart[envelopeIndex] ? beatsPerTick * tickTimeStart[envelopeIndex] : beatsPerTick;
-                beatTimeEnd[envelopeIndex] = tickTimeEnd[envelopeIndex] ? beatsPerTick * tickTimeEnd[envelopeIndex] : beatsPerTick;
+                tickTimeEnd = tickTimeStart[envelopeIndex] + timeScale[envelopeIndex] || timeScale[envelopeIndex];
+                this.noteSecondsStart[envelopeIndex] = this.noteSecondsEnd[envelopeIndex] || 0;
+                this.prevNoteSecondsStart[envelopeIndex] = this.prevNoteSecondsEnd[envelopeIndex] || 0;
+                this.noteSecondsEnd[envelopeIndex] = this.noteSecondsStart[envelopeIndex] + secondsPerTickScaled || secondsPerTickScaled;
+                this.prevNoteSecondsEnd[envelopeIndex] = this.prevNoteSecondsStart[envelopeIndex] + secondsPerTickScaled || secondsPerTickScaled;
+                beatTimeStart = beatsPerTick * tickTimeStart[envelopeIndex] || beatsPerTick;
+                beatTimeEnd = beatsPerTick * tickTimeEnd || beatsPerTick;
                 if (envelope.type == EnvelopeType.noteSize) usedNoteSize = true;
             }
-            const defaultPitch: number = this.getPitchValue(instrument, tone, instrumentState, false);
-            const pitch: number = this.computePitchEnvelope(instrument, envelopeIndex, this.getPitchValue(instrument, tone, instrumentState, true));
-            if (automationTarget.computeIndex != null) {
+            //only calculate pitch if needed
+            const pitch: number = (envelope.type == EnvelopeType.pitch) ? this.computePitchEnvelope(startNote, endNote, inverse, perEnvelopeLowerBound, perEnvelopeUpperBound, (this.startPinTickPitch || this.getPitchValue(instrument, tone, instrumentState, true))) : 0;
+
+            //calculate envelope values if target isn't null or part of the other envelope computer's job
+            if (automationTarget.computeIndex != null && automationTarget.perNote == perNote) {
                 const computeIndex: number = automationTarget.computeIndex + targetIndex;
-                let envelopeStart: number = EnvelopeComputer.computeEnvelope(envelope, envelopeSpeed, noteSecondsStartUnscaled, noteSecondsStart[envelopeIndex], beatTimeStart[envelopeIndex], timeSinceStart, noteSizeStart, pitch, inverse, perEnvelopeLowerBound, perEnvelopeUpperBound, false, steps, seed, waveform, defaultPitch, startPinTickAbsolute);
+                let envelopeStart: number = EnvelopeComputer.computeEnvelope(envelope, envelopeSpeed, globalEnvelopeSpeed, noteSecondsStartUnscaled, this.noteSecondsStart[envelopeIndex], beatTimeStart, timeSinceStart, noteSizeStart, pitch, inverse, perEnvelopeLowerBound, perEnvelopeUpperBound, false, steps, seed, waveform, defaultPitch, startPinTickAbsolute, sequence);
                 if (prevSlideStart) {
-                    const other: number = EnvelopeComputer.computeEnvelope(envelope, envelopeSpeed, prevNoteSecondsStartUnscaled, prevNoteSecondsStart[envelopeIndex], beatTimeStart[envelopeIndex], timeSinceStart, prevNoteSize, pitch, inverse, perEnvelopeLowerBound, perEnvelopeUpperBound, false, steps, seed, waveform, defaultPitch, startPinTickAbsolute);
+                    const other: number = EnvelopeComputer.computeEnvelope(envelope, envelopeSpeed, globalEnvelopeSpeed, prevNoteSecondsStartUnscaled, this.prevNoteSecondsStart[envelopeIndex], beatTimeStart, timeSinceStart, prevNoteSize, pitch, inverse, perEnvelopeLowerBound, perEnvelopeUpperBound, false, steps, seed, waveform, defaultPitch, startPinTickAbsolute, sequence);
                     envelopeStart += (other - envelopeStart) * prevSlideRatioStart;
                 }
                 if (nextSlideStart) {
-                    const other: number = EnvelopeComputer.computeEnvelope(envelope, envelopeSpeed, 0.0, 0.0, beatTimeStart[envelopeIndex], timeSinceStart, nextNoteSize, pitch, inverse, perEnvelopeLowerBound, perEnvelopeUpperBound, false, steps, seed, waveform, defaultPitch, startPinTickAbsolute);
+                    const other: number = EnvelopeComputer.computeEnvelope(envelope, envelopeSpeed, globalEnvelopeSpeed, 0.0, 0.0, beatTimeStart, timeSinceStart, nextNoteSize, pitch, inverse, perEnvelopeLowerBound, perEnvelopeUpperBound, false, steps, seed, waveform, defaultPitch, startPinTickAbsolute, sequence);
                     envelopeStart += (other - envelopeStart) * nextSlideRatioStart;
                 }
                 let envelopeEnd: number = envelopeStart;
-                if (instrument.discreteEnvelope == false) {
-                    envelopeEnd = EnvelopeComputer.computeEnvelope(envelope, envelopeSpeed, noteSecondsEndUnscaled, noteSecondsEnd[envelopeIndex], beatTimeEnd[envelopeIndex], timeSinceStart, noteSizeEnd, pitch, inverse, perEnvelopeLowerBound, perEnvelopeUpperBound, false, steps, seed, waveform, defaultPitch, startPinTickAbsolute);
+                if (isDiscrete == false) {
+                    envelopeEnd = EnvelopeComputer.computeEnvelope(envelope, envelopeSpeed, globalEnvelopeSpeed, noteSecondsEndUnscaled, this.noteSecondsEnd[envelopeIndex], beatTimeEnd, timeSinceStart, noteSizeEnd, pitch, inverse, perEnvelopeLowerBound, perEnvelopeUpperBound, false, steps, seed, waveform, defaultPitch, startPinTickAbsolute, sequence);
                     if (prevSlideEnd) {
-                        const other: number = EnvelopeComputer.computeEnvelope(envelope, envelopeSpeed, prevNoteSecondsEndUnscaled, prevNoteSecondsEnd[envelopeIndex], beatTimeEnd[envelopeIndex], timeSinceStart, prevNoteSize, pitch, inverse, perEnvelopeLowerBound, perEnvelopeUpperBound, false, steps, seed, waveform, defaultPitch, startPinTickAbsolute);
+                        const other: number = EnvelopeComputer.computeEnvelope(envelope, envelopeSpeed, globalEnvelopeSpeed, prevNoteSecondsEndUnscaled, this.prevNoteSecondsEnd[envelopeIndex], beatTimeEnd, timeSinceStart, prevNoteSize, pitch, inverse, perEnvelopeLowerBound, perEnvelopeUpperBound, false, steps, seed, waveform, defaultPitch, startPinTickAbsolute, sequence);
                         envelopeEnd += (other - envelopeEnd) * prevSlideRatioEnd;
                     }
                     if (nextSlideEnd) {
-                        const other: number = EnvelopeComputer.computeEnvelope(envelope, envelopeSpeed, 0.0, 0.0, beatTimeEnd[envelopeIndex], timeSinceStart, nextNoteSize, pitch, inverse, perEnvelopeLowerBound, perEnvelopeUpperBound, false, steps, seed, waveform, defaultPitch, startPinTickAbsolute);
+                        const other: number = EnvelopeComputer.computeEnvelope(envelope, envelopeSpeed, globalEnvelopeSpeed, 0.0, 0.0, beatTimeEnd, timeSinceStart, nextNoteSize, pitch, inverse, perEnvelopeLowerBound, perEnvelopeUpperBound, false, steps, seed, waveform, defaultPitch, startPinTickAbsolute, sequence);
                         envelopeEnd += (other - envelopeEnd) * nextSlideRatioEnd;
                     }
                 }
@@ -8184,12 +8443,6 @@ class EnvelopeComputer {
         this.prevNoteSecondsEndUnscaled = prevNoteSecondsEndUnscaled;
         this.prevNoteTicksStart = prevNoteTicksStart;
         this.prevNoteTicksEnd = prevNoteTicksEnd;
-        for (let envelopeIndex: number = 0; envelopeIndex < Config.maxEnvelopeCount + 1; envelopeIndex++) {
-            this.noteSecondsStart[envelopeIndex] = noteSecondsStart[envelopeIndex];
-            this.noteSecondsEnd[envelopeIndex] = noteSecondsEnd[envelopeIndex];
-            this.prevNoteSecondsStart[envelopeIndex] = prevNoteSecondsStart[envelopeIndex];
-            this.prevNoteSecondsEnd[envelopeIndex] = prevNoteSecondsEnd[envelopeIndex];
-        }
         this.prevNoteSize = prevNoteSize;
         this.nextNoteSize = nextNoteSize;
         this.noteSizeStart = noteSizeStart;
@@ -8214,16 +8467,16 @@ class EnvelopeComputer {
         this._modifiedEnvelopeCount = 0;
     }
 
-    public static computeEnvelope(envelope: Envelope, perEnvelopeSpeed: number, unspedTime: number, time: number, beats: number, timeSinceStart: number, noteSize: number, pitch: number, inverse: boolean, perEnvelopeLowerBound: number, perEnvelopeUpperBound: number, isDrumset: boolean = false, steps: number, seed: number, waveform: number, defaultPitch: number, notePinStart: number): number {
+    public static computeEnvelope(envelope: Envelope, perEnvelopeSpeed: number, globalEnvelopeSpeed: number, unspedTime: number, time: number, beats: number, timeSinceStart: number, noteSize: number, pitch: number, inverse: boolean, perEnvelopeLowerBound: number, perEnvelopeUpperBound: number, isDrumset: boolean = false, steps: number, seed: number, waveform: number, defaultPitch: number, notePinStart: number, sequence: SequenceSettings | null): number {
         const envelopeSpeed = isDrumset ? envelope.speed : 1;
         const boundAdjust = (perEnvelopeUpperBound - perEnvelopeLowerBound);
         switch (envelope.type) {
             case EnvelopeType.none: return perEnvelopeUpperBound;
             case EnvelopeType.noteSize:
-                if (inverse) {
-                    return perEnvelopeUpperBound - boundAdjust * Synth.noteSizeToVolumeMult(noteSize);
+                if (!inverse) {
+                    return Synth.noteSizeToVolumeMult(noteSize) * (boundAdjust) + perEnvelopeLowerBound;
                 } else {
-                    return boundAdjust * Synth.noteSizeToVolumeMult(noteSize) + perEnvelopeLowerBound;
+                    return perEnvelopeUpperBound - Synth.noteSizeToVolumeMult(noteSize) * (boundAdjust);
                 }
             case EnvelopeType.pitch:
                 //inversion and bounds are handled in the pitch calculation that we did prior
@@ -8290,9 +8543,9 @@ class EnvelopeComputer {
                         }
                     case BaseWaveTypes.square:
                         if (inverse) {
-                            return (Math.cos(beats * 2.0 * Math.PI * envelopeSpeed) < 0) ? perEnvelopeUpperBound : perEnvelopeLowerBound;
+                            return (Math.cos(beats * 2.0 * Math.PI * envelopeSpeed + 3 * Math.PI / 2) < 0) ? perEnvelopeUpperBound : perEnvelopeLowerBound;
                         } else {
-                            return (Math.cos(beats * 2.0 * Math.PI * envelopeSpeed) < 0) ? perEnvelopeLowerBound : perEnvelopeUpperBound;
+                            return (Math.cos(beats * 2.0 * Math.PI * envelopeSpeed + 3 * Math.PI / 2) < 0) ? perEnvelopeLowerBound : perEnvelopeUpperBound;
                         }
                     case BaseWaveTypes.triangle:
                         if (inverse) {
@@ -8337,9 +8590,9 @@ class EnvelopeComputer {
                 }
             case EnvelopeType.punch: 
                 if (inverse) {
-                    return Math.max(0, perEnvelopeUpperBound + 1.0 - Math.max(1.0 - perEnvelopeLowerBound, 1.0 - perEnvelopeUpperBound - unspedTime * perEnvelopeSpeed * 10.0)); //punch special case: 2- instead of 1-
+                    return Math.max(0, perEnvelopeUpperBound + 1.0 - Math.max(1.0 - perEnvelopeLowerBound, 1.0 - perEnvelopeUpperBound - unspedTime * globalEnvelopeSpeed  * 10.0)); //punch special case: 2- instead of 1-
                 } else {
-                    return Math.max(1.0+perEnvelopeLowerBound, 1.0+perEnvelopeUpperBound - unspedTime * perEnvelopeSpeed * 10.0);
+                    return Math.max(1.0+perEnvelopeLowerBound, 1.0+perEnvelopeUpperBound - unspedTime * globalEnvelopeSpeed  * 10.0);
                 }
             case EnvelopeType.flare: 
                 const attack: number = 0.25 / Math.sqrt(envelopeSpeed * perEnvelopeSpeed); //flare and blip need to be handled a little differently with envelope speeds. I have to use the old system
@@ -8392,7 +8645,29 @@ class EnvelopeComputer {
                 if (inverse) {
                     return Math.min(Math.max(perEnvelopeLowerBound, perEnvelopeUpperBound - boundAdjust * Math.sqrt(Math.max(1.0 - envelopeSpeed * time / 2, 0))), perEnvelopeUpperBound);
                 } else {
-                    return Math.max(perEnvelopeLowerBound, boundAdjust * Math.sqrt(Math.max(1.0- envelopeSpeed * time/2, 0)) + perEnvelopeLowerBound);
+                    return Math.max(perEnvelopeLowerBound, boundAdjust * Math.sqrt(Math.max(1.0 - envelopeSpeed * time / 2, 0)) + perEnvelopeLowerBound);
+                }
+            }
+            case EnvelopeType.sequence: {
+                if (sequence == null) return 0;
+                const t: number = sequence.looped ? beats : time;
+                const beat: number = Math.floor(t);
+                const frac: number = t - beat;
+                if (!sequence.looped && beat + 1 > sequence.length - 1) {
+                    const unloopVal: number = sequence.values[sequence.length - 1] / sequence.height;
+                    if (inverse) {
+                        return perEnvelopeUpperBound - boundAdjust * unloopVal;
+                    } else {
+                        return boundAdjust * unloopVal + perEnvelopeLowerBound;
+                    }
+                }
+                const preValue: number = sequence.values[beat % sequence.length] / sequence.height;
+                const postValue: number = sequence.values[(beat + 1) % sequence.length] / sequence.height;
+                const value: number = sequence.interpolated ? preValue * (1 - frac) + postValue * frac : preValue;
+                if (inverse) {
+                    return perEnvelopeUpperBound - boundAdjust * value;
+                } else {
+                    return boundAdjust * value + perEnvelopeLowerBound;
                 }
             }
             default: throw new Error("Unrecognized operator envelope type.");
@@ -8415,31 +8690,11 @@ class EnvelopeComputer {
         return 0;
     }
 
-    public computePitchEnvelope(instrument: Instrument, index: number, pitch: number = 0): number {
-        let startNote: number = 0;
-        let endNote: number = Config.maxPitch;
-        let inverse: boolean = false;
-        let envelopeLowerBound: number = 0;
-        let envelopeUpperBound: number = 1;
-
-        if (instrument.isNoiseInstrument) {
-            endNote = Config.drumCount - 1;
+    public computePitchEnvelope(startNote: number, endNote: number, inverse: boolean, envelopeLowerBound: number, envelopeUpperBound: number, pitch: number = 0): number {
+        if (startNote > endNote) { //Flip if values are improper
+            [startNote, endNote] = [endNote, startNote];
         }
-
-
-        if (index < instrument.envelopeCount && index !== -2) {
-            startNote = instrument.envelopes[index].pitchEnvelopeStart;
-            endNote = instrument.envelopes[index].pitchEnvelopeEnd;
-            inverse = instrument.envelopes[index].inverse;
-            envelopeLowerBound = instrument.envelopes[index].perEnvelopeLowerBound;
-            envelopeUpperBound = instrument.envelopes[index].perEnvelopeUpperBound;
-        }
-        
-        if (startNote > endNote) { //Reset if values are improper
-            startNote = 0;
-            endNote = instrument.isNoiseInstrument ? Config.drumCount - 1 : Config.maxPitch;
-        }
-        const range = endNote - startNote + 1;
+        const range = endNote - startNote + 1; //TODO: fix range
         if (!inverse) {
             if (pitch <= startNote) {
                 return envelopeLowerBound;
@@ -8474,7 +8729,7 @@ class EnvelopeComputer {
         const pitch = 1
 
         function computeDrumsetEnvelope(unspedTime: number, time: number, beats: number, noteSize: number):number {
-            return EnvelopeComputer.computeEnvelope(drumsetFilterEnvelope, 1, unspedTime, time, beats, 0, noteSize, pitch, false, 0, 1, true, 2, 2, BaseWaveTypes.sine, pitch, 0)
+            return EnvelopeComputer.computeEnvelope(drumsetFilterEnvelope, 1, 1, unspedTime, time, beats, 0, noteSize, pitch, false, 0, 1, true, 2, 2, BaseWaveTypes.sine, pitch, 0, null);
         }
 
         // Drumset filters use the same envelope timing as the rest of the envelopes, but do not include support for slide transitions.
@@ -8492,22 +8747,21 @@ class EnvelopeComputer {
 
         let drumsetFilterEnvelopeEnd: number = drumsetFilterEnvelopeStart;
 
-        if (instrument.discreteEnvelope == false) {
-            drumsetFilterEnvelopeEnd = computeDrumsetEnvelope(this.noteSecondsEndUnscaled, this.noteSecondsEndUnscaled, beatsPerPart * partTimeEnd, this.noteSizeEnd);
+        //hmm, I guess making discrete per envelope leaves out drumsets....
+        drumsetFilterEnvelopeEnd = computeDrumsetEnvelope(this.noteSecondsEndUnscaled, this.noteSecondsEndUnscaled, beatsPerPart * partTimeEnd, this.noteSizeEnd);
 
-            if (this.prevSlideEnd) {
-                const other: number = computeDrumsetEnvelope(this.prevNoteSecondsEndUnscaled, this.prevNoteSecondsEndUnscaled, beatsPerPart * partTimeEnd, this.prevNoteSize);
-                drumsetFilterEnvelopeEnd += (other - drumsetFilterEnvelopeEnd) * this.prevSlideRatioEnd;
-            }
-            if (this.nextSlideEnd) {
-                const other: number = computeDrumsetEnvelope(0.0, 0.0, beatsPerPart * partTimeEnd, this.nextNoteSize);
-                drumsetFilterEnvelopeEnd += (other - drumsetFilterEnvelopeEnd) * this.nextSlideRatioEnd;
-            }
+        if (this.prevSlideEnd) {
+            const other: number = computeDrumsetEnvelope(this.prevNoteSecondsEndUnscaled, this.prevNoteSecondsEndUnscaled, beatsPerPart * partTimeEnd, this.prevNoteSize);
+            drumsetFilterEnvelopeEnd += (other - drumsetFilterEnvelopeEnd) * this.prevSlideRatioEnd;
+        }
+        if (this.nextSlideEnd) {
+            const other: number = computeDrumsetEnvelope(0.0, 0.0, beatsPerPart * partTimeEnd, this.nextNoteSize);
+            drumsetFilterEnvelopeEnd += (other - drumsetFilterEnvelopeEnd) * this.nextSlideRatioEnd;
         }
 
         this.drumsetFilterEnvelopeStart = drumsetFilterEnvelopeStart;
         this.drumsetFilterEnvelopeEnd = drumsetFilterEnvelopeEnd;
-        
+
     }
 }
 
@@ -8538,6 +8792,7 @@ class Tone {
     public noiseSampleB: number = 0.0;
     public stringSustainStart: number = 0;
     public stringSustainEnd: number = 0;
+    public readonly noiseSamples: number[] = [];
     public readonly phases: number[] = [];
     public readonly operatorWaves: OperatorWave[] = [];
     public readonly phaseDeltas: number[] = [];
@@ -8837,31 +9092,7 @@ class InstrumentState {
             }
         }
         if (effectsIncludeEcho(instrument.effects)) {
-            // account for tempo and delay automation changing delay length during a tick?
-            const safeEchoDelaySteps: number = Math.max(Config.echoDelayRange >> 1, (instrument.echoDelay + 1)); // The delay may be very short now, but if it increases later make sure we have enough sample history.
-            const baseEchoDelayBufferSize: number = Synth.fittingPowerOfTwo(safeEchoDelaySteps * Config.echoDelayStepTicks * samplesPerTick);
-            const safeEchoDelayBufferSize: number = baseEchoDelayBufferSize * 2; // If the tempo or delay changes and we suddenly need a longer delay, make sure that we have enough sample history to accomodate the longer delay.
-
-            if (this.echoDelayLineL == null || this.echoDelayLineR == null) {
-                this.echoDelayLineL = new Float32Array(safeEchoDelayBufferSize);
-                this.echoDelayLineR = new Float32Array(safeEchoDelayBufferSize);
-            } else if (this.echoDelayLineL.length < safeEchoDelayBufferSize || this.echoDelayLineR.length < safeEchoDelayBufferSize) {
-                // The echo delay length may change whlie the song is playing if tempo changes,
-                // so buffers may need to be reallocated, but we don't want to lose any echoes
-                // so we need to copy the contents of the old buffer to the new one.
-                const newDelayLineL: Float32Array = new Float32Array(safeEchoDelayBufferSize);
-                const newDelayLineR: Float32Array = new Float32Array(safeEchoDelayBufferSize);
-                const oldMask: number = this.echoDelayLineL.length - 1;
-
-                for (let i = 0; i < this.echoDelayLineL.length; i++) {
-                    newDelayLineL[i] = this.echoDelayLineL[(this.echoDelayPos + i) & oldMask];
-                    newDelayLineR[i] = this.echoDelayLineL[(this.echoDelayPos + i) & oldMask];
-                }
-
-                this.echoDelayPos = this.echoDelayLineL.length;
-                this.echoDelayLineL = newDelayLineL;
-                this.echoDelayLineR = newDelayLineR;
-            }
+            this.allocateEchoBuffers(samplesPerTick, instrument.echoDelay);
         }
         if (effectsIncludeReverb(instrument.effects)) {
             // TODO: Make reverb delay line sample rate agnostic. Maybe just double buffer size for 96KHz? Adjust attenuation and shelf cutoff appropriately?
@@ -8893,6 +9124,34 @@ class InstrumentState {
             if (this.granularMaximumGrains < this.granularGrainsLength) {
                 this.granularGrainsLength = Math.round(this.granularMaximumGrains);
             }
+        }
+    }
+
+    public allocateEchoBuffers(samplesPerTick: number, echoDelay: number) {
+        // account for tempo and delay automation changing delay length during a tick?
+        const safeEchoDelaySteps: number = Math.max(Config.echoDelayRange >> 1, (echoDelay + 1)); // The delay may be very short now, but if it increases later make sure we have enough sample history.
+        const baseEchoDelayBufferSize: number = Synth.fittingPowerOfTwo(safeEchoDelaySteps * Config.echoDelayStepTicks * samplesPerTick);
+        const safeEchoDelayBufferSize: number = baseEchoDelayBufferSize * 2; // If the tempo or delay changes and we suddenly need a longer delay, make sure that we have enough sample history to accomodate the longer delay.
+
+        if (this.echoDelayLineL == null || this.echoDelayLineR == null) {
+            this.echoDelayLineL = new Float32Array(safeEchoDelayBufferSize);
+            this.echoDelayLineR = new Float32Array(safeEchoDelayBufferSize);
+        } else if (this.echoDelayLineL.length < safeEchoDelayBufferSize || this.echoDelayLineR.length < safeEchoDelayBufferSize) {
+            // The echo delay length may change while the song is playing if tempo changes,
+            // so buffers may need to be reallocated, but we don't want to lose any echoes
+            // so we need to copy the contents of the old buffer to the new one.
+            const newDelayLineL: Float32Array = new Float32Array(safeEchoDelayBufferSize);
+            const newDelayLineR: Float32Array = new Float32Array(safeEchoDelayBufferSize);
+            const oldMask: number = this.echoDelayLineL.length - 1;
+
+            for (let i = 0; i < this.echoDelayLineL.length; i++) {
+                newDelayLineL[i] = this.echoDelayLineL[(this.echoDelayPos + i) & oldMask];
+                newDelayLineR[i] = this.echoDelayLineL[(this.echoDelayPos + i) & oldMask];
+            }
+
+            this.echoDelayPos = this.echoDelayLineL.length;
+            this.echoDelayLineL = newDelayLineL;
+            this.echoDelayLineR = newDelayLineR;
         }
     }
 
@@ -9022,7 +9281,7 @@ class InstrumentState {
             }
             envelopeSpeeds[envelopeIndex] = useEnvelopeSpeed * perEnvelopeSpeed;
         }
-        this.envelopeComputer.computeEnvelopes(instrument, currentPart, this.envelopeTime, tickTimeStart, secondsPerTick, tone, envelopeSpeeds, this, synth);
+        this.envelopeComputer.computeEnvelopes(instrument, currentPart, this.envelopeTime, tickTimeStart, secondsPerTick, tone, envelopeSpeeds, this, synth, channelIndex, instrumentIndex, false);
         const envelopeStarts: number[] = this.envelopeComputer.envelopeStarts;
         const envelopeEnds: number[] = this.envelopeComputer.envelopeEnds;
 
@@ -9686,11 +9945,13 @@ class InstrumentState {
         this.eqFilterVolumeDelta = (eqFilterVolumeEnd - eqFilterVolumeStart) / roundedSamplesPerTick;
         this.delayInputMult = delayInputMultStart;
         this.delayInputMultDelta = (delayInputMultEnd - delayInputMultStart) / roundedSamplesPerTick;
+
+        this.envelopeComputer.clearEnvelopes();
     }
 
     public updateWaves(instrument: Instrument, samplesPerSecond: number): void {
         this.volumeScale = 1.0;
-        if (instrument.type == InstrumentType.chip || instrument.type == InstrumentType.pwm || instrument.type == InstrumentType.customChipWave || instrument.type == InstrumentType.noise || instrument.type == InstrumentType.harmonics || instrument.type == InstrumentType.pickedString || instrument.type == InstrumentType.spectrum) {
+        if (instrument.type != InstrumentType.mod) {            
             this.unisonVoices = instrument.unisonVoices;
             this.unisonSpread = instrument.unisonSpread;
             this.unisonOffset = instrument.unisonOffset;
@@ -9788,6 +10049,15 @@ export class Synth {
                     instrument.tmpEqFilterEnd = null;
                     instrument.tmpNoteFilterStart = instrument.noteFilter;
                     instrument.tmpNoteFilterEnd = null;
+
+                    //not quite filters but this is the best place for it
+                    instrument.envelopes.forEach((envelope) => {
+                        envelope.tempEnvelopeSpeed = null;
+                        envelope.tempEnvelopeLowerBound = null;
+                        envelope.tempEnvelopeUpperBound = null;
+                        envelope.tempPitchStart = null;
+                        envelope.tempPitchEnd = null;
+                    })
                 }
             }
         }
@@ -9958,9 +10228,18 @@ export class Synth {
 
                                             if (latestModInsTimes[instrument.modChannels[mod]][usedInstruments[instrumentIndex]][modulatorAdjust] == null
                                                 || currentBar * Config.partsPerBeat * this.song.beatsPerBar + latestPinParts[mod] > latestModInsTimes[instrument.modChannels[mod]][usedInstruments[instrumentIndex]][modulatorAdjust]!) {
-
+                                                const tgtInstrument: Instrument = this.song.channels[instrument.modChannels[mod]].instruments[usedInstruments[instrumentIndex]];
+                                                const envIndex = instrument.modEnvelopeNumbers[mod];
+                                                if (tgtInstrument.envelopeCount > envIndex) {
+                                                    switch (instrument.modulators[mod]) {
+                                                        case Config.modulators.dictionary["individual envelope speed"].index: tgtInstrument.envelopes[envIndex].tempEnvelopeSpeed = latestPinValues[mod]; break;
+                                                        case Config.modulators.dictionary["individual envelope lower bound"].index: tgtInstrument.envelopes[envIndex].tempEnvelopeLowerBound = latestPinValues[mod] / 10; break;
+                                                        case Config.modulators.dictionary["individual envelope upper bound"].index: tgtInstrument.envelopes[envIndex].tempEnvelopeUpperBound = latestPinValues[mod] / 10; break;
+                                                        case Config.modulators.dictionary["pitch envelope start"].index: tgtInstrument.envelopes[envIndex].tempPitchStart = latestPinValues[mod]; break;
+                                                        case Config.modulators.dictionary["pitch envelope end"].index: tgtInstrument.envelopes[envIndex].tempPitchEnd = latestPinValues[mod]; break;
+                                                    }
+                                                }
                                                 if (eqFilterParam) {
-                                                    let tgtInstrument: Instrument = this.song.channels[instrument.modChannels[mod]].instruments[usedInstruments[instrumentIndex]];
                                                     if (instrument.modFilterTypes[mod] == 0) {
                                                         tgtInstrument.tmpEqFilterStart = tgtInstrument.eqSubFilters[latestPinValues[mod]];
                                                     } else {
@@ -9980,7 +10259,6 @@ export class Synth {
                                                     }
                                                     tgtInstrument.tmpEqFilterEnd = tgtInstrument.tmpEqFilterStart;
                                                 } else if (noteFilterParam) {
-                                                    let tgtInstrument: Instrument = this.song.channels[instrument.modChannels[mod]].instruments[usedInstruments[instrumentIndex]];
                                                     if (instrument.modFilterTypes[mod] == 0) {
                                                         tgtInstrument.tmpNoteFilterStart = tgtInstrument.noteSubFilters[latestPinValues[mod]];
                                                     } else {
@@ -10201,7 +10479,7 @@ export class Synth {
         return (this.beat * Config.partsPerBeat + this.part);
     }
 
-    private findPartsInBar(bar: number): number {
+    public findPartsInBar(bar: number): number {
         if (this.song == null) return 0;
         let partsInBar: number = Config.partsPerBeat * this.song.beatsPerBar;
         for (let channel: number = this.song.pitchChannelCount + this.song.noiseChannelCount; channel < this.song.getChannelCount(); channel++) {
@@ -10908,6 +11186,7 @@ export class Synth {
                 outputDataL[i] = 0.0;
                 outputDataR[i] = 0.0;
             }
+        
             this.deactivateAudio();
             return;
         }
@@ -11311,14 +11590,16 @@ export class Synth {
                         } else {
                             tone = new Tone;
                         }
-                        envelopeComputer.computeEnvelopes(instrument, currentPart, instrumentState.envelopeTime, tickTimeStart, secondsPerTick, tone, envelopeSpeeds, instrumentState, this);
+                        envelopeComputer.computeEnvelopes(instrument, currentPart, instrumentState.envelopeTime, tickTimeStart, secondsPerTick, tone, envelopeSpeeds, instrumentState, this, channel, instrumentIdx, false);
                         const envelopeStarts: number[] = envelopeComputer.envelopeStarts;
                         //const envelopeEnds: number[] = envelopeComputer.envelopeEnds;
 
                         // Update arpeggio time, which is used to calculate arpeggio position
+                        const arpEnvelopeStart: number = envelopeStarts[EnvelopeComputeIndex.arpeggioSpeed]; //only discrete for now
+                        //const arpEnvelopeEnd: number = envelopeEnds[EnvelopeComputeIndex.arpeggioSpeed];
                         let useArpeggioSpeed: number = instrument.arpeggioSpeed;
                         if (this.isModActive(Config.modulators.dictionary["arp speed"].index, channel, instrumentIdx)) {
-                            useArpeggioSpeed = clamp(0, Config.arpSpeedScale.length, this.getModValue(Config.modulators.dictionary["arp speed"].index, channel, instrumentIdx, false));
+                            useArpeggioSpeed = clamp(0, Config.arpSpeedScale.length, arpEnvelopeStart * this.getModValue(Config.modulators.dictionary["arp speed"].index, channel, instrumentIdx, false));
                             if (Number.isInteger(useArpeggioSpeed)) {
                                 instrumentState.arpTime += Config.arpSpeedScale[useArpeggioSpeed];
                             } else {
@@ -11327,9 +11608,7 @@ export class Synth {
                             }
                         }
                         else {
-                            const envelopeStart: number = envelopeStarts[EnvelopeComputeIndex.arpeggioSpeed]; //only discrete for now
-                            //const envelopeEnd: number = envelopeEnds[EnvelopeComputeIndex.arpeggioSpeed];
-                            useArpeggioSpeed = clamp(0, Config.arpSpeedScale.length, envelopeStart*useArpeggioSpeed);
+                            useArpeggioSpeed = clamp(0, Config.arpSpeedScale.length, arpEnvelopeStart * useArpeggioSpeed);
                             if (Number.isInteger(useArpeggioSpeed)) {
                                 instrumentState.arpTime += Config.arpSpeedScale[useArpeggioSpeed];
                             } else {
@@ -11431,7 +11710,11 @@ export class Synth {
                     instrumentState.nextVibratoTime = (instrumentState.nextVibratoTime % (Config.vibratoTypes[instrument.vibratoType].period / (Config.ticksPerPart * samplesPerTick / this.samplesPerSecond)));
                     instrumentState.arpTime = (instrumentState.arpTime % (2520 * Config.ticksPerArpeggio)); // 2520 = LCM of 4, 5, 6, 7, 8, 9 (arp sizes)
                     for (let envelopeIndex: number = 0; envelopeIndex < instrument.envelopeCount; envelopeIndex++) {
-                        instrumentState.envelopeTime[envelopeIndex] = (instrumentState.envelopeTime[envelopeIndex] % (Config.partsPerBeat * Config.ticksPerPart * this.song.beatsPerBar));
+                        if (Config.newEnvelopes[instrument.envelopes[envelopeIndex].envelope].type == EnvelopeType.sequence) {
+                            instrumentState.envelopeTime[envelopeIndex] %= Config.partsPerBeat * Config.ticksPerPart * this.song.beatsPerBar * Config.envelopeSequenceLengthMax;
+                        } else {
+                            instrumentState.envelopeTime[envelopeIndex] %= Config.partsPerBeat * Config.ticksPerPart * this.song.beatsPerBar;
+                        }
                     }
                 }
             }
@@ -12271,6 +12554,7 @@ export class Synth {
 
         if ((tone.atNoteStart && !transition.isSeamless && !tone.forceContinueAtStart) || tone.freshlyAllocated) {
             tone.reset();
+            instrumentState.envelopeComputer.reset();
 						 // advloop addition
                          if (instrument.type == InstrumentType.chip && instrument.isUsingAdvancedLoopControls) {
                 const chipWaveLength = Config.rawRawChipWaves[instrument.chipWave].samples.length - 1;
@@ -12431,7 +12715,7 @@ export class Synth {
             }
             envelopeSpeeds[envelopeIndex] = useEnvelopeSpeed;
         }
-        envelopeComputer.computeEnvelopes(instrument, currentPart, instrumentState.envelopeTime, Config.ticksPerPart * partTimeStart, samplesPerTick / this.samplesPerSecond, tone, envelopeSpeeds, instrumentState, this);
+        envelopeComputer.computeEnvelopes(instrument, currentPart, instrumentState.envelopeTime, Config.ticksPerPart * partTimeStart, samplesPerTick / this.samplesPerSecond, tone, envelopeSpeeds, instrumentState, this, channelIndex, tone.instrumentIndex, true);
         const envelopeStarts: number[] = tone.envelopeComputer.envelopeStarts;
         const envelopeEnds: number[] = tone.envelopeComputer.envelopeEnds;
         instrument.noteFilter = tmpNoteFilter;
@@ -15325,6 +15609,16 @@ export class Synth {
             if (setting == Config.modulators.dictionary["reset arp"].index && synth.tick == 0 && tone.noteStartPart == synth.beat * Config.partsPerBeat + synth.part) {
                 synth.channels[instrument.modChannels[mod]].instruments[usedInstruments[instrumentIndex]].arpTime = 0;
             }
+            // Reset envelope, but only at the start of the note
+            else if (setting == Config.modulators.dictionary["reset envelope"].index && synth.tick == 0 && tone.noteStartPart == synth.beat * Config.partsPerBeat + synth.part) {
+                let envelopeTarget = instrument.modEnvelopeNumbers[mod];
+                const tgtInstrumentState: InstrumentState = synth.channels[instrument.modChannels[mod]].instruments[usedInstruments[instrumentIndex]];
+                const tgtInstrument: Instrument = synth.song.channels[instrument.modChannels[mod]].instruments[usedInstruments[instrumentIndex]];
+
+                if (tgtInstrument.envelopeCount > envelopeTarget) {
+                    tgtInstrumentState.envelopeTime[envelopeTarget] = 0;
+                }
+            }
             // Denote next bar skip
             else if (setting == Config.modulators.dictionary["next bar"].index) {
                 synth.wantToSkip = true;
@@ -15472,23 +15766,48 @@ export class Synth {
                         }
                     }
                 }
-            } else if (setting == Config.modulators.dictionary["individual envelope speed"].index) {
+            } 
+            if (!Config.modulators[setting].forSong) {
                 const tgtInstrument = synth.song.channels[instrument.modChannels[mod]].instruments[usedInstruments[instrumentIndex]];
                 let envelopeTarget = instrument.modEnvelopeNumbers[mod];
-
-                let speed: number = tone.expression + tone.expressionDelta;
-                if (Number.isInteger(speed)) {
-                    tgtInstrument.envelopes[envelopeTarget].tempEnvelopeSpeed = Config.perEnvelopeSpeedIndices[speed];
-                } else {
-                    //linear interpolation
-                    speed = (1 - (speed % 1)) * Config.perEnvelopeSpeedIndices[Math.floor(speed)] + (speed % 1) * Config.perEnvelopeSpeedIndices[Math.ceil(speed)];
-                    tgtInstrument.envelopes[envelopeTarget].tempEnvelopeSpeed = speed;
+                if (setting == Config.modulators.dictionary["individual envelope speed"].index) {
+                    let speed: number = tone.expression + tone.expressionDelta;
+                    if (tgtInstrument.envelopeCount > envelopeTarget) {
+                        if (Number.isInteger(speed)) {
+                            tgtInstrument.envelopes[envelopeTarget].tempEnvelopeSpeed = Config.perEnvelopeSpeedIndices[speed];
+                        } else {
+                            //linear interpolation
+                            speed = (1 - (speed % 1)) * Config.perEnvelopeSpeedIndices[Math.floor(speed)] + (speed % 1) * Config.perEnvelopeSpeedIndices[Math.ceil(speed)];
+                            tgtInstrument.envelopes[envelopeTarget].tempEnvelopeSpeed = speed;
+                        }
+                    }
+                } else if (setting == Config.modulators.dictionary["individual envelope lower bound"].index) {
+                    let bound: number = tone.expression + tone.expressionDelta;
+                    if (tgtInstrument.envelopeCount > envelopeTarget) {
+                        tgtInstrument.envelopes[envelopeTarget].tempEnvelopeLowerBound = bound / 10;
+                    }
+                } else if (setting == Config.modulators.dictionary["individual envelope upper bound"].index) {
+                    let bound: number = tone.expression + tone.expressionDelta;
+                    if (tgtInstrument.envelopeCount > envelopeTarget) {
+                        tgtInstrument.envelopes[envelopeTarget].tempEnvelopeUpperBound = bound / 10;
+                    }
+                } else if (setting == Config.modulators.dictionary["pitch envelope start"].index) {
+                    let start: number = tone.expression + tone.expressionDelta;
+                    if (tgtInstrument.envelopeCount > envelopeTarget) {
+                        tgtInstrument.envelopes[envelopeTarget].tempPitchStart = start;
+                    }
+                } else if (setting == Config.modulators.dictionary["pitch envelope end"].index) {
+                    let end: number = tone.expression + tone.expressionDelta;
+                    if (tgtInstrument.envelopeCount > envelopeTarget) {
+                        tgtInstrument.envelopes[envelopeTarget].tempPitchEnd = end;
+                    }
                 }
             }
         }
     }
 
-    private static findRandomZeroCrossing(wave: Float32Array, waveLength: number): number {
+
+    public static findRandomZeroCrossing(wave: Float32Array, waveLength: number): number {
         let phase: number = Math.random() * waveLength;
         const phaseMask: number = waveLength - 1;
 

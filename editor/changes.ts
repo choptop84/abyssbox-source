@@ -1,8 +1,8 @@
 // Copyright (c) 2012-2022 John Nesky and contributing authors, distributed under the MIT license, see accompanying the LICENSE.md file.
 
 import { Algorithm, Dictionary, FilterType, SustainType, InstrumentType, EffectType, AutomationTarget, Config, effectsIncludeDistortion } from "../synth/SynthConfig";
-import { NotePin, Note, makeNotePin, Pattern, FilterSettings, FilterControlPoint, SpectrumWave, HarmonicsWave, Instrument, Channel, Song, Synth, clamp } from "../synth/synth";
-import { BaseWaveTypes, RandomEnvelopeTypes } from "../synth/SynthConfig"; // trust me this is easier
+import { NotePin, Note, makeNotePin, Pattern, FilterSettings, FilterControlPoint, SpectrumWave, HarmonicsWave, Instrument, Channel, Song, Synth, clamp, SequenceSettings } from "../synth/synth";
+import { BaseWaveTypes, RandomEnvelopeTypes} from "../synth/SynthConfig"; // trust me this is easier
 import { Preset, PresetCategory, EditorConfig } from "./EditorConfig";
 import { Change, ChangeGroup, ChangeSequence, UndoableChange } from "./Change";
 import { SongDocument } from "./SongDocument";
@@ -695,7 +695,7 @@ export class ChangePreset extends Change {
                     const tempPan: number = instrument.pan;
                     const tempPanDelay = instrument.panDelay;
                     //const usesPanning: boolean = effectsIncludePanning(instrument.effects);
-                    instrument.fromJsonObject(preset.settings, doc.song.getChannelIsNoise(doc.channel), doc.song.getChannelIsMod(doc.channel), doc.song.rhythm == 0 || doc.song.rhythm == 2, doc.song.rhythm >= 2);
+                    instrument.fromJsonObject(preset.settings, doc.song.getChannelIsNoise(doc.channel), doc.song.getChannelIsMod(doc.channel), doc.song.rhythm == 0 || doc.song.rhythm == 2, doc.song.rhythm >= 2, doc.song.sequences);
                     instrument.volume = tempVolume;
                     instrument.pan = tempPan;
                     instrument.panDelay = tempPanDelay;
@@ -1848,7 +1848,7 @@ export class ChangeChannelCount extends Change {
                             if (!isMod) {
                                 const presetValue: number = pickRandomPresetValue(isNoise);
                                 const preset: Preset = EditorConfig.valueToPreset(presetValue)!;
-                                instrument.fromJsonObject(preset.settings, isNoise, isMod, doc.song.rhythm == 0 || doc.song.rhythm == 2, doc.song.rhythm >= 2);
+                                instrument.fromJsonObject(preset.settings, isNoise, isMod, doc.song.rhythm == 0 || doc.song.rhythm == 2, doc.song.rhythm >= 2, doc.song.sequences);
                                 instrument.preset = presetValue;
                                 instrument.effects |= 1 << EffectType.panning;
                             } else {
@@ -2311,21 +2311,6 @@ export class ChangeInvertWave extends Change {
     }
 }
 
-export class ChangeDiscreteEnvelope extends Change {
-    constructor(doc: SongDocument, newValue: boolean) {
-        super();
-        const instrument: Instrument = doc.song.channels[doc.channel].instruments[doc.getCurrentInstrument()];
-        const oldValue = instrument.discreteEnvelope;
-
-        doc.notifier.changed();
-        if (oldValue != newValue) {
-            instrument.discreteEnvelope = newValue;
-            instrument.preset = instrument.type;
-            this._didSomething();
-        }
-    }
-}
-
 export class ChangeSpectrum extends Change {
     constructor(doc: SongDocument, instrument: Instrument, spectrumWave: SpectrumWave) {
         super();
@@ -2372,6 +2357,20 @@ class ChangeInstrumentSlider extends Change {
             this._instrument.preset = this._instrument.type;
             this._doc.notifier.changed();
         }
+    }
+}
+
+//for envelope mod recording
+class IndexableChange extends ChangeInstrumentSlider {
+    constructor(index: number, _doc: SongDocument) {
+        super(_doc);
+        this.index = index;
+    }
+
+    private index: number = 0;
+
+    public getIndex(): number {
+        return this.index;
     }
 }
 
@@ -2539,6 +2538,109 @@ export class ChangeBitcrusherQuantization extends ChangeInstrumentSlider {
         this._instrument.bitcrusherQuantization = newValue;
         doc.notifier.changed();
         if (oldValue != newValue) this._didSomething();
+    }
+}
+
+export class ChangeAddNewSequence extends Change {
+    constructor(doc: SongDocument, sequenceIndex: number) {
+        super();
+        const oldLength: number = doc.song.sequences.length;
+        while (doc.song.sequences.length <= sequenceIndex) {
+            doc.song.sequences.push(new SequenceSettings());
+        }
+        if (oldLength < sequenceIndex) {
+            this._didSomething();
+        }
+        doc.notifier.changed();
+    }
+}
+
+export class ChangeRemoveSequence extends Change {
+    constructor(doc: SongDocument, sequenceIndex: number) {
+        super();
+        const oldLength: number = doc.song.sequences.length;
+        if (oldLength == 1 || sequenceIndex >= oldLength) return;
+        doc.song.sequences.splice(sequenceIndex, 1);
+        this._didSomething();
+        doc.notifier.changed();
+    }
+}
+
+export class ChangeSequenceLength extends Change {
+    constructor(doc: SongDocument, sequenceIndex: number, value: number) {
+        super();
+        value = clamp(1, Config.envelopeSequenceLengthMax + 1, value);
+        const oldValue = doc.song.sequences[sequenceIndex].length;
+        if (oldValue != value) {
+            doc.song.sequences[sequenceIndex].length = value;
+            if (value > doc.song.sequences[sequenceIndex].values.length && value > oldValue) {
+                doc.song.sequences[sequenceIndex].values = doc.song.sequences[sequenceIndex].values.concat(Array(value - oldValue).fill(doc.song.sequences[sequenceIndex].values[oldValue - 1]));
+            }
+            this._didSomething();
+        }
+        doc.notifier.changed();
+    }
+}
+
+export class ChangeSequenceHeight extends Change {
+    constructor(doc: SongDocument, sequenceIndex: number, value: number) {
+        super();
+        value = clamp(1, Config.envelopeSequenceHeightMax + 1, value);
+        const oldValue = doc.song.sequences[sequenceIndex].height;
+        if (oldValue != value) {
+            doc.song.sequences[sequenceIndex].height = value;
+            if (value < oldValue) {
+                doc.song.sequences[sequenceIndex].values.forEach((v: number, i: number) => {
+                    doc.song.sequences[sequenceIndex].values[i] = Math.min(value, v);
+                });
+            }
+            this._didSomething();
+        }
+        doc.notifier.changed();
+    }
+}
+
+export class ChangeSequenceValues extends Change {
+    constructor(doc: SongDocument, sequenceIndex: number, values: number[], ignoreCheck?: boolean) {
+        super();
+        const oldValues = doc.song.sequences[sequenceIndex].values;
+        let sameCheck = true;
+        for (var i = 0; i < values.length; i++) {
+            if (oldValues[i] != values[i]) {
+                sameCheck = false; break;
+            }
+        }
+        if (!sameCheck || ignoreCheck) {
+            doc.song.sequences[sequenceIndex].values = values.slice();
+            this._didSomething();
+        }
+    }
+}
+
+export class ChangeSequenceBooleans extends Change {
+    constructor(doc: SongDocument, sequenceIndex: number, interpolates: boolean, loops: boolean) {
+        super();
+        const oldInterpolated: boolean = doc.song.sequences[sequenceIndex].interpolated;
+        const oldLooped: boolean = doc.song.sequences[sequenceIndex].looped;
+        if (oldInterpolated != interpolates || oldLooped != loops) {
+            doc.song.sequences[sequenceIndex].interpolated = interpolates;
+            doc.song.sequences[sequenceIndex].looped = loops;
+            this._didSomething();
+        }
+        doc.notifier.changed();
+    }
+}
+
+export class ChangeUpdateSequence extends ChangeGroup {
+    constructor(doc: SongDocument, sequenceIndex: number, sequence: SequenceSettings) {
+        super();
+        this.append(new ChangeSequenceHeight(doc, sequenceIndex, sequence.height));
+        this.append(new ChangeSequenceLength(doc, sequenceIndex, sequence.length));
+        this.append(new ChangeSequenceValues(doc, sequenceIndex, sequence.values, true));
+        this.append(new ChangeSequenceBooleans(doc, sequenceIndex, sequence.interpolated, sequence.looped));
+
+        this._didSomething();
+        doc.notifier.changed();
     }
 }
 
@@ -3208,7 +3310,7 @@ export class ChangeAddChannelInstrument extends Change {
         const presetValue: number = pickRandomPresetValue(isNoise);
         const preset: Preset = EditorConfig.valueToPreset(presetValue)!;
         const instrument: Instrument = new Instrument(isNoise, isMod);
-        instrument.fromJsonObject(preset.settings, isNoise, isMod, false, false, 1);
+        instrument.fromJsonObject(preset.settings, isNoise, isMod, false, false, doc.song.sequences, 1);
         instrument.preset = presetValue;
         instrument.effects |= 1 << EffectType.panning;
         instrument.volume = 0;
@@ -3472,7 +3574,7 @@ export class ChangePaste extends ChangeGroup {
 export class ChangePasteInstrument extends ChangeGroup {
     constructor(doc: SongDocument, instrument: Instrument, instrumentCopy: any) {
         super();
-        instrument.fromJsonObject(instrumentCopy, instrumentCopy["isDrum"], instrumentCopy["isMod"], false, false);
+        instrument.fromJsonObject(instrumentCopy, instrumentCopy["isDrum"], instrumentCopy["isMod"], false, false, doc.song.sequences);
         doc.notifier.changed();
         this._didSomething();
     }
@@ -3482,7 +3584,7 @@ export class ChangeAppendInstrument extends ChangeGroup {
     constructor(doc: SongDocument, channel: Channel, instrument: any) {
         super();
         let newInstrument: Instrument = new Instrument(instrument["isDrum"], instrument["isMod"])
-        newInstrument.fromJsonObject(instrument, instrument["isDrum"], instrument["isMod"], false, false);
+        newInstrument.fromJsonObject(instrument, instrument["isDrum"], instrument["isMod"], false, false, doc.song.sequences);
         channel.instruments.push(newInstrument);
         this._didSomething();
         doc.notifier.changed();
@@ -4167,7 +4269,7 @@ export function setDefaultInstruments(song: Song): void {
             const isMod: boolean = song.getChannelIsMod(channelIndex);
             const presetValue: number = (channelIndex == song.pitchChannelCount) ? EditorConfig.nameToPresetValue(Math.random() > 0.5 ? "chip noise" : "standard drumset")! : pickRandomPresetValue(isNoise);
             const preset: Preset = EditorConfig.valueToPreset(presetValue)!;
-            instrument.fromJsonObject(preset.settings, isNoise, isMod, song.rhythm == 0 || song.rhythm == 2, song.rhythm >= 2, 1);
+            instrument.fromJsonObject(preset.settings, isNoise, isMod, song.rhythm == 0 || song.rhythm == 2, song.rhythm >= 2, song.sequences, 1);
             instrument.preset = presetValue;
             instrument.effects |= 1 << EffectType.panning;
         }
@@ -5394,19 +5496,24 @@ export class ChangeSetEnvelopeType extends Change {
         if (oldValue != newValue) {
             instrument.envelopes[envelopeIndex].envelope = newValue;
             instrument.preset = instrument.type;
+            if (oldValue == Config.newEnvelopes.dictionary["none"].index) {
+                instrument.envelopes[envelopeIndex].perEnvelopeSpeed = Config.newEnvelopes[newValue].speed;
+            }
             doc.notifier.changed();
             this._didSomething();
         }
     }
 }
 
-export class ChangeEnvelopePitchStart extends Change {
-    constructor(doc: SongDocument, startNote: number, index: number) {
-        super();
+export class ChangeEnvelopePitchStart extends IndexableChange {
+    get oldValue(): number {
+        return this._oldNote;
+    }
+    constructor(doc: SongDocument, private _oldNote: number, startNote: number, index: number) {
+        super(index, doc);
         const instrument: Instrument = doc.song.channels[doc.channel].instruments[doc.getCurrentInstrument()];
-        const oldStartNote: number = instrument.envelopes[index].pitchEnvelopeStart;
-        if (oldStartNote != startNote) {
-            instrument.envelopes[index].pitchEnvelopeStart = startNote;
+        instrument.envelopes[index].pitchEnvelopeStart = startNote;
+        if (this._oldNote != startNote){// && startNote <= instrument.envelopes[index].pitchEnvelopeEnd) {
             instrument.preset = instrument.type;
             doc.notifier.changed();
             this._didSomething();
@@ -5414,13 +5521,15 @@ export class ChangeEnvelopePitchStart extends Change {
     }
 }
 
-export class ChangeEnvelopePitchEnd extends Change {
-    constructor(doc: SongDocument, endNote: number, index: number) {
-        super();
+export class ChangeEnvelopePitchEnd extends IndexableChange {
+    get oldValue(): number {
+        return this._oldNote;
+    }
+    constructor(doc: SongDocument, private _oldNote: number, endNote: number, index: number) {
+        super(index, doc);
         const instrument: Instrument = doc.song.channels[doc.channel].instruments[doc.getCurrentInstrument()];
-        const oldEndNote: number = instrument.envelopes[index].pitchEnvelopeEnd;
-        if (oldEndNote != endNote) {
-            instrument.envelopes[index].pitchEnvelopeEnd = endNote;
+        instrument.envelopes[index].pitchEnvelopeEnd = endNote;
+        if (this._oldNote != endNote){// && endNote >= instrument.envelopes[index].pitchEnvelopeStart) {
             instrument.preset = instrument.type;
             doc.notifier.changed();
             this._didSomething();
@@ -5433,8 +5542,8 @@ export class ChangeEnvelopeInverse extends Change {
         super();
         const instrument: Instrument = doc.song.channels[doc.channel].instruments[doc.getCurrentInstrument()];
         const oldValue: boolean = instrument.envelopes[index].inverse;
+        instrument.envelopes[index].inverse = value;
         if (oldValue != value) {
-            instrument.envelopes[index].inverse = value;
             instrument.preset = instrument.type;
             doc.notifier.changed();
             this._didSomething();
@@ -5442,47 +5551,56 @@ export class ChangeEnvelopeInverse extends Change {
     }
 }
 
-export class ChangePerEnvelopeSpeed extends Change {
-    constructor(doc: SongDocument, speed: number, index: number) {
+export class ChangeDiscreteEnvelope extends Change {
+    constructor(doc: SongDocument, newValue: boolean, index: number) {
         super();
         const instrument: Instrument = doc.song.channels[doc.channel].instruments[doc.getCurrentInstrument()];
-        const oldSpeed: number = instrument.envelopes[index].perEnvelopeSpeed;
-        if (oldSpeed != speed) {
-            instrument.envelopes[index].perEnvelopeSpeed = speed;
+        const oldValue = instrument.envelopes[index].discrete;
+
+        doc.notifier.changed();
+        if (oldValue != newValue) {
+            instrument.envelopes[index].discrete = newValue;
             instrument.preset = instrument.type;
-            doc.notifier.changed();
             this._didSomething();
         }
     }
 }
 
-export class ChangeEnvelopeLowerBound extends Change {
-    constructor(doc: SongDocument, bound: number, index: number) {
-        super();
-        const instrument: Instrument = doc.song.channels[doc.channel].instruments[doc.getCurrentInstrument()];
-        const oldBound: number = instrument.envelopes[index].perEnvelopeLowerBound;
-        if (oldBound != bound) {
-            bound = bound > Config.perEnvelopeBoundMax ? Config.perEnvelopeBoundMax : bound < Config.perEnvelopeBoundMin ? Config.perEnvelopeBoundMin : Math.round(bound * 10) != bound * 10 ? Config.perEnvelopeBoundMin : bound;
-            instrument.envelopes[index].perEnvelopeLowerBound = bound;
-            instrument.preset = instrument.type;
-            doc.notifier.changed();
-            this._didSomething();
-        }
+export class ChangePerEnvelopeSpeed extends IndexableChange {
+    constructor(doc: SongDocument, oldSpeed: number, speed: number, index: number) {
+        super(index, doc);
+        this._instrument.envelopes[index].perEnvelopeSpeed = speed;
+        doc.synth.unsetMod(Config.modulators.dictionary["individual envelope speed"].index, doc.channel, doc.getCurrentInstrument());
+        doc.notifier.changed();
+        if (oldSpeed != speed) this._didSomething();
     }
 }
 
-export class ChangeEnvelopeUpperBound extends Change {
-    constructor(doc: SongDocument, bound: number, index: number) {
-        super();
-        const instrument: Instrument = doc.song.channels[doc.channel].instruments[doc.getCurrentInstrument()];
-        const oldBound: number = instrument.envelopes[index].perEnvelopeUpperBound;
-        if (oldBound != bound) {
-            bound = bound > Config.perEnvelopeBoundMax ? Config.perEnvelopeBoundMax : bound < Config.perEnvelopeBoundMin ? Config.perEnvelopeBoundMin : Math.round(bound * 10) != bound * 10 ? Config.perEnvelopeBoundMin : bound;
-            instrument.envelopes[index].perEnvelopeUpperBound = bound;
-            instrument.preset = instrument.type;
-            doc.notifier.changed();
-            this._didSomething();
-        }
+export class ChangeEnvelopeLowerBound extends IndexableChange {
+    get oldValue(): number {
+        return this._oldBound;
+    }
+    constructor(doc: SongDocument, private _oldBound: number, bound: number, index: number) {
+        super(index, doc);
+        bound = bound > Config.perEnvelopeBoundMax ? Config.perEnvelopeBoundMax : bound < Config.perEnvelopeBoundMin ? Config.perEnvelopeBoundMin : Math.round(bound * 10) != bound * 10 ? Config.perEnvelopeBoundMin : bound;
+        this._instrument.envelopes[index].perEnvelopeLowerBound = bound;
+        doc.synth.unsetMod(Config.modulators.dictionary["individual envelope lower bound"].index, doc.channel, doc.getCurrentInstrument());
+        doc.notifier.changed();
+        if (this._oldBound != bound) this._didSomething();
+    }
+}
+
+export class ChangeEnvelopeUpperBound extends IndexableChange {
+    get oldValue(): number {
+        return this._oldBound;
+    }
+    constructor(doc: SongDocument, private _oldBound: number, bound: number, index: number) {
+        super(index, doc);
+        bound = bound > Config.perEnvelopeBoundMax ? Config.perEnvelopeBoundMax : bound < Config.perEnvelopeBoundMin ? Config.perEnvelopeBoundMin : Math.round(bound * 10) != bound * 10 ? Config.perEnvelopeBoundMin : bound;
+        this._instrument.envelopes[index].perEnvelopeUpperBound = bound;
+        doc.synth.unsetMod(Config.modulators.dictionary["individual envelope upper bound"].index, doc.channel, doc.getCurrentInstrument());
+        doc.notifier.changed();
+        if (this._oldBound != bound) this._didSomething();
     }
 }
 
@@ -5491,9 +5609,10 @@ export class ChangeRandomEnvelopeSteps extends Change {
         super();
         const instrument: Instrument = doc.song.channels[doc.channel].instruments[doc.getCurrentInstrument()];
         const oldSteps: number = instrument.envelopes[index].steps;
+        steps = steps > Config.randomEnvelopeStepsMax ? Config.randomEnvelopeStepsMax : steps < 1 ? 2 : Math.floor(steps);
+        instrument.envelopes[index].steps = steps;
         if (oldSteps != steps) {
-            steps = steps > Config.randomEnvelopeStepsMax ? Config.randomEnvelopeStepsMax : steps < 1 ? 2 : Math.floor(steps);
-            instrument.envelopes[index].steps = steps;
+
             instrument.preset = instrument.type;
             doc.notifier.changed();
             this._didSomething();
@@ -5506,9 +5625,10 @@ export class ChangeRandomEnvelopeSeed extends Change {
         super();
         const instrument: Instrument = doc.song.channels[doc.channel].instruments[doc.getCurrentInstrument()];
         const oldSeed: number = instrument.envelopes[index].seed;
+        seed = seed > Config.randomEnvelopeSeedMax ? Config.randomEnvelopeSeedMax : seed < 1 ? 2 : Math.floor(seed);
+        instrument.envelopes[index].seed = seed;
         if (oldSeed != seed) {
-            seed = seed > Config.randomEnvelopeSeedMax ? Config.randomEnvelopeSeedMax : seed < 1 ? 2 : Math.floor(seed);
-            instrument.envelopes[index].seed = seed;
+
             //changing the seed does not change the preset
             doc.notifier.changed();
             this._didSomething();
