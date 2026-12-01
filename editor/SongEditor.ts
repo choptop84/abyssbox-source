@@ -2293,6 +2293,7 @@ export class SongEditor {
                 target = this.envelopeEditor.extraSettingsDropdowns[submenu];
                 this.envelopeEditor.openExtraSettingsDropdowns[submenu] = this.envelopeEditor.openExtraSettingsDropdowns[submenu] ? false : true;
                 group = this.envelopeEditor.extraSettingsDropdownGroups[submenu];
+                break;
             case DropdownID.Reverb:
                 target = this._reverbDropdown;
                 this._openReverbDropdown = this._openReverbDropdown ? false : true;
@@ -3090,7 +3091,7 @@ export class SongEditor {
         this._mobilePatternButton.style.display = "";
         this._mobileTrackButton.style.display = "";
         this._mobileSettingsButton.style.display = "";
-        this._mobileMenu.style.display = "";
+        this.mobileMenu.style.display = "";
         this._instOptionsDiv.style.display = "";
     
         //beepboxEditorContainer.style.minHeight = "60vh"; 
