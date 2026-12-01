@@ -12,9 +12,10 @@ import {CustomThemeBases} from "./CustomThemeBases"
 const {button, div, h2, option, select, optgroup} = HTML;
 
 export class ThemeElement {
-// theme option format:
-//		option({value:"the theme name from ColorConfig.ts"}, "Whatever you want it to be called"),
-		public readonly _themeSelect: HTMLSelectElement = select({ style: "width: 100%;", id:"themeSelect" },
+
+	public _customThemeOption: HTMLOptionElement = option({ id: "custom", value: "custom" }, "Custom");
+
+	public readonly _themeOptions: HTMLDivElement = div({},
 		optgroup({ label: "AbyssBox Themes" },
 			option({ value: "AbyssBox Classic"}, "AbyssBox Classic"),
 			option({ value: "AbyssBox Competitive"}, "AbyssBox Competitive"),
@@ -148,16 +149,20 @@ export class ThemeElement {
 			option({ value: "lemmbox dark"}, "LemmBox Dark"),
 		),
 		optgroup({ label: "Miscellaneous Themes" },
-		option({ value: "azur lane" }, "Azur Lane"),
-		option({ value: "AWeebyssBox"}, "AWeebyssBox"),
-		option({ value: "Deuteranopia"}, "Deuteranopia"),
-		option({ value: "Protanopia"}, "Protanopia"),
-		option({ value: "Tritanopia"}, "Tritanopia"),
-		option({ value: "2012 Video Tutorial"}, "2012 Video Tutorial"),
-		option({ value: "I am on fire"}, "I am on fire"),
-		option({ value: "custom" }, "Custom")
+			option({ value: "azur lane" }, "Azur Lane"),
+			option({ value: "AWeebyssBox"}, "AWeebyssBox"),
+			option({ value: "Deuteranopia"}, "Deuteranopia"),
+			option({ value: "Protanopia"}, "Protanopia"),
+			option({ value: "Tritanopia"}, "Tritanopia"),
+			option({ value: "2012 Video Tutorial"}, "2012 Video Tutorial"),
+			option({ value: "I am on fire"}, "I am on fire"),
+			this._customThemeOption
 		),
-);
+	);
+
+		public readonly _themeSelect: HTMLSelectElement = select({ style: "width: 100%;", id:"themeSelect" },
+			this._themeOptions,
+		);
 
 	public readonly lastTheme: string | null = window.localStorage.getItem("colorTheme")
 
@@ -228,6 +233,7 @@ export class ThemePrompt implements Prompt {
 	private _saveChanges = (): void => {
 		this._doc.prompt = null;
 		this._doc.prefs.colorTheme = this.themeData._themeSelect.value;
+		this._doc.prefs.save();
 		this._doc.undo();
 	}
 
@@ -241,6 +247,7 @@ export class ThemePrompt implements Prompt {
 			}
 			this._doc.undo();
 	}
+
 	public cleanUp = (): void => {
 		this._okayButton.removeEventListener("click", this._close);
 		this._cancelButton.removeEventListener("click", this._close);
