@@ -147,7 +147,7 @@ function removeRedundantPins(pins: NotePin[]): void {
     }
 }
 
-function projectNoteIntoBar(oldNote: Note, timeOffset: number, noteStartPart: number, noteEndPart: number, newNotes: Note[]): void {
+function projectNoteIntoBar(doc: SongDocument, oldNote: Note, timeOffset: number, noteStartPart: number, noteEndPart: number, newNotes: Note[]): void {
     // Create a new note, and interpret the pitch bend and size events
     // to determine where we need to insert pins to control interval and volume.
     const newNote: Note = new Note(-1, noteStartPart, noteEndPart, Config.noteSizeMax, false);
@@ -197,7 +197,7 @@ function projectNoteIntoBar(oldNote: Note, timeOffset: number, noteStartPart: nu
 
     let joinedWithPrevNote: boolean = false;
     if (newNote.start == 0) {
-        newNote.continuesLastPattern = (timeOffset < 0 || oldNote.continuesLastPattern);
+        newNote.continuesLastPattern = !doc.song.getChannelIsMod(doc.channel) && (timeOffset < 0 || oldNote.continuesLastPattern);
     } else {
         newNote.continuesLastPattern = false;
         if (newNotes.length > 0 && oldNote.continuesLastPattern) {
@@ -467,7 +467,7 @@ export class ChangeMoveAndOverflowNotes extends ChangeGroup {
                                 // This is a consideration to allow arbitrary note sequencing, e.g. for mod channels (so the pattern being used can jump around)
                                 pattern = newChannel.patterns[newChannel.bars[bar] - 1];
 
-                                projectNoteIntoBar(oldNote, absoluteNoteStart - barStartPart - noteStartPart, noteStartPart, noteEndPart, pattern.notes);
+                                projectNoteIntoBar(doc, oldNote, absoluteNoteStart - barStartPart - noteStartPart, noteStartPart, noteEndPart, pattern.notes);
                             }
                         }
                     }
@@ -2690,6 +2690,41 @@ export class ChangeNoteFilterSimplePeak extends ChangeInstrumentSlider {
     }
 }
 
+export class ChangeSongFilterAddPoint extends UndoableChange {
+    private _doc: SongDocument;
+    private _filterSettings: FilterSettings;
+    private _point: FilterControlPoint;
+    private _index: number;
+    constructor(doc: SongDocument, filterSettings: FilterSettings, point: FilterControlPoint, index: number, deletion: boolean = false) {
+        super(deletion);
+        this._doc = doc;
+        this._filterSettings = filterSettings;
+        this._point = point;
+        this._index = index;
+
+        this._didSomething();
+        this.redo();
+    }
+
+    protected _doForwards(): void {
+        this._filterSettings.controlPoints.splice(this._index, 0, this._point);
+        this._filterSettings.controlPointCount++;
+        this._filterSettings.controlPoints.length = this._filterSettings.controlPointCount;
+        this._doc.song.tmpEqFilterStart = this._doc.song.eqFilter;
+        this._doc.song.tmpEqFilterEnd = null;
+        this._doc.notifier.changed();
+    }
+
+    protected _doBackwards(): void {
+        this._filterSettings.controlPoints.splice(this._index, 1);
+        this._filterSettings.controlPointCount--;
+        this._filterSettings.controlPoints.length = this._filterSettings.controlPointCount;
+        this._doc.song.tmpEqFilterStart = this._doc.song.eqFilter;
+        this._doc.song.tmpEqFilterEnd = null;
+        this._doc.notifier.changed();
+    }
+}
+
 export class ChangeFilterAddPoint extends UndoableChange {
     private _doc: SongDocument;
     private _instrument: Instrument;
@@ -2791,6 +2826,50 @@ export class FilterMoveData {
     }
 }
 
+export class ChangeSongFilterMovePoint extends UndoableChange {
+    private _doc: SongDocument;
+    private _point: FilterControlPoint;
+    private _oldFreq: number;
+    private _newFreq: number;
+    private _oldGain: number;
+    private _newGain: number;
+    public pointIndex: number;
+    public pointType: FilterType;
+    constructor(doc: SongDocument, point: FilterControlPoint, oldFreq: number, newFreq: number, oldGain: number, newGain: number, pointIndex: number) {
+        super(false);
+        this._doc = doc;
+        this._point = point;
+        this._oldFreq = oldFreq;
+        this._newFreq = newFreq;
+        this._oldGain = oldGain;
+        this._newGain = newGain;
+        this.pointIndex = pointIndex;
+        this.pointType = point.type;
+        this._didSomething();
+        this.redo();
+    }
+
+    public getMoveData(beforeChange: boolean): FilterMoveData {
+        if (beforeChange) {
+            return new FilterMoveData(this._point, this._oldFreq, this._oldGain);
+        }
+        return new FilterMoveData(this._point, this._newFreq, this._newGain);
+    }
+
+    protected _doForwards(): void {
+        this._point.freq = this._newFreq;
+        this._point.gain = this._newGain;
+        this._doc.notifier.changed();
+    }
+
+    protected _doBackwards(): void {
+        this._point.freq = this._oldFreq;
+        this._point.gain = this._oldGain;
+        this._doc.notifier.changed();
+    }
+}
+
+
 export class ChangeFilterMovePoint extends UndoableChange {
     private _doc: SongDocument;
     private _instrument: Instrument;
@@ -2840,6 +2919,45 @@ export class ChangeFilterMovePoint extends UndoableChange {
         this._point.freq = this._oldFreq;
         this._point.gain = this._oldGain;
         this._instrument.preset = this._instrumentPrevPreset;
+        this._doc.notifier.changed();
+    }
+}
+
+export class ChangeSongFilterSettings extends UndoableChange {
+    private _doc: SongDocument;
+    private _filterSettings: FilterSettings;
+    private _subFilters: (FilterSettings | null)[];
+    private _oldSubFilters: (FilterSettings | null)[];
+    private _oldSettings: FilterSettings;
+    constructor(doc: SongDocument, settings: FilterSettings, oldSettings: FilterSettings, subFilters: (FilterSettings | null)[] | null = null, oldSubFilters: (FilterSettings | null)[] | null = null) {
+        super(false);
+        this._doc = doc;
+        this._oldSettings = oldSettings;
+        this._filterSettings = settings;
+        if (subFilters != null && oldSubFilters != null) {
+            this._subFilters = subFilters;
+            this._oldSubFilters = oldSubFilters;
+        }
+        this._didSomething();
+        this.redo();
+    }
+
+    protected _doForwards(): void {
+        this._doc.song.eqFilter = this._filterSettings;
+        if (this._subFilters != null)
+            this._doc.song.eqSubFilters = this._subFilters;
+        this._doc.song.tmpEqFilterStart = this._doc.song.eqFilter;
+        this._doc.song.tmpEqFilterEnd = null;
+
+        this._doc.notifier.changed();
+    }
+
+    protected _doBackwards(): void {
+        this._doc.song.eqFilter = this._oldSettings;
+        if (this._oldSubFilters != null)
+            this._doc.song.eqSubFilters = this._oldSubFilters;
+        this._doc.song.tmpEqFilterStart = this._doc.song.eqFilter;
+        this._doc.song.tmpEqFilterEnd = null;
         this._doc.notifier.changed();
     }
 }
@@ -3332,7 +3450,7 @@ export class ChangePaste extends ChangeGroup {
                 for (const pin of noteObject["pins"]) {
                     note.pins.push(makeNotePin(pin.interval, pin.time, pin.size));
                 }
-                note.continuesLastPattern = (noteObject["continuesLastPattern"] === true) && (note.start == 0);
+                note.continuesLastPattern = !doc.song.getChannelIsMod(doc.channel) && (noteObject["continuesLastPattern"] === true) && (note.start == 0);
                 pattern.notes.splice(noteInsertionIndex++, 0, note);
                 if (note.end > selectionEnd) {
                     this.append(new ChangeNoteLength(doc, note, note.start, selectionEnd));
@@ -3837,7 +3955,7 @@ export class ChangeMoveNotesSideways extends ChangeGroup {
     constructor(doc: SongDocument, beatsToMove: number, strategy: string) {
         super();
         let partsToMove: number = Math.round((beatsToMove % doc.song.beatsPerBar) * Config.partsPerBeat);
-        if (partsToMove < 0) partsToMove += doc.song.beatsPerBar * Config.partsPerBeat;
+        if (partsToMove < 0) partsToMove += doc.song.partsPerPattern;
         if (partsToMove == 0.0) return;
 
         switch (strategy) {
@@ -3857,7 +3975,7 @@ export class ChangeMoveNotesSideways extends ChangeGroup {
                                 const noteEndPart: number = Math.min(partsPerBar, absoluteNoteEnd - barStartPart);
 
                                 if (noteStartPart < noteEndPart) {
-                                    projectNoteIntoBar(oldNote, absoluteNoteStart - barStartPart - noteStartPart, noteStartPart, noteEndPart, newNotes);
+                                    projectNoteIntoBar(doc, oldNote, absoluteNoteStart - barStartPart - noteStartPart, noteStartPart, noteEndPart, newNotes);
                                 }
                             }
                         }
@@ -3916,7 +4034,7 @@ export class ChangeBeatsPerBar extends ChangeGroup {
                         const sequence: ChangeSequence = new ChangeSequence();
                         for (let i: number = 0; i < doc.song.getChannelCount(); i++) {
                             for (let j: number = 0; j < doc.song.channels[i].patterns.length; j++) {
-                                sequence.append(new ChangeNoteTruncate(doc, doc.song.channels[i].patterns[j], newValue * Config.partsPerBeat, doc.song.beatsPerBar * Config.partsPerBeat, null, true));
+                                sequence.append(new ChangeNoteTruncate(doc, doc.song.channels[i].patterns[j], newValue * Config.partsPerBeat, doc.song.partsPerPattern, null, true));
                             }
                         }
                     }
@@ -4308,6 +4426,26 @@ export class ChangeReverb extends ChangeInstrumentSlider {
     }
 }
 
+export class ChangeReverbWet extends ChangeInstrumentSlider {
+    constructor(doc: SongDocument, oldValue: number, newValue: number) {
+        super(doc);
+        this._instrument.reverbWet = newValue;
+        doc.synth.unsetMod(Config.modulators.dictionary["reverb wet"].index, doc.channel, doc.getCurrentInstrument());
+        doc.notifier.changed();
+        if (oldValue != newValue) this._didSomething();
+    }
+}
+
+export class ChangeReverbDry extends ChangeInstrumentSlider {
+    constructor(doc: SongDocument, oldValue: number, newValue: number) {
+        super(doc);
+        this._instrument.reverbDry = newValue;
+        doc.synth.unsetMod(Config.modulators.dictionary["reverb dry"].index, doc.channel, doc.getCurrentInstrument());
+        doc.notifier.changed();
+        if (oldValue != newValue) this._didSomething();
+    }
+}
+
 export class ChangeRingMod extends ChangeInstrumentSlider {
     constructor(doc: SongDocument, oldValue: number, newValue: number) {
         super(doc);
@@ -4404,7 +4542,8 @@ export class ChangeNoteAdded extends UndoableChange {
 export class ChangeNoteLength extends ChangePins {
     constructor(doc: SongDocument | null, note: Note, truncStart: number, truncEnd: number) {
         super(doc, note);
-        const continuesLastPattern: boolean = ((this._oldStart < 0 || note.continuesLastPattern) && truncStart == 0);
+        const continuesLastPattern: boolean = (doc === null || !doc.song.getChannelIsMod(doc.channel))
+            && ((this._oldStart < 0 || note.continuesLastPattern) && truncStart == 0);
 
         truncStart -= this._oldStart;
         truncEnd -= this._oldStart;
@@ -4730,8 +4869,8 @@ export class ChangeDragSelectedNotes extends ChangeSequence {
 
         const oldStart: number = doc.selection.patternSelectionStart;
         const oldEnd: number = doc.selection.patternSelectionEnd;
-        const newStart: number = Math.max(0, Math.min(doc.song.beatsPerBar * Config.partsPerBeat, oldStart + parts));
-        const newEnd: number = Math.max(0, Math.min(doc.song.beatsPerBar * Config.partsPerBeat, oldEnd + parts));
+        const newStart: number = Math.max(0, Math.min(doc.song.partsPerPattern, oldStart + parts));
+        const newEnd: number = Math.max(0, Math.min(doc.song.partsPerPattern, oldEnd + parts));
         if (newStart == newEnd) {
             // Just erase the current contents of the selection:
             this.append(new ChangeNoteTruncate(doc, pattern, oldStart, oldEnd, null, true));
@@ -4987,13 +5126,13 @@ export class ChangeLoopType extends Change {
 }
 
 export class ChangeChannelName extends Change {
-    constructor(doc: SongDocument, oldValue: string, newValue: string) {
+    constructor(doc: SongDocument, oldValue: string, newValue: string, setChannel: number = doc.muteEditorChannel) {
         super();
         if (newValue.length > 15) {
             newValue = newValue.substring(0, 15);
         }
 
-        doc.song.channels[doc.muteEditorChannel].name = newValue;
+        doc.song.channels[setChannel].name = newValue;
         doc.recalcChannelNames = true;
 
         doc.notifier.changed();

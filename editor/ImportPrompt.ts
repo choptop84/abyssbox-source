@@ -79,6 +79,9 @@ export class ImportPrompt implements Prompt {
 		if (this._doc.prompt == "export" || this._doc.prompt == "quickExport") {
 			this._exportCategoryButton();
 		}
+
+		this.container.addEventListener("keydown", this._whenKeyPressed);
+
 		window.addEventListener("dragover", (event: any) => { event.preventDefault();});
 		window.addEventListener("dragenter", (event: any) => { event.preventDefault();});
 		window.addEventListener("dragleave", (event: any) => { event.preventDefault();});
@@ -132,8 +135,15 @@ export class ImportPrompt implements Prompt {
 			event.preventDefault();
 			this.handleDrop(event);
 		})
+		this.container.removeEventListener("keydown", this._whenKeyPressed);
 	}
-		
+	
+	private _whenKeyPressed = (event: KeyboardEvent): void => {
+        if ((<Element>event.target).tagName != "BUTTON" && event.keyCode == 13 && this._exportPrompt.style.display != "none") { // Enter key
+            this.exportStuff._export();
+        }
+    }
+
 	private _whenFileSelected = (): void => {
 		const file: File = this._fileInput.files![0];
 		if (!file) return;

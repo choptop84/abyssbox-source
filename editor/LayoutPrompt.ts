@@ -7,11 +7,8 @@ import {HTML, SVG} from "imperative-html/dist/esm/elements-strict";
 
 const {button, label, div, form, h2, input} = HTML;
 
-export class LayoutPrompt implements Prompt {
-	private readonly _fileInput: HTMLInputElement = input({type: "file", accept: ".json,application/json,.mid,.midi,audio/midi,audio/x-midi"});
-	private readonly _okayButton: HTMLButtonElement = button({class: "okayButton", style: "width:45%;"}, "Okay");
-	private readonly _cancelButton: HTMLButtonElement = button({class: "cancelButton"});
-	private readonly _form: HTMLFormElement = form({style: "display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;"},
+export class LayoutElement {
+	public readonly _form: HTMLFormElement = form({style: "display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;"},
 			label({class: "layout-option"},
 				input({type: "radio", name: "layout", value: "small"}),
 				SVG(`\
@@ -127,10 +124,18 @@ export class LayoutPrompt implements Prompt {
 				div("Upturn (AB)"),
 			),
 		);
+}
+
+export class LayoutPrompt implements Prompt {
+	private readonly _fileInput: HTMLInputElement = input({type: "file", accept: ".json,application/json,.mid,.midi,audio/midi,audio/x-midi"});
+	private readonly _okayButton: HTMLButtonElement = button({class: "okayButton", style: "width:45%;"}, "Okay");
+	private readonly _cancelButton: HTMLButtonElement = button({class: "cancelButton"});
 	
+	public readonly layoutData:LayoutElement = new LayoutElement();
+
 	public readonly container: HTMLDivElement = div({class: "prompt noSelection", style: "width: 300px;"},
 	div({class:"promptTitle"}, h2({class:"layoutExt",style:"text-align: inherit;"}, ""), h2({class:"layoutTitle"}, "Layout")),
-		this._form,
+		this.layoutData._form,
 		div({style: "display: flex; flex-direction: row-reverse; justify-content: space-between;"},
 			this._okayButton,
 		),
@@ -145,7 +150,7 @@ export class LayoutPrompt implements Prompt {
 		this._cancelButton.addEventListener("click", this._close);
 		this.container.addEventListener("keydown", this._whenKeyPressed);
 		
-		(<any> this._form.elements)["layout"].value = this._doc.prefs.layout;
+		(<any> this.layoutData._form.elements)["layout"].value = this._doc.prefs.layout;
 	}
 	
 	private _close = (): void => { 
@@ -165,7 +170,7 @@ export class LayoutPrompt implements Prompt {
 	}
 	
 	private _confirm = (): void => { 
-		this._doc.prefs.layout = (<any> this._form.elements)["layout"].value;
+		this._doc.prefs.layout = (<any> this.layoutData._form.elements)["layout"].value;
 		this._doc.prefs.save();
 		Layout.setLayout(this._doc.prefs.layout);
 		this._close();

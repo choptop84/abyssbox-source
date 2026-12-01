@@ -17,16 +17,12 @@ export class ColorConfig {
 	public static usesPianoScheme: boolean = false;
 	public static currentSetTheme: string = "AbyssBox 0.8";
     public static readonly themes: { [name: string]: string } = {
-      "AbyssBox Classic": `
+    "AbyssBox Classic": `
 			:root {		
 			--page-margin: #1e0915; 		
 			--editor-background: #1e0915; 		
-			--hover-preview: white; 		
 			--playhead: rgba(255, 255, 255, 0.9); 		
-			--primary-text: white; 		
 			--secondary-text: #ffcedd; 		
-			--inverted-text: black;	 		
-			--text-selection: rgba(119,68,255,0.99); 		
 			--box-selection-fill: #1e0915; 		
 			--loop-accent: #873a51; 		
 			--link-accent: #df88ff; 		
@@ -37,9 +33,7 @@ export class ColorConfig {
 			--fifth-note: #75001e; 	
 			--third-note: #75002c;	
 			--white-piano-key: #cca5c7; 		
-			--black-piano-key: #402f2f;
-			--white-piano-key-text: #131200;		
-			--black-piano-key-text: #fff;		 		
+			--black-piano-key: #402f2f;	
 			--use-color-formula: true; 		
 			--track-editor-bg-pitch: #571c40; 		
 			--track-editor-bg-pitch-dim: #290d0d; 		
@@ -159,8 +153,8 @@ export class ColorConfig {
 		--file-page-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-file.png");
 		--edit-pencil-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-edit.png");
 		--preferences-gear-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-preferences.png");
-		--instrument-copy-symbol: url("./image_assets/icon-copy.png");
-		--instrument-paste-symbol: url("./image_assets/icon-paste.png");
+		--instrument-copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+		--instrument-paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
 		--play-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-play.png");
 		--pause-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-pause.png");
 		--record-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-record.png");
@@ -175,28 +169,26 @@ export class ColorConfig {
 		--export-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-export.png");
 		--export-instrument-symbol: var(--export-symbol);
 		--import-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-import.png");
-		--undo-symbol: url("./image_assets/icon-undo.png");
-		--redo-symbol: url("./image_assets/icon-redo.png");
-		--copy-symbol: url("./image_assets/icon-copy.png");
-		--paste-symbol: url("./image_assets/icon-paste.png");
-		--insert-channel-symbol: url("./image_assets/icon-insertChannel.png");
-		--delete-channel-symbol: url("./image_assets/icon-deleteChannel.png");
-		--select-all-symbol: url("./image_assets/icon-SelectAll.png");
-		--duplicate-symbol: url("./image_assets/icon-duplicate.png");
-		--notes-up-symbol: url("./image_assets/moveNotesUp.png");
-		--notes-down-symbol: url("./image_assets/moveNotesDown.png");
-		--loop-bar-symbol: url("./image_assets/icon-singleBarLoop.png");
-		--fullscreen-symbol: url("./image_assets/icon-fullscreen.png");
-	--loop-within-bar-symbol: url("./image_assets/icon-loop-bar.png");
-	--loop-full-song-symbol: url("./image_assets/icon-loop-song.png");
-	--dont-loop-symbol: url("./image_assets/icon-loop-once.png");
+		--undo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-undo.png");
+		--redo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-redo.png");
+		--copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+		--paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
+		--insert-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-insertChannel.png");
+		--delete-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-deleteChannel.png");
+		--select-all-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-SelectAll.png");
+		--duplicate-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-duplicate.png");
+		--notes-up-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesUp.png");
+		--notes-down-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesDown.png");
+		--loop-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-singleBarLoop.png");
+		--fullscreen-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-fullscreen.png");
+		--loop-within-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-bar.png");
+		--loop-full-song-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-song.png");
+		--dont-loop-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-once.png");
 		}
-		
-			
 
 			/* sets background image */
 			body {
-			background-image: url("./image_assets/stripesbg.gif") !important;
+			background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/stripesbg.gif") !important;
 			background-position: center;
 			background-repeat: repeat;
 
@@ -212,7 +204,7 @@ export class ColorConfig {
 			} */
 
 			#text-content {
-    				border-image-source: url("./image_assets/abyssbox_border.png");
+    				border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_border.png");
     				border-image-slice: 4 fill; 
    				border-image-width: 8px; 
 				border-image-repeat: stretch; 
@@ -225,7 +217,7 @@ export class ColorConfig {
     				image-rendering: optimizeSpeed !important;             /* IE */
 				}
 			#beepboxEditorContainer {
-    				border-image-source: url("./image_assets/abyssbox_border.png");
+    				border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_border.png");
     				border-image-slice: 4 fill; 
    				border-image-width: 8px; 
 				border-image-repeat: stretch;
@@ -257,7 +249,7 @@ export class ColorConfig {
 			button.importInstrumentButton, 
 			.beepboxEditor select, 
 			.beepboxEditor .select2-selection__rendered {
-    				border-image-source: url("./image_assets/abyssbox_border.png") !important;
+    				border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_border.png") !important;
     				border-image-slice: 4 fill !important; 
    				border-image-width: 4px !important; 
 				border-image-repeat: stretch !important;
@@ -269,7 +261,7 @@ export class ColorConfig {
     				image-rendering: pixelated !important;                 /* Future browsers */
     				image-rendering: optimizeSpeed !important;             /* IE */
 
-					cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+					cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 				}
 
 			div.selectRow button:not(.copyButton,.pasteButton,.exportInstrumentButton,.importInstrumentButton) {
@@ -289,94 +281,86 @@ export class ColorConfig {
 			@font-face {
 		   font-family: "AbyssType_small";
 		   src:
- 		   url("./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
+ 		   url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
 			}
-
-			
-
-			
 
 			.beepboxEditor input[type="range"]::-webkit-slider-thumb
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-webkit-slider-runnable-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]:focus::-webkit-slider-runnable-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-ms-thumb
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-ms-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]:focus::-ms-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-moz-range-thumb
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-moz-range-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]:focus::-moz-range-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="text"],
 			.beepboxEditor input[type="number"]
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="checkbox"]
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="checkbox"]:checked
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="checkbox"]:checked:after
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 
 			div.selectRow span {
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 
 			`,
-  "AbyssBox Competitive": `
+    "AbyssBox Competitive": `
 			:root { 		
 			--page-margin: #000000; 		
 			--editor-background: #000000; 		
-			--hover-preview: white; 		
 			--playhead: rgba(255, 255, 255, 0.9); 		
-			--primary-text: white; 		
 			--secondary-text: #ffcedd; 		
-			--inverted-text: black;	 		
-			--text-selection: rgba(119,68,255,0.99); 		
 			--box-selection-fill: #bf2c5d; 		
 			--loop-accent: #873a51; 		
 			--link-accent: #df88ff; 		
@@ -387,9 +371,7 @@ export class ColorConfig {
 			--fifth-note: #75001e; 	
 			--third-note: #75002c;		
 			--white-piano-key: #cca5c7; 		
-			--black-piano-key: #402f2f;
-			--white-piano-key-text: #131200;		
-			--black-piano-key-text: #fff;		 		
+			--black-piano-key: #402f2f;	
 			--use-color-formula: true; 		
 			--track-editor-bg-pitch: #571c40; 		
 			--track-editor-bg-pitch-dim: #290d0d; 		
@@ -510,8 +492,8 @@ export class ColorConfig {
 		--file-page-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-file.png");
 		--edit-pencil-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-edit.png");
 		--preferences-gear-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-preferences.png");
-		--instrument-copy-symbol: url("./image_assets/icon-copy.png");
-		--instrument-paste-symbol: url("./image_assets/icon-paste.png");
+		--instrument-copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+		--instrument-paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
 		--play-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-play.png");
 		--pause-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-pause.png");
 		--record-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-record.png");
@@ -526,31 +508,27 @@ export class ColorConfig {
 		--export-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-export.png");
 		--export-instrument-symbol: var(--export-symbol);
 		--import-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-import.png");
-		--undo-symbol: url("./image_assets/icon-undo.png");
-		--redo-symbol: url("./image_assets/icon-redo.png");
-		--copy-symbol: url("./image_assets/icon-copy.png");
-		--paste-symbol: url("./image_assets/icon-paste.png");
-		--insert-channel-symbol: url("./image_assets/icon-insertChannel.png");
-		--delete-channel-symbol: url("./image_assets/icon-deleteChannel.png");
-		--select-all-symbol: url("./image_assets/icon-SelectAll.png");
-		--duplicate-symbol: url("./image_assets/icon-duplicate.png");
-		--notes-up-symbol: url("./image_assets/moveNotesUp.png");
-		--notes-down-symbol: url("./image_assets/moveNotesDown.png");
-		--loop-bar-symbol: url("./image_assets/icon-singleBarLoop.png");
-		--fullscreen-symbol: url("./image_assets/icon-fullscreen.png");
-		--loop-within-bar-symbol: url("./image_assets/icon-loop-bar.png");
-	--loop-full-song-symbol: url("./image_assets/icon-loop-song.png");
-	--dont-loop-symbol: url("./image_assets/icon-loop-once.png");
+		--undo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-undo.png");
+		--redo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-redo.png");
+		--copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+		--paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
+		--insert-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-insertChannel.png");
+		--delete-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-deleteChannel.png");
+		--select-all-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-SelectAll.png");
+		--duplicate-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-duplicate.png");
+		--notes-up-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesUp.png");
+		--notes-down-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesDown.png");
+		--loop-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-singleBarLoop.png");
+		--fullscreen-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-fullscreen.png");
+		--loop-within-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-bar.png");
+		--loop-full-song-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-song.png");
+		--dont-loop-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-once.png");
 		}
 		
-			
-
-			
-
 			@font-face {
 		   font-family: "AbyssType_small";
 		   src:
- 		   url("./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
+ 		   url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
 			}
 
 			.beepboxEditor button,
@@ -625,85 +603,83 @@ export class ColorConfig {
 
 			.beepboxEditor input[type="range"]::-webkit-slider-thumb
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-webkit-slider-runnable-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]:focus::-webkit-slider-runnable-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-ms-thumb
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-ms-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]:focus::-ms-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-moz-range-thumb
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-moz-range-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]:focus::-moz-range-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="text"],
 			.beepboxEditor input[type="number"]
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="checkbox"]
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="checkbox"]:checked
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="checkbox"]:checked:after
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 
 			div.selectRow span {
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 
 			`,
-  "AbyssBox Light": `
+    "AbyssBox Light": `
 			:root { 		
 			--page-margin: #e0adbc; 		
 			--editor-background: #e0adbc; 		
-			--hover-preview: white; 		
 			--playhead: rgba(255, 255, 255, 0.9); 		
 			--primary-text: #6110d9; 		
 			--secondary-text: #cc1338;		
 			--inverted-text:  #e8bcc9;	 		
-			--text-selection: rgba(119,68,255,0.99); 		
 			--box-selection-fill: #bf2c5d; 		
 			--loop-accent: #8c346a; 		
 			--link-accent: #8c346a; 		
@@ -715,8 +691,6 @@ export class ColorConfig {
 			--third-note: #ffa6f0;		
 			--white-piano-key: #cca5c7; 		
 			--black-piano-key: #402f2f;
-			--white-piano-key-text: #131200;		
-			--black-piano-key-text: #fff;	 		
 			--use-color-formula: true; 		
 			--track-editor-bg-pitch: #edbecc;	
 			--track-editor-bg-pitch-dim: #e0adbc; 		
@@ -837,7 +811,7 @@ export class ColorConfig {
 
 				/* sets background image */
 				body {
-				background-image: url("./image_assets/stripesbg_light.gif") !important;
+				background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/stripesbg_light.gif") !important;
 				background-position: center;
 				background-repeat: repeat;
 	
@@ -848,7 +822,7 @@ export class ColorConfig {
 				image-rendering: optimizeSpeed !important;             /* IE */
 					}		
 			#text-content {
-    				border-image-source: url("./image_assets/abyssbox_border_light.png");
+    				border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_border_light.png");
     				border-image-slice: 4 fill; 
    				border-image-width: 8px; 
 				border-image-repeat: stretch; 
@@ -861,7 +835,7 @@ export class ColorConfig {
     				image-rendering: optimizeSpeed !important;             /* IE */
 				}
 			#beepboxEditorContainer {
-    				border-image-source: url("./image_assets/abyssbox_border_light.png");
+    				border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_border_light.png");
     				border-image-slice: 4 fill; 
    				border-image-width: 8px; 
 				border-image-repeat: stretch;
@@ -893,7 +867,7 @@ export class ColorConfig {
 				button.importInstrumentButton, 
 				.beepboxEditor select, 
 				.beepboxEditor .select2-selection__rendered {
-						border-image-source: url("./image_assets/abyssbox_border_light.png") !important;
+						border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_border_light.png") !important;
 						border-image-slice: 4 fill !important; 
 					   border-image-width: 4px !important; 
 					border-image-repeat: stretch !important;
@@ -905,7 +879,7 @@ export class ColorConfig {
 						image-rendering: pixelated !important;                 /* Future browsers */
 						image-rendering: optimizeSpeed !important;             /* IE */
 	
-						cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+						cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 					}
 	
 				div.selectRow button:not(.copyButton,.pasteButton,.exportInstrumentButton,.importInstrumentButton) {
@@ -923,8 +897,8 @@ export class ColorConfig {
 		--file-page-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-file.png");
 		--edit-pencil-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-edit.png");
 		--preferences-gear-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-preferences.png");
-		--instrument-copy-symbol: url("./image_assets/icon-copy.png");
-		--instrument-paste-symbol: url("./image_assets/icon-paste.png");
+		--instrument-copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+		--instrument-paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
 		--play-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-play.png");
 		--pause-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-pause.png");
 		--record-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-record.png");
@@ -939,31 +913,27 @@ export class ColorConfig {
 		--export-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-export.png");
 		--export-instrument-symbol: var(--export-symbol);
 		--import-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-import.png");
-		--undo-symbol: url("./image_assets/icon-undo.png");
-		--redo-symbol: url("./image_assets/icon-redo.png");
-		--copy-symbol: url("./image_assets/icon-copy.png");
-		--paste-symbol: url("./image_assets/icon-paste.png");
-		--insert-channel-symbol: url("./image_assets/icon-insertChannel.png");
-		--delete-channel-symbol: url("./image_assets/icon-deleteChannel.png");
-		--select-all-symbol: url("./image_assets/icon-SelectAll.png");
-		--duplicate-symbol: url("./image_assets/icon-duplicate.png");
-		--notes-up-symbol: url("./image_assets/moveNotesUp.png");
-		--notes-down-symbol: url("./image_assets/moveNotesDown.png");
-		--loop-bar-symbol: url("./image_assets/icon-singleBarLoop.png");
-		--fullscreen-symbol: url("./image_assets/icon-fullscreen.png");
-		--loop-within-bar-symbol: url("./image_assets/icon-loop-bar.png");
-	--loop-full-song-symbol: url("./image_assets/icon-loop-song.png");
-	--dont-loop-symbol: url("./image_assets/icon-loop-once.png");
+		--undo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-undo.png");
+		--redo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-redo.png");
+		--copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+		--paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
+		--insert-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-insertChannel.png");
+		--delete-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-deleteChannel.png");
+		--select-all-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-SelectAll.png");
+		--duplicate-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-duplicate.png");
+		--notes-up-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesUp.png");
+		--notes-down-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesDown.png");
+		--loop-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-singleBarLoop.png");
+		--fullscreen-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-fullscreen.png");
+		--loop-within-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-bar.png");
+	--loop-full-song-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-song.png");
+	--dont-loop-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-once.png");
 		}
 		
-			
-
-			
-
 			@font-face {
 		   font-family: "AbyssType_small";
 		   src:
- 		   url("./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
+ 		   url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
 			}
 
 			button.envelopeDropdown, div.selectRow button:not(.copyButton,.pasteButton,.exportInstrumentButton,.importInstrumentButton) {
@@ -975,88 +945,83 @@ export class ColorConfig {
  		   font-family: 'AbyssType';
 			}
 			
-
 			.beepboxEditor input[type="range"]::-webkit-slider-thumb
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-webkit-slider-runnable-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]:focus::-webkit-slider-runnable-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-ms-thumb
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-ms-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]:focus::-ms-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-moz-range-thumb
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-moz-range-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]:focus::-moz-range-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="text"],
 			.beepboxEditor input[type="number"]
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="checkbox"]
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="checkbox"]:checked
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="checkbox"]:checked:after
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 
 			div.selectRow span {
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 
 			`,
 	"AbyssBox 0.8": `
 			:root {		
 			--page-margin: #1e0915; 		
-			--editor-background: #1e0915; 		
-			--hover-preview: white; 		
+			--editor-background: #1e0915; 			
 			--playhead: rgba(255, 255, 255, 0.9); 		
-			--primary-text: white; 		
 			--secondary-text: #ffcedd; 		
-			--inverted-text: black;	 		
-			--text-selection: rgba(119,68,255,0.99); 		
 			--box-selection-fill: #1e0915; 		
 			--loop-accent: #873a51; 		
 			--link-accent: #df88ff; 		
@@ -1068,8 +1033,6 @@ export class ColorConfig {
 			--third-note: #75002c;	 		
 			--white-piano-key: #cca5c7; 		
 			--black-piano-key: #402f2f;
-			--white-piano-key-text: #131200;		
-			--black-piano-key-text: #fff;		 		
 			--use-color-formula: true; 		
 			--track-editor-bg-pitch: #571c40; 		
 			--track-editor-bg-pitch-dim: #290d0d; 		
@@ -1178,16 +1141,417 @@ export class ColorConfig {
 			--empty-sample-bar: #260b1b;
 				}
 			`,
-			"AbyssBox Piano": ` 
-						:root {		
+	"AbyssBox Comp simple": `
+			:root { 		
+			--page-margin: #000000; 		
+			--editor-background: #000000; 		
+			--playhead: rgba(255, 255, 255, 0.9); 		
+			--secondary-text: #ffcedd; 		
+			--box-selection-fill: #bf2c5d; 		
+			--loop-accent: #873a51; 		
+			--link-accent: #df88ff; 		
+			--ui-widget-background: #581b3e; 		
+			--ui-widget-focus: #000000; 		
+			--pitch-background: #240f15; 		
+			--tonic: #a34b65; 		
+			--fifth-note: #75001e; 	
+			--third-note: #75002c;		
+			--white-piano-key: #cca5c7; 		
+			--black-piano-key: #402f2f;
+			--use-color-formula: true; 		
+			--track-editor-bg-pitch: #571c40; 		
+			--track-editor-bg-pitch-dim: #290d0d; 		
+			--track-editor-bg-noise: #571131; 		
+			--track-editor-bg-noise-dim: #330a28; 		
+			--track-editor-bg-mod: #54083c; 		
+			--track-editor-bg-mod-dim: #360426; 		
+			--multiplicative-mod-slider: #9f6082; 		
+			--overwriting-mod-slider: #9e3470; 		
+			--indicator-primary: #b3498f; 		
+			--indicator-secondary: #541d40; 		
+			--select2-opt-group: #4f191e; 		
+			--input-box-outline: #18041a; 		
+			--mute-button-normal: #dd5d94;	 		
+			--mute-button-mod: #ba364c; 		
+			--mod-label-primary: #541625; 		
+			--mod-label-secondary-text: rgb(120, 87, 86); 
+			--mod-label-primary-text: gray; 
+			--mod-title: #bf2c5d;
+			--progress-bar: #bf2c5d;
+			--empty-sample-bar: #0d0d0d;
+
+			--pitch-secondary-channel-hue: -80; 		
+			--pitch-secondary-channel-hue-scale: 0; 		
+			--pitch-secondary-channel-sat: 43; 		
+			--pitch-secondary-channel-sat-scale: 0.1; 		
+			--pitch-secondary-channel-lum: 40; 		
+			--pitch-secondary-channel-lum-scale: 0.05; 
+		
+			--pitch-primary-channel-hue: -53; 		
+			--pitch-primary-channel-hue-scale: 6.1; 		
+			--pitch-primary-channel-sat: 75; 		
+			--pitch-primary-channel-sat-scale: 0.1; 		
+			--pitch-primary-channel-lum: 67.5; 		
+			--pitch-primary-channel-lum-scale: 0.05; 	
+	
+			--pitch-secondary-note-hue: -34; 		
+			--pitch-secondary-note-hue-scale: 6.1; 		
+			--pitch-secondary-note-sat: 93.9; 		
+			--pitch-secondary-note-sat-scale: 0.1; 		
+			--pitch-secondary-note-lum: 25; 		
+			--pitch-secondary-note-lum-scale: 0.05; 
+		
+			--pitch-primary-note-hue: -53; 		
+			--pitch-primary-note-hue-scale: 6.1; 		
+			--pitch-primary-note-sat: 100; 		
+			--pitch-primary-note-sat-scale: 0.05; 		
+			--pitch-primary-note-lum: 85.6; 		
+			--pitch-primary-note-lum-scale: 0.025; 
+		
+			--noise-secondary-channel-hue: 0; 		
+			--noise-secondary-channel-hue-scale: 2; 		
+			--noise-secondary-channel-sat: 65; 		
+			--noise-secondary-channel-sat-scale: 0; 		
+			--noise-secondary-channel-lum: 42; 		
+			--noise-secondary-channel-lum-scale: 0; 
+		
+			--noise-primary-channel-hue: 0; 		
+			--noise-primary-channel-hue-scale: 1; 		
+			--noise-primary-channel-sat: 100; 		
+			--noise-primary-channel-sat-scale: 1; 		
+			--noise-primary-channel-lum: 63.5; 		
+			--noise-primary-channel-lum-scale: 0; 
+		
+			--noise-secondary-note-hue: 24; 		
+			--noise-secondary-note-hue-scale: 2; 		
+			--noise-secondary-note-sat: 100; 		
+			--noise-secondary-note-sat-scale: 0; 		
+			--noise-secondary-note-lum: 35; 		
+			--noise-secondary-note-lum-scale: 0; 	
+	
+			--noise-primary-note-hue: 24; 		
+			--noise-primary-note-hue-scale: 2; 		
+			--noise-primary-note-sat: 100; 		
+			--noise-primary-note-sat-scale: 1; 		
+			--noise-primary-note-lum: 60; 		
+			--noise-primary-note-lum-scale: 1; 	
+	
+			--mod-secondary-channel-hue: 55; 		
+			--mod-secondary-channel-hue-scale: 1.5; 		
+			--mod-secondary-channel-sat: 100; 		
+			--mod-secondary-channel-sat-scale: 0; 		
+			--mod-secondary-channel-lum: 20; 		
+			--mod-secondary-channel-lum-scale: 0; 
+		
+			--mod-primary-channel-hue: 55; 		
+			--mod-primary-channel-hue-scale: 1.5; 		
+			--mod-primary-channel-sat: 96; 		
+			--mod-primary-channel-sat-scale: 0; 		
+			--mod-primary-channel-lum: 50; 		
+			--mod-primary-channel-lum-scale: 0; 
+		
+			--mod-secondary-note-hue: 55; 		
+			--mod-secondary-note-hue-scale: 1.5; 		
+			--mod-secondary-note-sat: 92; 		
+			--mod-secondary-note-sat-scale: 0; 		
+			--mod-secondary-note-lum: 45; 		
+			--mod-secondary-note-lum-scale: 0; 
+		
+			--mod-primary-note-hue: 55; 		
+			--mod-primary-note-hue-scale: 1.5; 		
+			--mod-primary-note-sat: 96; 		
+			--mod-primary-note-sat-scale: 0; 		
+			--mod-primary-note-lum: 85; 		
+			--mod-primary-note-lum-scale: 0; 
+
+			--note-flash: #ffffff;
+			--note-flash-secondary: #ffffff77;
+			--oscilloscope-line-R: var(--ui-widget-background);
+			--oscilloscope-line-L: var(--secondary-text);
+			--scrollbar-color: #bf2c5d;
+				}		
+			`,
+    "AbyssBox Light simple": `
+			:root { 		
+			--page-margin: #e0adbc; 		
+			--editor-background: #e0adbc; 		
+			--playhead: rgba(255, 255, 255, 0.9); 		
+			--primary-text: #6110d9; 		
+			--secondary-text: #cc1338;		
+			--inverted-text:  #e8bcc9;	 		
+			--box-selection-fill: #bf2c5d; 		
+			--loop-accent: #8c346a; 		
+			--link-accent: #8c346a; 		
+			--ui-widget-background: #eec8de;		
+			--ui-widget-focus: #eec8de; 		
+			--pitch-background: #eddadf; 		
+			--tonic: #f5f0f1; 		
+			--fifth-note: #ffb5c9; 	
+			--third-note: #ffa6f0;		
+			--white-piano-key: #cca5c7; 		
+			--black-piano-key: #402f2f;
+			--use-color-formula: true; 		
+			--track-editor-bg-pitch: #edbecc;	
+			--track-editor-bg-pitch-dim: #e0adbc; 		
+			--track-editor-bg-noise: #edbecc;		
+			--track-editor-bg-noise-dim: #e0adbc;		
+			--track-editor-bg-mod: #edbecc; 		
+			--track-editor-bg-mod-dim: #e0adbc;		
+			--multiplicative-mod-slider: #9f6082; 		
+			--overwriting-mod-slider: #9e3470; 		
+			--indicator-primary: #b3498f; 		
+			--indicator-secondary: #541d40; 		
+			--select2-opt-group: #4f191e; 		
+			--input-box-outline: #18041a; 		
+			--mute-button-normal: #dd5d94;	 		
+			--mute-button-mod: #ba364c; 		
+			--mod-label-primary: #541625; 		
+			--mod-label-secondary-text: rgb(120, 87, 86); 
+			--mod-label-primary-text: gray; 
+			--mod-title: #cc1338;
+			--progress-bar: #cc1338;
+			--empty-sample-bar: #d9a0b1;
+
+			--pitch-secondary-channel-hue: -80; 		
+			--pitch-secondary-channel-hue-scale: 0; 		
+			--pitch-secondary-channel-sat: 255; 		
+			--pitch-secondary-channel-sat-scale: 0.1; 		
+			--pitch-secondary-channel-lum: 30; 		
+			--pitch-secondary-channel-lum-scale: 0.05; 
+		
+			--pitch-primary-channel-hue: -53; 		
+			--pitch-primary-channel-hue-scale: 6.1; 		
+			--pitch-primary-channel-sat: 255; 		
+			--pitch-primary-channel-sat-scale: 0.1; 		
+			--pitch-primary-channel-lum: 60; 		
+			--pitch-primary-channel-lum-scale: 0.05; 	
+	
+			--pitch-secondary-note-hue: -34; 		
+			--pitch-secondary-note-hue-scale: 6.1; 		
+			--pitch-secondary-note-sat: 255; 		
+			--pitch-secondary-note-sat-scale: 0.1; 		
+			--pitch-secondary-note-lum: 30; 		
+			--pitch-secondary-note-lum-scale: 0.05; 
+		
+			--pitch-primary-note-hue: -53; 		
+			--pitch-primary-note-hue-scale: 6.1; 		
+			--pitch-primary-note-sat: 255; 		
+			--pitch-primary-note-sat-scale: 0.05; 		
+			--pitch-primary-note-lum: 60; 		
+			--pitch-primary-note-lum-scale: 0.025; 
+		
+			--noise-secondary-channel-hue: 0; 		
+			--noise-secondary-channel-hue-scale: 2; 		
+			--noise-secondary-channel-sat: 255; 		
+			--noise-secondary-channel-sat-scale: 0; 		
+			--noise-secondary-channel-lum: 30; 		
+			--noise-secondary-channel-lum-scale: 0; 
+		
+			--noise-primary-channel-hue: 0; 		
+			--noise-primary-channel-hue-scale: 1; 		
+			--noise-primary-channel-sat: 255; 		
+			--noise-primary-channel-sat-scale: 1; 		
+			--noise-primary-channel-lum: 60; 		
+			--noise-primary-channel-lum-scale: 0; 
+		
+			--noise-secondary-note-hue: 24; 		
+			--noise-secondary-note-hue-scale: 2; 		
+			--noise-secondary-note-sat: 255; 		
+			--noise-secondary-note-sat-scale: 0; 		
+			--noise-secondary-note-lum: 30; 		
+			--noise-secondary-note-lum-scale: 0; 	
+	
+			--noise-primary-note-hue: 24; 		
+			--noise-primary-note-hue-scale: 2; 		
+			--noise-primary-note-sat: 255; 		
+			--noise-primary-note-sat-scale: 1; 		
+			--noise-primary-note-lum: 60; 		
+			--noise-primary-note-lum-scale: 1; 	
+	
+			--mod-secondary-channel-hue: 55; 		
+			--mod-secondary-channel-hue-scale: 1.5; 		
+			--mod-secondary-channel-sat: 255; 		
+			--mod-secondary-channel-sat-scale: 0; 		
+			--mod-secondary-channel-lum: 30; 		
+			--mod-secondary-channel-lum-scale: 0; 
+		
+			--mod-primary-channel-hue: 55; 		
+			--mod-primary-channel-hue-scale: 1.5; 		
+			--mod-primary-channel-sat: 255; 		
+			--mod-primary-channel-sat-scale: 0; 		
+			--mod-primary-channel-lum: 60; 		
+			--mod-primary-channel-lum-scale: 0; 
+		
+			--mod-secondary-note-hue: 55; 		
+			--mod-secondary-note-hue-scale: 1.5; 		
+			--mod-secondary-note-sat: 255; 		
+			--mod-secondary-note-sat-scale: 0; 		
+			--mod-secondary-note-lum: 30; 		
+			--mod-secondary-note-lum-scale: 0; 
+		
+			--mod-primary-note-hue: 55; 		
+			--mod-primary-note-hue-scale: 1.5; 		
+			--mod-primary-note-sat: 255; 		
+			--mod-primary-note-sat-scale: 0; 		
+			--mod-primary-note-lum: 60; 		
+			--mod-primary-note-lum-scale: 0; 	
+			--note-flash: #ffffff;
+			--note-flash-secondary: #ffffff77;
+
+			--oscilloscope-line-R: var(--ui-widget-background);
+			--oscilloscope-line-L: var(--secondary-text);
+
+			--scrollbar-color: #bf2c5d;
+			}
+			`,
+	"AbyssBox Piano simple": ` 
+			:root {		
 			--page-margin: #450320; 		
 			--editor-background: #450320; 		
-			--hover-preview: white; 		
 			--playhead: rgba(255, 255, 255, 0.9); 		
-			--primary-text: white; 		
 			--secondary-text: #ffcedd; 		
-			--inverted-text: black;	 		
-			--text-selection: rgba(119,68,255,0.99); 		
+			--inverted-text: #450320;	 		
+			--box-selection-fill: #1e0915; 		
+			--loop-accent: #873a51; 		
+			--link-accent: #df88ff; 		
+			--ui-widget-background: #800d4f; 		
+			--ui-widget-focus: #a01565;
+            --pitch-background: #5e2233;  	
+            --use-piano-scheme: true;	
+            --pitch-black-key: #4d1a28; 				
+            --pitch-white-key: #5e2233; 
+            --tonic: #873a51; 	
+			--white-tonic: #873a51; 	
+            --black-tonic: #68182f;	
+			--white-fifth-note: #911d3b; 	
+            --fifth-note: #911d3b; 
+            --black-fifth-note: #6e001d; 	
+			--white-third-note: #880d3c;	
+            --third-note: #880d3c;	
+            --black-third-note: #660f30; 	
+			--white-piano-key: #cca5c7; 		
+			--black-piano-key: #402f2f;	
+			--use-color-formula: true; 		
+			--track-editor-bg-pitch: #7b0f52; 		
+			--track-editor-bg-pitch-dim: #560738; 		
+			--track-editor-bg-noise: #7b0f38; 		
+			--track-editor-bg-noise-dim: #5f0b2b; 		
+			--track-editor-bg-mod: #731116; 		
+			--track-editor-bg-mod-dim: #52060a; 		
+			--multiplicative-mod-slider: #9f6082; 		
+			--overwriting-mod-slider: #9e3470; 		
+			--indicator-primary: #b3498f; 		
+			--indicator-secondary: #541d40; 		
+			--select2-opt-group: #4f191e; 		
+			--input-box-outline: #18041a; 		
+			--mute-button-normal: #dd5d94;	 		
+			--mute-button-mod: #ba364c; 		
+			--mod-label-primary: #541625; 		
+			--mod-label-secondary-text: rgb(120, 87, 86); 
+			--mod-label-primary-text: gray; 
+			--mod-title: #bf2c5d;
+			--progress-bar: #bf2c5d;
+			--empty-sample-bar: #38021a;
+
+			--pitch-secondary-channel-hue: -80; 		
+			--pitch-secondary-channel-hue-scale: 0; 		
+			--pitch-secondary-channel-sat: 43; 		
+			--pitch-secondary-channel-sat-scale: 0.1; 		
+			--pitch-secondary-channel-lum: 40; 		
+			--pitch-secondary-channel-lum-scale: 0.05; 
+		
+			--pitch-primary-channel-hue: -53; 		
+			--pitch-primary-channel-hue-scale: 6.1; 		
+			--pitch-primary-channel-sat: 75; 		
+			--pitch-primary-channel-sat-scale: 0.1; 		
+			--pitch-primary-channel-lum: 67.5; 		
+			--pitch-primary-channel-lum-scale: 0.05; 	
+	
+			--pitch-secondary-note-hue: -34; 		
+			--pitch-secondary-note-hue-scale: 6.1; 		
+			--pitch-secondary-note-sat: 93.9; 		
+			--pitch-secondary-note-sat-scale: 0.1; 		
+			--pitch-secondary-note-lum: 25; 		
+			--pitch-secondary-note-lum-scale: 0.05; 
+		
+			--pitch-primary-note-hue: -53; 		
+			--pitch-primary-note-hue-scale: 6.1; 		
+			--pitch-primary-note-sat: 100; 		
+			--pitch-primary-note-sat-scale: 0.05; 		
+			--pitch-primary-note-lum: 85.6; 		
+			--pitch-primary-note-lum-scale: 0.025; 
+		
+			--noise-secondary-channel-hue: 0; 		
+			--noise-secondary-channel-hue-scale: 2; 		
+			--noise-secondary-channel-sat: 65; 		
+			--noise-secondary-channel-sat-scale: 0; 		
+			--noise-secondary-channel-lum: 42; 		
+			--noise-secondary-channel-lum-scale: 0; 
+		
+			--noise-primary-channel-hue: 0; 		
+			--noise-primary-channel-hue-scale: 1; 		
+			--noise-primary-channel-sat: 100; 		
+			--noise-primary-channel-sat-scale: 1; 		
+			--noise-primary-channel-lum: 63.5; 		
+			--noise-primary-channel-lum-scale: 0; 
+		
+			--noise-secondary-note-hue: 24; 		
+			--noise-secondary-note-hue-scale: 2; 		
+			--noise-secondary-note-sat: 100; 		
+			--noise-secondary-note-sat-scale: 0; 		
+			--noise-secondary-note-lum: 35; 		
+			--noise-secondary-note-lum-scale: 0; 	
+	
+			--noise-primary-note-hue: 24; 		
+			--noise-primary-note-hue-scale: 2; 		
+			--noise-primary-note-sat: 100; 		
+			--noise-primary-note-sat-scale: 1; 		
+			--noise-primary-note-lum: 60; 		
+			--noise-primary-note-lum-scale: 1; 	
+	
+			--mod-secondary-channel-hue: 55; 		
+			--mod-secondary-channel-hue-scale: 1.5; 		
+			--mod-secondary-channel-sat: 100; 		
+			--mod-secondary-channel-sat-scale: 0; 		
+			--mod-secondary-channel-lum: 20; 		
+			--mod-secondary-channel-lum-scale: 0; 
+		
+			--mod-primary-channel-hue: 55; 		
+			--mod-primary-channel-hue-scale: 1.5; 		
+			--mod-primary-channel-sat: 96; 		
+			--mod-primary-channel-sat-scale: 0; 		
+			--mod-primary-channel-lum: 50; 		
+			--mod-primary-channel-lum-scale: 0; 
+		
+			--mod-secondary-note-hue: 55; 		
+			--mod-secondary-note-hue-scale: 1.5; 		
+			--mod-secondary-note-sat: 92; 		
+			--mod-secondary-note-sat-scale: 0; 		
+			--mod-secondary-note-lum: 45; 		
+			--mod-secondary-note-lum-scale: 0; 
+		
+			--mod-primary-note-hue: 55; 		
+			--mod-primary-note-hue-scale: 1.5; 		
+			--mod-primary-note-sat: 96; 		
+			--mod-primary-note-sat-scale: 0; 		
+			--mod-primary-note-lum: 85; 		
+			--mod-primary-note-lum-scale: 0; 	
+
+			--note-flash: #ffffff;
+			--note-flash-secondary: #ffffff77;
+
+			--oscilloscope-line-R: var(--ui-widget-background);
+			--oscilloscope-line-L: var(--secondary-text);
+
+			--scrollbar-color: #bf2c5d;
+				}
+			`,
+	"AbyssBox Piano": ` 
+		:root {		
+			--page-margin: #450320; 		
+			--editor-background: #450320; 		
+			--playhead: rgba(255, 255, 255, 0.9); 		
+			--secondary-text: #ffcedd; 		
 			--box-selection-fill: #1e0915; 		
 			--loop-accent: #873a51; 		
 			--link-accent: #df88ff; 		
@@ -1208,8 +1572,6 @@ export class ColorConfig {
             --black-third-note: #4e0014; 	
 			--white-piano-key: #cca5c7; 		
 			--black-piano-key: #402f2f;
-			--white-piano-key-text: #131200;		
-			--black-piano-key-text: #fff;		 		
 			--use-color-formula: true; 		
 			--track-editor-bg-pitch: #57103c; 		
 			--track-editor-bg-pitch-dim: #300404; 		
@@ -1329,8 +1691,8 @@ export class ColorConfig {
 		--file-page-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-file.png");
 		--edit-pencil-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-edit.png");
 		--preferences-gear-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-preferences.png");
-		--instrument-copy-symbol: url("./image_assets/icon-copy.png");
-		--instrument-paste-symbol: url("./image_assets/icon-paste.png");
+		--instrument-copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+		--instrument-paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
 		--play-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-play.png");
 		--pause-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-pause.png");
 		--record-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-record.png");
@@ -1345,25 +1707,23 @@ export class ColorConfig {
 		--export-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-export.png");
 		--export-instrument-symbol: var(--export-symbol);
 		--import-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-import.png");
-		--undo-symbol: url("./image_assets/icon-undo.png");
-		--redo-symbol: url("./image_assets/icon-redo.png");
-		--copy-symbol: url("./image_assets/icon-copy.png");
-		--paste-symbol: url("./image_assets/icon-paste.png");
-		--insert-channel-symbol: url("./image_assets/icon-insertChannel.png");
-		--delete-channel-symbol: url("./image_assets/icon-deleteChannel.png");
-		--select-all-symbol: url("./image_assets/icon-SelectAll.png");
-		--duplicate-symbol: url("./image_assets/icon-duplicate.png");
-		--notes-up-symbol: url("./image_assets/moveNotesUp.png");
-		--notes-down-symbol: url("./image_assets/moveNotesDown.png");
-		--loop-bar-symbol: url("./image_assets/icon-singleBarLoop.png");
-		--fullscreen-symbol: url("./image_assets/icon-fullscreen.png");
-		--loop-within-bar-symbol: url("./image_assets/icon-loop-bar.png");
-	--loop-full-song-symbol: url("./image_assets/icon-loop-song.png");
-	--dont-loop-symbol: url("./image_assets/icon-loop-once.png");
+		--undo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-undo.png");
+		--redo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-redo.png");
+		--copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+		--paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
+		--insert-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-insertChannel.png");
+		--delete-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-deleteChannel.png");
+		--select-all-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-SelectAll.png");
+		--duplicate-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-duplicate.png");
+		--notes-up-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesUp.png");
+		--notes-down-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesDown.png");
+		--loop-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-singleBarLoop.png");
+		--fullscreen-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-fullscreen.png");
+		--loop-within-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-bar.png");
+	--loop-full-song-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-song.png");
+	--dont-loop-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-once.png");
 		}
 		
-			
-
 			/* sets background image */
 			body {
 			background-image: url("https://choptop84.github.io/choptop84s-image-repository/stripespianobg.gif") !important;
@@ -1439,7 +1799,7 @@ export class ColorConfig {
     				image-rendering: pixelated !important;                 /* Future browsers */
     				image-rendering: optimizeSpeed !important;             /* IE */
 
-					cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+					cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 				}
 
 			div.selectRow button:not(.copyButton,.pasteButton,.exportInstrumentButton,.importInstrumentButton) {
@@ -1459,93 +1819,86 @@ export class ColorConfig {
 			@font-face {
 		   font-family: "AbyssType_small";
 		   src:
- 		   url("./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
+ 		   url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
 			}
-
-			
-
-			
 
 			.beepboxEditor input[type="range"]::-webkit-slider-thumb
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-webkit-slider-runnable-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]:focus::-webkit-slider-runnable-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-ms-thumb
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-ms-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]:focus::-ms-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-moz-range-thumb
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]::-moz-range-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="range"]:focus::-moz-range-track
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="text"],
 			.beepboxEditor input[type="number"]
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="checkbox"]
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="checkbox"]:checked
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			 
 			.beepboxEditor input[type="checkbox"]:checked:after
 			{
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 
 			div.selectRow span {
-				cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 			}
 			`,
-	"Frutiger Aero": `
+    "Frutiger Aero": `
 			:root {		
 			--page-margin: #fff; 		
 			--editor-background: #2e538c;		
-			--hover-preview: white; 		
 			--playhead: rgba(255, 255, 255, 0.9); 		
-			--primary-text: white; 		
 			--secondary-text: #ceddff;		
 			--inverted-text: white;	 		
-			--text-selection: rgba(119,68,255,0.99); 		
 			--box-selection-fill: #0a091e; 		
 			--loop-accent: #6fafe8; 		
 			--link-accent: #a2b0ff; 		
@@ -1557,8 +1910,6 @@ export class ColorConfig {
 			--third-note: #bf2c78;		
 			--white-piano-key: #dbe5ec;		
 			--black-piano-key: #2f3a40;
-			--white-piano-key-text: #131200;		
-			--black-piano-key-text: #fff;					
 			--use-color-formula: true; 		
 			--track-editor-bg-pitch: linear-gradient(#2782b0,#0c2b3e); 		
 			--track-editor-bg-pitch-dim: linear-gradient(#0c2b3e70,#05151fc4); 		
@@ -1701,6 +2052,16 @@ export class ColorConfig {
 			image-rendering: optimizeSpeed !important;             /* IE */
 		}
 
+		.beepboxEditor .effectExt {
+			margin-top: 8px;
+			margin-bottom: 8px;
+			background: linear-gradient(#596c8a54, #273449a6);
+			padding: 4px;
+			border-radius: 7px;
+			box-shadow: 0px 1px 2px 1px rgba(0, 0, 0, 0.2), 0px 1px 4px 1px rgba(0, 0, 0, 0.3), inset 0px 1px 0px 0px rgba(255, 255, 255, 0.3);
+			border-top: none !important;
+		}
+		
 		div.mute-button.muted::before {
 			background: #fff0 !important;
 			background-image: url("https://choptop84.github.io/choptop84s-image-repository/vistaSpeakerIconMuted.png") !important;
@@ -1793,7 +2154,7 @@ export class ColorConfig {
 				border-style: solid;
   				border-color: lightblue;
 				padding-bottom: 5px;
-				--inverted-text: black;
+				
 				backdrop-filter: blur(14px);
 				box-shadow: inset 0 0 2000px rgba(255, 255, 255, .5);
 			}
@@ -2070,12 +2431,9 @@ export class ColorConfig {
 			:root {		
 			--page-margin: #fff; 		
 			--editor-background: #290f37;		
-			--hover-preview: white; 		
 			--playhead: rgba(255, 255, 255, 0.9); 		
-			--primary-text: white; 		
 			--secondary-text: #d7ceff;		
 			--inverted-text: #140111;	 		
-			--text-selection: rgba(119,68,255,0.99); 		
 			--box-selection-fill: #0a091e; 		
 			--loop-accent: #ab6fe8; 		
 			--link-accent: #eba2ff; 		
@@ -2087,8 +2445,6 @@ export class ColorConfig {
 			--third-note: #bf2c78;		
 			--white-piano-key: #dbe5ec;		
 			--black-piano-key: #2f3a40;
-			--white-piano-key-text: #131200;		
-			--black-piano-key-text: #fff;					
 			--use-color-formula: true; 		
 			--track-editor-bg-pitch: linear-gradient(#7227b0,#2c0c3e); 		
 			--track-editor-bg-pitch-dim: linear-gradient(#260c3e70,#16051fc4); 		
@@ -2215,6 +2571,16 @@ export class ColorConfig {
 			opacity: 0 !important;
 		}
 
+		.beepboxEditor .effectExt {
+			margin-top: 8px;
+			margin-bottom: 8px;
+			background: linear-gradient(#8a598054, #332749a6);
+			padding: 4px;
+			border-radius: 7px;
+			box-shadow: 0px 1px 2px 1px rgba(0, 0, 0, 0.2), 0px 1px 4px 1px rgba(0, 0, 0, 0.3), inset 0px 1px 0px 0px rgba(255, 255, 255, 0.3);
+			border-top: none !important;
+		}
+
 		div.mute-button::before {
 			background: #fff0 !important;
 			background-image: url("https://choptop84.github.io/choptop84s-image-repository/vistaSpeakerIcon.png") !important;
@@ -2298,7 +2664,7 @@ export class ColorConfig {
 			  }
 
 			div.prompt.noSelection{
-				background: linear-gradient(#84aef080, #2a3d6a80) !important; 
+				background: linear-gradient(#e384f080, #682a6a80) !important; 
 				opacity: 77;
 				backdrop-filter: blur(14px);
 			}  
@@ -2323,7 +2689,7 @@ export class ColorConfig {
 				border-style: solid;
   				border-color: #050428;
 				padding-bottom: 5px;
-				--inverted-text: black;
+				
 				backdrop-filter: blur(14px);
 				box-shadow: inset 0 0 2000px rgba(0, 0, 0, 0.5)
 			}
@@ -2587,20 +2953,13 @@ export class ColorConfig {
 		  }
 
 			`,
-		"Skeuomorphic": `
+	"Skeuomorphic": `
 		:root {
 			--page-margin: #020202;
 			--editor-background: #1e1e1e;
-			--hover-preview: white;
 			--playhead: rgba(255, 255, 255, 0.9);
-			--primary-text: white;
 			--secondary-text: #848484;
-			--inverted-text: black;
-			--text-selection: rgba(119,68,255,0.99);
 			--box-selection-fill: #044b94;
-			--loop-accent: #74f;
-			--link-accent: #98f;
-			--ui-widget-background: #444;
 			--ui-widget-focus: #555;
 			--pitch-background: #393e4f;
 			--tonic: #725491;
@@ -2608,9 +2967,6 @@ export class ColorConfig {
 			--third-note: #3b4b71;
 			--white-piano-key: #eee;
 			--black-piano-key: #666;
-			--white-piano-key-text: #131200;
-			--black-piano-key-text: #fff;
-			--use-color-formula: false;
 			--pitch-channel-limit: 10;
 			--track-editor-bg-pitch: linear-gradient(#4b5164, #3e3f48);
 			--track-editor-bg-pitch-dim: linear-gradient(#3e3f48, #212530);
@@ -2699,43 +3055,7 @@ export class ColorConfig {
 			--pitch14-primary-channel:  #f6518d;
 			--pitch14-secondary-note:   #70092e;
 			--pitch14-primary-note:     #fdadca; 
-		
-			--noise1-secondary-channel: #6F6F6F;
-			--noise1-primary-channel:   #AAAAAA;
-			--noise1-secondary-note:    #A7A7A7;
-			--noise1-primary-note:      #E0E0E0;
-			--noise2-secondary-channel: #996633;
-			--noise2-primary-channel:   #DDAA77;
-			--noise2-secondary-note:    #CC9966;
-			--noise2-primary-note:      #F0D0BB;
-			--noise3-secondary-channel: #4A6D8F;
-			--noise3-primary-channel:   #77AADD;
-			--noise3-secondary-note:    #6F9FCF;
-			--noise3-primary-note:      #BBD7FF;
-			--noise4-secondary-channel: #7A4F9A;
-			--noise4-primary-channel:   #AF82D2;
-			--noise4-secondary-note:    #9E71C1;
-			--noise4-primary-note:      #D4C1EA;
-			--noise5-secondary-channel: #607837;
-			--noise5-primary-channel:   #A2BB77;
-			--noise5-secondary-note:    #91AA66;
-			--noise5-primary-note:      #C5E2B2;
-		--mod1-secondary-channel:   #339955;
-				--mod1-primary-channel:     #77fc55;
-				--mod1-secondary-note:      #77ff8a;
-				--mod1-primary-note:        #cdffee;
-				--mod2-secondary-channel:   #993355;
-				--mod2-primary-channel:     #f04960;
-				--mod2-secondary-note:      #f057a0;
-				--mod2-primary-note:        #ffb8de;
-				--mod3-secondary-channel:   #553399;
-				--mod3-primary-channel:     #8855fc;
-				--mod3-secondary-note:      #aa64ff;
-				--mod3-primary-note:	    #f8ddff;
-				--mod4-secondary-channel:   #a86436;
-				--mod4-primary-channel:     #c8a825;
-				--mod4-secondary-note:      #e8ba46;
-				--mod4-primary-note:        #fff6d3;
+
 			--disabled-note-primary:    #91879f;
 			--disabled-note-secondary:  #6a677a;
 		}
@@ -3092,15 +3412,13 @@ export class ColorConfig {
 			text-shadow: 0px 0px 2px rgba(255, 255, 255, 0.5);
 		}
 		`,				
-		"woodland": `
+	"woodland": `
 		:root {
 			--page-margin: #1d1b16;
 			--editor-background: #1d1b16;
-			--hover-preview: white;
 			--playhead: rgba(255, 255, 255, 0.9);
 			--primary-text: #ffe6d1;
 			--secondary-text: #f0c4a1;
-			--inverted-text: black;
 			--text-selection: #c58f1cfc;
 			--box-selection-fill: #942d04;
 			--loop-accent: #a69186;
@@ -3115,7 +3433,6 @@ export class ColorConfig {
 			--black-piano-key: #423a34;
 			--white-piano-key-text: #1f0d03;
 			--black-piano-key-text: #ffe6d1;
-			--use-color-formula: false;
 			--pitch-channel-limit: 10;
 			--track-editor-bg-pitch: linear-gradient(#644b4b, #483e3e);
 			--track-editor-bg-pitch-dim: linear-gradient(#483e3e, #302121);
@@ -3205,43 +3522,7 @@ export class ColorConfig {
 			--pitch14-primary-channel:  #f6518d;
 			--pitch14-secondary-note:   #70092e;
 			--pitch14-primary-note:     #fdadca; 
-		
-			--noise1-secondary-channel: #6F6F6F;
-			--noise1-primary-channel:   #AAAAAA;
-			--noise1-secondary-note:    #A7A7A7;
-			--noise1-primary-note:      #E0E0E0;
-			--noise2-secondary-channel: #996633;
-			--noise2-primary-channel:   #DDAA77;
-			--noise2-secondary-note:    #CC9966;
-			--noise2-primary-note:      #F0D0BB;
-			--noise3-secondary-channel: #4A6D8F;
-			--noise3-primary-channel:   #77AADD;
-			--noise3-secondary-note:    #6F9FCF;
-			--noise3-primary-note:      #BBD7FF;
-			--noise4-secondary-channel: #7A4F9A;
-			--noise4-primary-channel:   #AF82D2;
-			--noise4-secondary-note:    #9E71C1;
-			--noise4-primary-note:      #D4C1EA;
-			--noise5-secondary-channel: #607837;
-			--noise5-primary-channel:   #A2BB77;
-			--noise5-secondary-note:    #91AA66;
-			--noise5-primary-note:      #C5E2B2;
-		--mod1-secondary-channel:   #339955;
-				--mod1-primary-channel:     #77fc55;
-				--mod1-secondary-note:      #77ff8a;
-				--mod1-primary-note:        #cdffee;
-				--mod2-secondary-channel:   #993355;
-				--mod2-primary-channel:     #f04960;
-				--mod2-secondary-note:      #f057a0;
-				--mod2-primary-note:        #ffb8de;
-				--mod3-secondary-channel:   #553399;
-				--mod3-primary-channel:     #8855fc;
-				--mod3-secondary-note:      #aa64ff;
-				--mod3-primary-note:	    #f8ddff;
-				--mod4-secondary-channel:   #a86436;
-				--mod4-primary-channel:     #c8a825;
-				--mod4-secondary-note:      #e8ba46;
-				--mod4-primary-note:        #fff6d3;
+				
 			--disabled-note-primary:    #91879f;
 			--disabled-note-secondary:  #6a677a;
 		}
@@ -3318,7 +3599,7 @@ export class ColorConfig {
 		 
 		.beepboxEditor .prompt
 		{
-			background: radial-gradient(farthest-corner at 50% 0px, #1d0700, #110400) !important;
+			background: radial-gradient(farthest-corner at 50% 0px, #27241e, #13120f) !important
 		}
 		 
 		#beepboxEditorContainer {
@@ -3586,17 +3867,13 @@ export class ColorConfig {
 			text-shadow: 0px 0px 2px rgba(255, 255, 255, 0.5);
 		}
 		`,				
-      "Glyde": `
+    "Glyde": `
 	  :root { 
-		--page-margin: #000000; 
 		--song-player-margin: #000;
 		--editor-background: #472434a8; 
-		--hover-preview: white; 
 		--playhead: rgba(255, 255, 255, 0.9); 
 		--primary-text: #ffe5c2; 
 		--secondary-text: #ffcedd; 
-		--inverted-text: black; 
-		--text-selection: rgba(119,68,255,0.99); 
 		--box-selection-fill: #1e0915; 
 		--loop-accent: #ffdeaf; 
 		--link-accent: #df88ff; 
@@ -3707,7 +3984,7 @@ export class ColorConfig {
 			@font-face {
 		   font-family: "Varela";
 		   src:
- 		   url("./image_assets/Varela.ttf") format("truetype") tech(color-COLRv1),
+ 		   url("${ location.pathname.includes("player") ? "." : ""}./image_assets/Varela.ttf") format("truetype") tech(color-COLRv1),
 			}
 
 			/* sets background image */
@@ -3779,10 +4056,9 @@ export class ColorConfig {
 				   }
 
 
-			`,
-			"starry studio": `
+		`,
+	"starry studio": `
 			:root {     
-				--page-margin: black;     
 				--editor-background: rgba(0, 0, 0, 0.65);     
 				--hover-preview: #f8f8f8;     
 				--playhead: rgba(255, 255, 255, 0.8);     
@@ -3911,17 +4187,13 @@ export class ColorConfig {
 			image-rendering: pixelated !important;                 /* Future browsers */
 			image-rendering: optimizeSpeed !important;             /* IE */
 				}
-			`,			
-		"AWeebyssBox": `
+		`,			
+	"AWeebyssBox": `
 			:root {		
 			--page-margin: #1e0915; 		
 			--editor-background: #1e0915; 		
-			--hover-preview: white; 		
 			--playhead: rgba(255, 255, 255, 0.9); 		
-			--primary-text: white; 		
 			--secondary-text: #ffcedd; 		
-			--inverted-text: black;	 		
-			--text-selection: rgba(119,68,255,0.99); 		
 			--box-selection-fill: #1e0915; 		
 			--loop-accent: #873a51; 		
 			--link-accent: #df88ff; 		
@@ -4052,7 +4324,7 @@ export class ColorConfig {
 			}
 
 			#text-content {
-    				border-image-source: url("./image_assets/abyssbox_border.png");
+    				border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_border.png");
     				border-image-slice: 4 fill; 
    				border-image-width: 8px; 
 				border-image-repeat: stretch; 
@@ -4065,7 +4337,7 @@ export class ColorConfig {
     				image-rendering: optimizeSpeed !important;             /* IE */
 				}
 			#beepboxEditorContainer {
-    				border-image-source: url("./image_assets/abyssbox_border.png");
+    				border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_border.png");
     				border-image-slice: 4 fill; 
    				border-image-width: 8px; 
 				border-image-repeat: stretch;
@@ -4079,7 +4351,7 @@ export class ColorConfig {
 
 				}
 			 .beepboxEditor button, .beepboxEditor select, .beepboxEditor .select2-selection__rendered {
-    				border-image-source: url("./image_assets/abyssbox_border.png") !important;
+    				border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_border.png") !important;
     				border-image-slice: 4 fill !important; 
    				border-image-width: 4px !important; 
 				border-image-repeat: stretch !important;
@@ -4097,7 +4369,7 @@ export class ColorConfig {
 				}
 
 				#firstImage {
-					background-image: url("./image_assets/viviandbelle.png") !important;
+					background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/viviandbelle.png") !important;
 					background-repeat: no-repeat !important;
 					background-size: 100% 100% !important;
 				}
@@ -4106,26 +4378,18 @@ export class ColorConfig {
 			@font-face {
 		   font-family: "AbyssType_small";
 		   src:
- 		   url("./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
+ 		   url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
 			}
 
-			
-
-			
-
-		   
-
-			`,
-		"Half-Life": `
+		`,
+	"Half-Life": `
 			:root { 		
 			--page-margin: #0c1012; 		
 			--editor-background: #0c1012; 		
-			--hover-preview: white; 		
 			--playhead: rgba(255, 255, 255, 0.9); 		
 			--primary-text: #ffee00; 		
 			--secondary-text: #ffee00; 		
 			--inverted-text:  #000000;	 		
-			--text-selection: rgba(119,68,255,0.99); 		
 			--box-selection-fill: #ff6f00; 		
 			--loop-accent: #ff6f00; 		
 			--link-accent: #ff6f00; 		
@@ -4249,7 +4513,7 @@ export class ColorConfig {
 		}
 		.instructions-column > section:first-of-type > p:first-of-type:after {
 		display: block;
-		content: url("./image_assets/wide-gordon.png");
+		content: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/wide-gordon.png");
 		width: inherit;
 		height: contain;
 		text-align: center;
@@ -4257,7 +4521,7 @@ export class ColorConfig {
 		}
 		/* sets background image */
 		body {
-		background-image: url("./image_assets/lambda.png") !important;
+		background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/lambda.png") !important;
 		background-size: cover !important;
 		background-position: center !important;
 		background-repeat: no-repeat !important;
@@ -4269,7 +4533,7 @@ export class ColorConfig {
 			@font-face {
 		   font-family: "trebuc";
 		   src:
- 		   url("./image_assets/trebuc.otf") format("opentype") tech(color-COLRv1),
+ 		   url("${ location.pathname.includes("player") ? "." : ""}./image_assets/trebuc.otf") format("opentype") tech(color-COLRv1),
 			}
 
 			html {
@@ -4284,16 +4548,14 @@ export class ColorConfig {
 			}
 
 			`,
-			"Half-Life: Source": `
+	"Half-Life: Source": `
 			:root { 		
 			--page-margin: #0c1012; 		
 			--editor-background: #0c1012; 		
-			--hover-preview: white; 		
 			--playhead: rgba(255, 255, 255, 0.9); 		
 			--primary-text: #ffee00; 		
 			--secondary-text: #ffee00; 		
 			--inverted-text:  #000000;	 		
-			--text-selection: rgba(119,68,255,0.99); 		
 			--box-selection-fill: #ff6f00; 		
 			--loop-accent: #ff6f00; 		
 			--link-accent: #ff6f00; 		
@@ -4417,7 +4679,7 @@ export class ColorConfig {
 		}
 		.instructions-column > section:first-of-type > p:first-of-type:after {
 		display: block;
-		content: url("./image_assets/wide-gordon.png");
+		content: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/wide-gordon.png");
 		width: inherit;
 		height: contain;
 		text-align: center;
@@ -4425,7 +4687,7 @@ export class ColorConfig {
 		}
 		/* sets background image */
 		body {
-		background-image: url("./image_assets/lambda.png") !important;
+		background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/lambda.png") !important;
 		background-position: center;
 		background-repeat: repeat;
 			}
@@ -4468,7 +4730,7 @@ export class ColorConfig {
 			}
 
 			`,
-		"Scratch": `
+	"Scratch": `
 		:root {
 			--page-margin: #4d97ff40;
 			--editor-background: #f6e5fa;
@@ -4487,7 +4749,6 @@ export class ColorConfig {
 			--tonic: #855cd6;
 			--fifth-note: #7e7e7e;
 			--third-note: #d2bddd;
-			--use-color-formula: false;
 			--pitch-channel-limit: 10;
 			--track-editor-bg-pitch: #fff;
 			--track-editor-bg-pitch-dim: #c7c7c7;
@@ -4507,7 +4768,6 @@ export class ColorConfig {
 			--white-piano-key: #fff;
 			--black-piano-key: #000;
 			--white-piano-key-text: #000;
-			--black-piano-key-text: #fff;
 			--note-flash: #4cbf56;
 			--note-flash-secondary: #b84848;
 			--oscilloscope-line-L: #d587e6;
@@ -4798,7 +5058,7 @@ export class ColorConfig {
 			border-radius: 0px !important;
 		  }
 		`,
-		"Scratch Addons": `
+	"Scratch Addons": `
 		:root {
 			--page-margin: #111111;
 			--editor-background: #f6e5fa;
@@ -4817,7 +5077,7 @@ export class ColorConfig {
 			--tonic: #855cd6;
 			--fifth-note: #2e4274;
 			--third-note: #547580;
-			--use-color-formula: false;
+			
 			--pitch-channel-limit: 10;
 			--track-editor-bg-pitch: #393939;
 			--track-editor-bg-pitch-dim: #21211F;
@@ -4837,7 +5097,7 @@ export class ColorConfig {
 			--white-piano-key: #fff;
 			--black-piano-key: #000;
 			--white-piano-key-text: #000;
-			--black-piano-key-text: #fff;
+			
 			--note-flash: #ff0;
 			--note-flash-secondary: #ff7b00;
 			--oscilloscope-line-L: #d587e6;
@@ -5096,16 +5356,16 @@ export class ColorConfig {
 			border-radius: 0px !important;
 		  }
 		`,
-		"Doom 1993": `
+	"Doom 1993": `
 			:root { 		
 			--page-margin: #470000; 		
 			--editor-background: #470000; 		
-			--hover-preview: white; 		
+			 		
 			--playhead: rgba(255, 255, 255, 0.9); 		
 			--primary-text: #ffffff; 		
 			--secondary-text: #ffffff; 		
 			--inverted-text:  #000000;	 		
-			--text-selection: rgba(119,68,255,0.99); 		
+			 		
 			--box-selection-fill: #ff6f00; 		
 			--loop-accent: #ff0000; 		
 			--link-accent: #962727; 		
@@ -5230,12 +5490,12 @@ export class ColorConfig {
 		}
 		#text-content > section > h1 {
 		margin: auto;
-		content: url("./image_assets/AbyssBox_DOOM.png");
+		content: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/AbyssBox_DOOM.png");
 		}
 				
 				/* sets background image */
 		body {
-		background-image: url("./image_assets/doomsky.png") !important;
+		background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/doomsky.png") !important;
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
@@ -5248,7 +5508,7 @@ export class ColorConfig {
 			@font-face {
 		   font-family: "doomfont";
 		   src:
- 		   url("./image_assets/doomfont.otf") format("opentype") tech(color-COLRv1),
+ 		   url("${ location.pathname.includes("player") ? "." : ""}./image_assets/doomfont.otf") format("opentype") tech(color-COLRv1),
 			}
 
 			html {
@@ -5259,7 +5519,7 @@ export class ColorConfig {
 			}
 
 			`,
-			"Undertale": `
+	"Undertale": `
 			:root {
 				--page-margin: #000;
 				--editor-background: #000;
@@ -5281,8 +5541,6 @@ export class ColorConfig {
 				--white-piano-key: #fff;
 				--black-piano-key: #000;
 				--white-piano-key-text: #000;
-				--black-piano-key-text: #fff;
-				--use-color-formula: false;
 			--pitch-channel-limit: 10;
 				--track-editor-bg-pitch: #8b8b8b;
 				--track-editor-bg-pitch-dim: #000;
@@ -5491,16 +5749,12 @@ export class ColorConfig {
 			padding-bottom: 15px;
 			}
 			`,
-			"Yume Nikki": `
-						:root {		
+	"Yume Nikki": `
+		    :root {		
 			--page-margin: #000000; 		
 			--editor-background: #000000; 		
-			--hover-preview: white; 		
 			--playhead: rgba(255, 255, 255, 0.9); 		
-			--primary-text: white; 		
 			--secondary-text: #ffcedd; 		
-			--inverted-text: black;	 		
-			--text-selection: rgba(119,68,255,0.99); 		
 			--box-selection-fill: #1e0915; 		
 			--loop-accent: #7b2442; 		
 			--link-accent: #f588ff; 		
@@ -5515,8 +5769,6 @@ export class ColorConfig {
 			--third-note: #481325;	
 			--white-piano-key: #cca5c7; 		
 			--black-piano-key: #402f2f;
-			--white-piano-key-text: #131200;		
-			--black-piano-key-text: #fff;		 		
 			--use-color-formula: true; 		
 			--track-editor-bg-pitch: #731b50; 		
 			--track-editor-bg-pitch-dim: #260019; 		
@@ -5638,8 +5890,8 @@ export class ColorConfig {
 		--file-page-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-file.png");
 		--edit-pencil-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-edit.png");
 		--preferences-gear-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-preferences.png");
-		--instrument-copy-symbol: url("./image_assets/icon-copy.png");
-		--instrument-paste-symbol: url("./image_assets/icon-paste.png");
+		--instrument-copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+		--instrument-paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
 		--play-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-play.png");
 		--pause-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-pause.png");
 		--record-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-record.png");
@@ -5654,21 +5906,21 @@ export class ColorConfig {
 		--export-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-export.png");
 		--export-instrument-symbol: var(--export-symbol);
 		--import-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-import.png");
-		--undo-symbol: url("./image_assets/icon-undo.png");
-		--redo-symbol: url("./image_assets/icon-redo.png");
-		--copy-symbol: url("./image_assets/icon-copy.png");
-		--paste-symbol: url("./image_assets/icon-paste.png");
-		--insert-channel-symbol: url("./image_assets/icon-insertChannel.png");
-		--delete-channel-symbol: url("./image_assets/icon-deleteChannel.png");
-		--select-all-symbol: url("./image_assets/icon-SelectAll.png");
-		--duplicate-symbol: url("./image_assets/icon-duplicate.png");
-		--notes-up-symbol: url("./image_assets/moveNotesUp.png");
-		--notes-down-symbol: url("./image_assets/moveNotesDown.png");
-		--loop-bar-symbol: url("./image_assets/icon-singleBarLoop.png");
-		--fullscreen-symbol: url("./image_assets/icon-fullscreen.png");
-		--loop-within-bar-symbol: url("./image_assets/icon-loop-bar.png");
-		--loop-full-song-symbol: url("./image_assets/icon-loop-song.png");
-		--dont-loop-symbol: url("./image_assets/icon-loop-once.png");
+		--undo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-undo.png");
+		--redo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-redo.png");
+		--copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+		--paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
+		--insert-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-insertChannel.png");
+		--delete-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-deleteChannel.png");
+		--select-all-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-SelectAll.png");
+		--duplicate-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-duplicate.png");
+		--notes-up-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesUp.png");
+		--notes-down-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesDown.png");
+		--loop-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-singleBarLoop.png");
+		--fullscreen-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-fullscreen.png");
+		--loop-within-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-bar.png");
+		--loop-full-song-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-song.png");
+		--dont-loop-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-once.png");
 		}
 		
 		.spIcon {
@@ -5801,7 +6053,7 @@ export class ColorConfig {
 			--ui-widget-background: #4a0008;
 			}
 			`,
-      "Windows Xp": `
+    "Windows Xp": `
 			:root {		
 			--page-margin: #edead9; 		
 			--editor-background: #faf9f2; 		
@@ -5809,8 +6061,6 @@ export class ColorConfig {
 			--playhead: #000; 		
 			--primary-text: #231f20; 		
 			--secondary-text: #231f20; 		
-			--inverted-text: black;	 		
-			--text-selection: rgba(119,68,255,0.99); 		
 			--box-selection-fill: #1e0915; 		
 			--loop-accent: #003399; 		
 			--link-accent: #003399; 		
@@ -5934,7 +6184,7 @@ export class ColorConfig {
 				@font-face {
 					font-family: "tahoma";
 					src:
-					 url("./image_assets/tahoma.otf") format("opentype") tech(color-COLRv1),
+					 url("${ location.pathname.includes("player") ? "." : ""}./image_assets/tahoma.otf") format("opentype") tech(color-COLRv1),
 					 image-rendering: -moz-crisp-edges !important;         /* Firefox */
 					 image-rendering: -webkit-optimize-contrast !important; /* Webkit (Chrome/Safari) */
 					 image-rendering: -o-crisp-edges !important;            /* Opera */
@@ -6102,21 +6352,21 @@ export class ColorConfig {
 				}
 
 		* {
-		cursor: url("./image_assets/xpcursor.png"), auto !important;
-		--play-symbol:url("./image_assets/xpPlay.png");
-		--pause-symbol:url("./image_assets/xpPause.png");
-		--record-symbol:url("./image_assets/xpRecord.png");
-		--stop-symbol:url("./image_assets/xpStop.png");
-		--prev-bar-symbol:url("./image_assets/xpBackward.png");
-		--next-bar-symbol:url("./image_assets/xpForward.png");
-		--file-page-symbol: url("./image_assets/xpFile.png");
-		--edit-pencil-symbol: url("./image_assets/xpEdit.png");
-		--preferences-gear-symbol: url("./image_assets/xpPreferences.png");
-		--muted-symbol: url("./image_assets/xpSpeakerMute.png");
-		--unmuted-symbol: url("./image_assets/xpSpeaker.png");
-		--volume-symbol: url("./image_assets/xpSpeaker.png");
-		--zoom-in-symbol: url("./image_assets/xpZoomIn.png");
-		--zoom-out-symbol: url("./image_assets/xpZoomOut.png");
+		cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpcursor.png"), auto !important;
+		--play-symbol:url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpPlay.png");
+		--pause-symbol:url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpPause.png");
+		--record-symbol:url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpRecord.png");
+		--stop-symbol:url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpStop.png");
+		--prev-bar-symbol:url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpBackward.png");
+		--next-bar-symbol:url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpForward.png");
+		--file-page-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpFile.png");
+		--edit-pencil-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpEdit.png");
+		--preferences-gear-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpPreferences.png");
+		--muted-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpSpeakerMute.png");
+		--unmuted-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpSpeaker.png");
+		--volume-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpSpeaker.png");
+		--zoom-in-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpZoomIn.png");
+		--zoom-out-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpZoomOut.png");
 		}
 
 		.beepboxEditor button,
@@ -6143,7 +6393,7 @@ export class ColorConfig {
 			}
 
 		div.mute-button::before {
-			background-image: url("./image_assets/xpSpeaker.png") !important;
+			background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpSpeaker.png") !important;
 			background-size: 120% !important;
 			background-position-x: center !important;
 			background-position-y: center !important;
@@ -6157,7 +6407,7 @@ export class ColorConfig {
 		}
 
 		div.mute-button.muted::before {
-			background-image: url("./image_assets/xpSpeakerMute.png") !important;
+			background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpSpeakerMute.png") !important;
 			background-size: 120% !important;
 			background-position-x: center !important;
 			background-position-y: center !important;
@@ -6171,7 +6421,7 @@ export class ColorConfig {
 		}
 
 		button.recordButton::Before {
-			background-image: url("./image_assets/xpRecord.png") !important;
+			background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpRecord.png") !important;
 			background-size: 64% !important;
 			background-position: center !important;
 			background-repeat: no-repeat !important;
@@ -6185,7 +6435,7 @@ export class ColorConfig {
 		}
 
 		button.stopButton::Before {
-			background-image: url("./image_assets/xpStop.png") !important;
+			background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpStop.png") !important;
 			background-size: 64% !important;
 			background-position: center !important;
 			background-repeat: no-repeat !important;
@@ -6199,7 +6449,7 @@ export class ColorConfig {
 		}
 
 		button.pauseButton::Before {
-			background-image: url("./image_assets/xpPause.png") !important;
+			background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpPause.png") !important;
 			background-size: 64% !important;
 			background-position: center !important;
 			background-repeat: no-repeat !important;
@@ -6213,7 +6463,7 @@ export class ColorConfig {
 		}
 
 		.beepboxEditor span.volume-speaker {
-			background-image: url("./image_assets/xpSpeaker.png");
+			background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpSpeaker.png");
 			background-position: center !important;
 			background-repeat: no-repeat !important;
 
@@ -6226,7 +6476,7 @@ export class ColorConfig {
 
 		div.selectContainer.menu.file::before {
 
-			background-image: url("./image_assets/xpFile.png");
+			background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpFile.png");
 			background-size: 64%;
 			background-position-x: center;
 			background-position-y: center;
@@ -6240,7 +6490,7 @@ export class ColorConfig {
 
 		div.selectContainer.menu.edit::before {
 
-			background-image: url("./image_assets/xpEdit.png");
+			background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpEdit.png");
 			background-size: 64%;
 			background-position-x: center;
 			background-position-y: center;
@@ -6253,7 +6503,7 @@ export class ColorConfig {
 		}
 		div.selectContainer.menu.preferences::before {
 
-			background-image: url("./image_assets/xpPreferences.png");
+			background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpPreferences.png");
 			background-size: 64%;
 			background-position-x: center;
 			background-position-y: center;
@@ -6266,7 +6516,7 @@ export class ColorConfig {
 		}
 		button.playButton::before {
 
-			background-image: url("./image_assets/xpPlay.png") !important;
+			background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpPlay.png") !important;
 			background-size: 64% !important;
 			background-position: center !important;
 
@@ -6279,7 +6529,7 @@ export class ColorConfig {
 		}
 
 		.beepboxEditor button.prevBarButton::before {
-			background-image: url("./image_assets/xpBackward.png") !important;
+			background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpBackward.png") !important;
 			background-size: 64% !important;
 			background-position: center !important;
 
@@ -6293,7 +6543,7 @@ export class ColorConfig {
 		}
 
 		.beepboxEditor button.nextBarButton::before {
-			background-image: url("./image_assets/xpForward.png") !important;
+			background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpForward.png") !important;
 			background-size: 64% !important;
 			background-position: center !important;
 
@@ -6307,7 +6557,7 @@ export class ColorConfig {
 		}
 
 		.beepboxEditor .zoomInButton::before {
-			background-image: url("./image_assets/xpZoomIn.png") !important;
+			background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpZoomIn.png") !important;
 			background-position: center !important;
 
 
@@ -6320,7 +6570,7 @@ export class ColorConfig {
 		}
 
 		.beepboxEditor .zoomOutButton::before {
-			background-image: url("./image_assets/xpZoomOut.png") !important;
+			background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpZoomOut.png") !important;
 			background-position: center !important;
 
 
@@ -6333,7 +6583,7 @@ export class ColorConfig {
 		}
 
 		.beepboxEditor input[type="range"]::-moz-range-thumb {
-			background-image: url("./image_assets/scrollbar.png") !important;
+			background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/scrollbar.png") !important;
 			background-position: center !important;
 			background-size: inherit !important;
 
@@ -6355,12 +6605,12 @@ export class ColorConfig {
 		}
 		#text-content > section > h1 {
 		margin: auto;
-		content: url("./image_assets/AbyssBox_XP.png");
+		content: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/AbyssBox_XP.png");
 		}
 
 				/* sets background image */
 		body {
-		background-image: url("./image_assets/xphills.png") !important;
+		background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xphills.png") !important;
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
@@ -6390,7 +6640,7 @@ export class ColorConfig {
 				margin-top: 15px;
 				}
 			#beepboxEditorContainer {
-    				border-image-source: url("./image_assets/xptextbg.png");
+    				border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xptextbg.png");
     				border-image-slice: 11 fill; 
    				border-image-width: 11px; 
 				border-image-repeat: stretch;
@@ -6445,7 +6695,7 @@ export class ColorConfig {
 			}
 
 			#firstImage {
-				background-image: url("./image_assets/xpsongeditorbg.png") !important;
+				background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpsongeditorbg.png") !important;
 				background-repeat: no-repeat !important;
 				background-size: 100% 100% !important;
 			}
@@ -6470,7 +6720,7 @@ export class ColorConfig {
 			}
 			
 			.beepboxEditor select:focus {
-					border-image-source: url("./image_assets/xpbuttonpressedbg.png");
+					border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpbuttonpressedbg.png");
 					border-image-slice: 4 fill; 
 					border-image-width: 4px; 
 					border-image-repeat: repeat;
@@ -6487,7 +6737,7 @@ export class ColorConfig {
 					border-radius: 0px;
 					width: 13px !important;
 					height: 13px !important;
-					background-image:url("./image_assets/xpCheckmarkBlank.png");
+					background-image:url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpCheckmarkBlank.png");
 					background-repeat:no-repeat;
 
 					image-rendering: -moz-crisp-edges !important;         /* Firefox */
@@ -6512,7 +6762,7 @@ export class ColorConfig {
 					text-align: center;
 					content: "";
 					background-repeat:no-repeat;
-					background-image:url("./image_assets/xpCheckmark.png");
+					background-image:url("${ location.pathname.includes("player") ? "." : ""}./image_assets/xpCheckmark.png");
 					image-rendering: -moz-crisp-edges !important;         /* Firefox */
 					image-rendering: -webkit-optimize-contrast !important; /* Webkit (Chrome/Safari) */
 					image-rendering: -o-crisp-edges !important;            /* Opera */
@@ -6599,12 +6849,10 @@ export class ColorConfig {
 
 
 			`,
-			"corporate dark": `
+	"corporate dark": `
 			:root {
 			--page-margin: #1f1f1f;
 			--editor-background: #1f1f1f;
-			--hover-preview: white;
-			--playhead: white;
 			--primary-text: #e8e8e8;
 			--secondary-text: #8c8c8c;
 			--inverted-text: #1D1C1D;
@@ -6622,15 +6870,12 @@ export class ColorConfig {
 			--black-piano-key: #1D1C1D;
 			--white-piano-key-text: #1D1C1D;
 			--black-piano-key-text: white;
-			--use-color-formula: false;
 			--track-editor-bg-pitch: #303134;
 			--track-editor-bg-pitch-dim: #1d1e20;
 			--track-editor-bg-noise: #303134;
 			--track-editor-bg-noise-dim: #1d1e20;
 			--track-editor-bg-mod: #46524a;
 			--track-editor-bg-mod-dim: #2c352f;
-			--multiplicative-mod-slider: #456;
-			--overwriting-mod-slider: #654;
 			--indicator-primary: #C249DD;
 			--indicator-secondary: #602670;
 			--select2-opt-group: #474747;
@@ -6655,32 +6900,8 @@ export class ColorConfig {
 			--pitch4-primary-channel:   #E01E5A;
 			--pitch4-secondary-note:    #821237;
 			--pitch4-primary-note:      #E01E5A;
-			--pitch5-secondary-channel: #D020D0;
-			--pitch5-primary-channel:   #FF90FF;
-			--pitch5-secondary-note:    #E040E0;
-			--pitch5-primary-note:      #FFC0FF;
-			--pitch6-secondary-channel: #7777B0;
-			--pitch6-primary-channel:   #A0A0FF;
-			--pitch6-secondary-note:    #8888D0;
-			--pitch6-primary-note:      #D0D0FF;
-			--pitch7-secondary-channel: #8AA100;
-			--pitch7-primary-channel:   #DEFF25;
-			--pitch7-secondary-note:    #AAC700;
-			--pitch7-primary-note:      #E6FF92;
-			--pitch8-secondary-channel: #DF0019;
-			--pitch8-primary-channel:   #FF98A4;
-			--pitch8-secondary-note:    #FF4E63;
-			--pitch8-primary-note:      #FFB2BB;
-			--pitch9-secondary-channel: #00A170;
-			--pitch9-primary-channel:   #50FFC9;
-			--pitch9-secondary-note:    #00C78A;
-			--pitch9-primary-note:      #83FFD9;
-			--pitch10-secondary-channel:#A11FFF;
-			--pitch10-primary-channel:  #CE8BFF;
-			--pitch10-secondary-note:   #B757FF;
-			--pitch10-primary-note:     #DFACFF;
 			--noise1-secondary-channel: #424242;
-			--noise1-primary-channel:   #AAAAAA;
+			
 			--noise1-secondary-note:    #424242;
 			--noise1-primary-note:      #AAAAAA;
 			--noise2-secondary-channel: #5E3A2D;
@@ -6691,36 +6912,17 @@ export class ColorConfig {
 			--noise3-primary-channel:   #78D7DD;
 			--noise3-secondary-note:    #32595B;
 			--noise3-primary-note:      #78D7DD;
-			--noise4-secondary-channel: #7A4F9A;
-			--noise4-primary-channel:   #AF82D2;
-			--noise4-secondary-note:    #9E71C1;
-			--noise4-primary-note:      #D4C1EA;
-			--noise5-secondary-channel: #607837;
-			--noise5-primary-channel:   #A2BB77;
-			--noise5-secondary-note:    #91AA66;
-			--noise5-primary-note:      #C5E2B2;
-			--mod1-secondary-channel:   #339955;
-			--mod1-primary-channel:     #77fc55;
-			--mod1-secondary-note:      #77ff8a;
-			--mod1-primary-note:        #cdffee;
-			--mod2-secondary-channel:   #993355;
-			--mod2-primary-channel:     #f04960;
-			--mod2-secondary-note:      #f057a0;
-			--mod2-primary-note:        #ffb8de;
-			--mod3-secondary-channel:   #553399;
-			--mod3-primary-channel:     #8855fc;
-			--mod3-secondary-note:      #aa64ff;
-			--mod3-primary-note:	    #f8ddff;
-			--mod4-secondary-channel:   #a86436;
-			--mod4-primary-channel:     #c8a825;
-			--mod4-secondary-note:      #e8ba46;
-			--mod4-primary-note:        #fff6d3;
-			--mod-label-primary:        #999;
-			--mod-label-secondary-text: #333;
-			--mod-label-primary-text:   black;
-			--disabled-note-primary:    #999;
-			--disabled-note-secondary:  #666;
+			
 			--mod-title: #1D1C1D;
+			}
+
+			.beepboxEditor .effectExt {
+				margin-top: 8px;
+				margin-bottom: 8px;
+				background: #151516;
+				padding: 4px;
+				border-radius: 7px;
+				border-top: none !important;
 			}
 
 			.channelBox {
@@ -6741,12 +6943,10 @@ export class ColorConfig {
 			border-radius: 4px !important;
 			background-color: #1d1e20 !important;
 			}`,
-			"corporate light": `
+	"corporate light": `
 			:root {
 			--page-margin: white;
 			--editor-background: white;
-			--hover-preview: white;
-			--playhead: white;
 			--primary-text: #1D1C1D;
 			--secondary-text: #A5A19B;
 			--inverted-text: #1D1C1D;
@@ -6764,15 +6964,13 @@ export class ColorConfig {
 			--black-piano-key: #1D1C1D;
 			--white-piano-key-text: #1D1C1D;
 			--black-piano-key-text: white;
-			--use-color-formula: false;
+			
 			--track-editor-bg-pitch: #E8DED1;
 			--track-editor-bg-pitch-dim: #ecc6ba;
 			--track-editor-bg-noise: #E8DED1;
 			--track-editor-bg-noise-dim: #ecc6ba;
 			--track-editor-bg-mod: #87BB9B;
 			--track-editor-bg-mod-dim: #6baa83;
-			--multiplicative-mod-slider: #456;
-			--overwriting-mod-slider: #654;
 			--indicator-primary: #C249DD;
 			--indicator-secondary: #602670;
 			--select2-opt-group: #474747;
@@ -6797,32 +6995,8 @@ export class ColorConfig {
 			--pitch4-primary-channel:   #E01E5A;
 			--pitch4-secondary-note:    #821237;
 			--pitch4-primary-note:      #E01E5A;
-			--pitch5-secondary-channel: #D020D0;
-			--pitch5-primary-channel:   #FF90FF;
-			--pitch5-secondary-note:    #E040E0;
-			--pitch5-primary-note:      #FFC0FF;
-			--pitch6-secondary-channel: #7777B0;
-			--pitch6-primary-channel:   #A0A0FF;
-			--pitch6-secondary-note:    #8888D0;
-			--pitch6-primary-note:      #D0D0FF;
-			--pitch7-secondary-channel: #8AA100;
-			--pitch7-primary-channel:   #DEFF25;
-			--pitch7-secondary-note:    #AAC700;
-			--pitch7-primary-note:      #E6FF92;
-			--pitch8-secondary-channel: #DF0019;
-			--pitch8-primary-channel:   #FF98A4;
-			--pitch8-secondary-note:    #FF4E63;
-			--pitch8-primary-note:      #FFB2BB;
-			--pitch9-secondary-channel: #00A170;
-			--pitch9-primary-channel:   #50FFC9;
-			--pitch9-secondary-note:    #00C78A;
-			--pitch9-primary-note:      #83FFD9;
-			--pitch10-secondary-channel:#A11FFF;
-			--pitch10-primary-channel:  #CE8BFF;
-			--pitch10-secondary-note:   #B757FF;
-			--pitch10-primary-note:     #DFACFF;
 			--noise1-secondary-channel: #424242;
-			--noise1-primary-channel:   #AAAAAA;
+			
 			--noise1-secondary-note:    #424242;
 			--noise1-primary-note:      #AAAAAA;
 			--noise2-secondary-channel: #5E3A2D;
@@ -6833,36 +7007,17 @@ export class ColorConfig {
 			--noise3-primary-channel:   #78D7DD;
 			--noise3-secondary-note:    #32595B;
 			--noise3-primary-note:      #78D7DD;
-			--noise4-secondary-channel: #7A4F9A;
-			--noise4-primary-channel:   #AF82D2;
-			--noise4-secondary-note:    #9E71C1;
-			--noise4-primary-note:      #D4C1EA;
-			--noise5-secondary-channel: #607837;
-			--noise5-primary-channel:   #A2BB77;
-			--noise5-secondary-note:    #91AA66;
-			--noise5-primary-note:      #C5E2B2;
-			--mod1-secondary-channel:   #339955;
-			--mod1-primary-channel:     #77fc55;
-			--mod1-secondary-note:      #77ff8a;
-			--mod1-primary-note:        #cdffee;
-			--mod2-secondary-channel:   #993355;
-			--mod2-primary-channel:     #f04960;
-			--mod2-secondary-note:      #f057a0;
-			--mod2-primary-note:        #ffb8de;
-			--mod3-secondary-channel:   #553399;
-			--mod3-primary-channel:     #8855fc;
-			--mod3-secondary-note:      #aa64ff;
-			--mod3-primary-note:	    #f8ddff;
-			--mod4-secondary-channel:   #a86436;
-			--mod4-primary-channel:     #c8a825;
-			--mod4-secondary-note:      #e8ba46;
-			--mod4-primary-note:        #fff6d3;
-			--mod-label-primary:        #999;
-			--mod-label-secondary-text: #333;
-			--mod-label-primary-text:   black;
-			--disabled-note-primary:    #999;
-			--disabled-note-secondary:  #666;
+			
 			--mod-title: #1D1C1D;
+			}
+
+			.beepboxEditor .effectExt {
+				margin-top: 8px;
+				margin-bottom: 8px;
+				background: #E3E1DE;
+				padding: 4px;
+				border-radius: 7px;
+				border-top: none !important;
 			}
 
 			.channelBox {
@@ -6883,17 +7038,11 @@ export class ColorConfig {
 			border-radius: 4px !important;
 			background-color: #dbd2c5 !important;
 			}`,
-			"Terminal 2.0 (AB)": `
+	"Terminal 2.0 (AB)": `
 			:root { 
-			--page-margin: black; 
-			--editor-background: black; 
-			--hover-preview: white; 
-			--playhead: white; 
 			--primary-text: #26ff00; 
 			--secondary-text: #0d6d00; 
 			--inverted-text: #000000; 
-			--text-selection: rgba(119,68,255,0.99); 
-			--box-selection-fill: rgba(255,255,255,0.2); 
 			--loop-accent: #1eff00; 
 			--link-accent: #8dff7e; 
 			--ui-widget-background: #000000; 
@@ -6904,14 +7053,10 @@ export class ColorConfig {
 			--third-note: #2f571f8f;
 			--white-piano-key: #ffffff; 
 			--black-piano-key: #000000; 
-			--white-piano-key-text: #131200; 
-			--black-piano-key-text: #fff; 
-			--use-color-formula: false;
 			--pitch-channel-limit: 10; 
 			--track-editor-bg-pitch: #152912; 
 			--track-editor-bg-pitch-dim: #091307; 
 			--track-editor-bg-noise: #1a1a1a; 
-			--track-editor-bg-noise-dim: #333; 
 			--track-editor-bg-mod: #000000; 
 			--track-editor-bg-mod-dim: #000000; 
 			--multiplicative-mod-slider: #073c00; 
@@ -6923,39 +7068,39 @@ export class ColorConfig {
 			--mute-button-normal: #00ff44; 
 			--mute-button-mod: #44ff00; 
 			--progress-bar: #00ff00;
-			--pitch1-secondary-channel: #0099A1; 
+			 
 			--pitch1-primary-channel: #25F3FF; 
 			--pitch1-secondary-note: #00BDC7; 
 			--pitch1-primary-note: #92F9FF; 
-			--pitch2-secondary-channel: #A1A100; 
+			 
 			--pitch2-primary-channel: #FFFF25; 
 			--pitch2-secondary-note: #C7C700; 
 			--pitch2-primary-note: #FFFF92; 
-			--pitch3-secondary-channel: #C75000; 
+			 
 			--pitch3-primary-channel: #FF9752; 
 			--pitch3-secondary-note: #FF771C; 
 			--pitch3-primary-note: #FFCDAB; 
-			--pitch4-secondary-channel: #00A100; 
+			 
 			--pitch4-primary-channel: #50FF50; 
 			--pitch4-secondary-note: #00C700; 
 			--pitch4-primary-note: #A0FFA0; 
-			--pitch5-secondary-channel: #D020D0; 
+			 
 			--pitch5-primary-channel: #FF90FF; 
 			--pitch5-secondary-note: #E040E0; 
 			--pitch5-primary-note: #FFC0FF; 
-			--pitch6-secondary-channel: #7777B0; 
+			 
 			--pitch6-primary-channel: #A0A0FF; 
 			--pitch6-secondary-note: #8888D0; 
 			--pitch6-primary-note: #D0D0FF; 
-			--pitch7-secondary-channel: #8AA100; 
+			 
 			--pitch7-primary-channel: #DEFF25; 
 			--pitch7-secondary-note: #AAC700; 
 			--pitch7-primary-note: #E6FF92; 
-			--pitch8-secondary-channel: #DF0019; 
+			 
 			--pitch8-primary-channel: #FF98A4; 
 			--pitch8-secondary-note: #FF4E63; 
 			--pitch8-primary-note: #FFB2BB; 
-			--pitch9-secondary-channel: #00A170; 
+			 
 			--pitch9-primary-channel: #50FFC9; 
 			--pitch9-secondary-note: #00C78A; 
 			--pitch9-primary-note: #83FFD9; 
@@ -6963,23 +7108,23 @@ export class ColorConfig {
 			--pitch10-primary-channel: #CE8BFF; 
 			--pitch10-secondary-note: #B757FF; 
 			--pitch10-primary-note: #DFACFF; 
-			--noise1-secondary-channel: #6F6F6F; 
+			 
 			--noise1-primary-channel: #AAAAAA; 
 			--noise1-secondary-note: #A7A7A7; 
 			--noise1-primary-note: #E0E0E0; 
-			--noise2-secondary-channel: #996633; 
+			 
 			--noise2-primary-channel: #DDAA77; 
 			--noise2-secondary-note: #CC9966; 
 			--noise2-primary-note: #F0D0BB; 
-			--noise3-secondary-channel: #4A6D8F; 
+			 
 			--noise3-primary-channel: #77AADD; 
 			--noise3-secondary-note: #6F9FCF; 
 			--noise3-primary-note: #BBD7FF; 
-			--noise4-secondary-channel: #7A4F9A; 
+			 
 			--noise4-primary-channel: #AF82D2; 
 			--noise4-secondary-note: #9E71C1; 
 			--noise4-primary-note: #D4C1EA; 
-			--noise5-secondary-channel: #607837; 
+			 
 			--noise5-primary-channel: #A2BB77; 
 			--noise5-secondary-note: #91AA66; 
 			--noise5-primary-note: #C5E2B2; 
@@ -7000,7 +7145,7 @@ export class ColorConfig {
 			--mod4-secondary-note: #e8ba46; 
 			--mod4-primary-note: #fff6d3; 
 			--mod-label-primary: #164705; 
-			--mod-label-secondary-text: #333; 
+			 
 			--mod-label-primary-text: #44ff00; 
 			--disabled-note-primary: #999; 
 			--disabled-note-secondary: #666; 
@@ -7015,7 +7160,7 @@ export class ColorConfig {
 						@font-face {
 					   font-family: "Workbench";
 					   src:
-						url("./image_assets/Workbench.ttf") format("truetype") tech(color-COLRv1),
+						url("${ location.pathname.includes("player") ? "." : ""}./image_assets/Workbench.ttf") format("truetype") tech(color-COLRv1),
 						}
 			
 						html {
@@ -7037,19 +7182,15 @@ export class ColorConfig {
 							content: "> AbyssBox Terminal 2.0" !important;
 						}
 			`,
-			"Slushie": `
+	"Slushie": `
 			:root { 
 				--page-margin: #040814; 
 				--editor-background: #040814; 
 				--hover-preview: #c6f7ff; 
-				--playhead: white; 
 				--primary-text: #d3f3ff; 
 				--secondary-text: #6f72b5; 
-				--inverted-text: black; 
-				--text-selection: rgba(119,68,255,0.99); 
 				--box-selection-fill: rgb(43 70 171 / 62%); 
 				--loop-accent: #573ebb; 
-				--link-accent: #98f; 
 				--ui-widget-background: #2e2f44; 
 				--ui-widget-focus: #2b2c46; 
 				--pitch-background: #353654; 
@@ -7058,7 +7199,6 @@ export class ColorConfig {
 				--third-note: #534488; 
 				--white-piano-key: #abbce3; 
 				--black-piano-key: #2f235e; 
-				--use-color-formula: false;
 			--pitch-channel-limit: 10; 
 				--track-editor-bg-pitch: #3a3b5c; 
 				--track-editor-bg-pitch-dim: #1f2036; 
@@ -7158,19 +7298,15 @@ export class ColorConfig {
 				--note-flash: #ffffff; 
 				--note-flash-secondary: #ffffff77; }
 			`,
-			"Slushie Pixel": `
+	"Slushie Pixel": `
 			:root { 
 				--page-margin: #040814; 
 				--editor-background: #040814; 
 				--hover-preview: #c6f7ff; 
-				--playhead: white; 
 				--primary-text: #d3f3ff; 
 				--secondary-text: #6f72b5; 
-				--inverted-text: black; 
-				--text-selection: rgba(119,68,255,0.99); 
 				--box-selection-fill: rgb(43 70 171 / 62%); 
 				--loop-accent: #573ebb; 
-				--link-accent: #98f; 
 				--ui-widget-background: #2e2f44; 
 				--ui-widget-focus: #2b2c46; 
 				--pitch-background: #353654; 
@@ -7180,7 +7316,6 @@ export class ColorConfig {
 				--white-piano-key: #abbce3; 
 				--black-piano-key: #2f235e; 
 				--progress-bar: #716fe3;
-				--use-color-formula: false;
 			--pitch-channel-limit: 10; 
 				--track-editor-bg-pitch: #3a3b5c; 
 				--track-editor-bg-pitch-dim: #1f2036; 
@@ -7285,8 +7420,8 @@ export class ColorConfig {
 				--file-page-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-file.png");
 				--edit-pencil-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-edit.png");
 				--preferences-gear-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-preferences.png");
-				--instrument-copy-symbol: url("./image_assets/icon-copy.png");
-				--instrument-paste-symbol: url("./image_assets/icon-paste.png");
+				--instrument-copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+				--instrument-paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
 				--play-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-play.png");
 				--pause-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-pause.png");
 				--record-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-record.png");
@@ -7301,32 +7436,32 @@ export class ColorConfig {
 				--export-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-export.png");
 				--export-instrument-symbol: var(--export-symbol);
 				--import-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-import.png");
-				--undo-symbol: url("./image_assets/icon-undo.png");
-				--redo-symbol: url("./image_assets/icon-redo.png");
-				--copy-symbol: url("./image_assets/icon-copy.png");
-				--paste-symbol: url("./image_assets/icon-paste.png");
-				--insert-channel-symbol: url("./image_assets/icon-insertChannel.png");
-				--delete-channel-symbol: url("./image_assets/icon-deleteChannel.png");
-				--select-all-symbol: url("./image_assets/icon-SelectAll.png");
-				--duplicate-symbol: url("./image_assets/icon-duplicate.png");
-				--notes-up-symbol: url("./image_assets/moveNotesUp.png");
-				--notes-down-symbol: url("./image_assets/moveNotesDown.png");
-				--loop-bar-symbol: url("./image_assets/icon-singleBarLoop.png");
-				--fullscreen-symbol: url("./image_assets/icon-fullscreen.png");
-				--loop-within-bar-symbol: url("./image_assets/icon-loop-bar.png");
-	--loop-full-song-symbol: url("./image_assets/icon-loop-song.png");
-	--dont-loop-symbol: url("./image_assets/icon-loop-once.png");
+				--undo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-undo.png");
+				--redo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-redo.png");
+				--copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+				--paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
+				--insert-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-insertChannel.png");
+				--delete-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-deleteChannel.png");
+				--select-all-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-SelectAll.png");
+				--duplicate-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-duplicate.png");
+				--notes-up-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesUp.png");
+				--notes-down-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesDown.png");
+				--loop-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-singleBarLoop.png");
+				--fullscreen-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-fullscreen.png");
+				--loop-within-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-bar.png");
+	--loop-full-song-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-song.png");
+	--dont-loop-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-once.png");
 				} 
 					@font-face {
 				   font-family: "AbyssType";
 				   src:
-					url("./image_assets/abysstype.otf") format("opentype") tech(color-COLRv1),
+					url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abysstype.otf") format("opentype") tech(color-COLRv1),
 					}
 			
 					@font-face {
 				   font-family: "AbyssType_small";
 				   src:
-					url("./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
+					url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
 					}
 			
 					body {
@@ -7396,9 +7531,7 @@ export class ColorConfig {
 							border-image-slice: 4 fill !important; 
 						   border-image-width: 4px !important; 
 						border-image-repeat: stretch !important;
-							
-			
-							image-rendering: -moz-crisp-edges !important;         /* Firefox */
+								image-rendering: -moz-crisp-edges !important;         /* Firefox */
 							image-rendering: -webkit-optimize-contrast !important; /* Webkit (Chrome/Safari) */
 							image-rendering: -o-crisp-edges !important;            /* Opera */
 							image-rendering: pixelated !important;                 /* Future browsers */
@@ -7489,126 +7622,9 @@ export class ColorConfig {
 						cursor: url("https://choptop84.github.io/choptop84s-image-repository/slush_pixel_hand.png"), pointer !important;
 					}
 			`,
-			"2012 Video Tutorial": `
+	"2012 Video Tutorial": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-				--loop-accent: #74f;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-				--tonic: #864;
-				--fifth-note: #468;
-				--third-note: #486;
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
 			--pitch-channel-limit: 10;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-				--pitch1-secondary-channel: #0099A1;
-				--pitch1-primary-channel:   #25F3FF;
-				--pitch1-secondary-note:    #00BDC7;
-				--pitch1-primary-note:      #92F9FF;
-				--pitch2-secondary-channel: #A1A100;
-				--pitch2-primary-channel:   #FFFF25;
-				--pitch2-secondary-note:    #C7C700;
-				--pitch2-primary-note:      #FFFF92;
-				--pitch3-secondary-channel: #C75000;
-				--pitch3-primary-channel:   #FF9752;
-				--pitch3-secondary-note:    #FF771C;
-				--pitch3-primary-note:      #FFCDAB;
-				--pitch4-secondary-channel: #00A100;
-				--pitch4-primary-channel:   #50FF50;
-				--pitch4-secondary-note:    #00C700;
-				--pitch4-primary-note:      #A0FFA0;
-				--pitch5-secondary-channel: #D020D0;
-				--pitch5-primary-channel:   #FF90FF;
-				--pitch5-secondary-note:    #E040E0;
-				--pitch5-primary-note:      #FFC0FF;
-				--pitch6-secondary-channel: #7777B0;
-				--pitch6-primary-channel:   #A0A0FF;
-				--pitch6-secondary-note:    #8888D0;
-				--pitch6-primary-note:      #D0D0FF;
-				--pitch7-secondary-channel: #8AA100;
-				--pitch7-primary-channel:   #DEFF25;
-				--pitch7-secondary-note:    #AAC700;
-				--pitch7-primary-note:      #E6FF92;
-				--pitch8-secondary-channel: #DF0019;
-				--pitch8-primary-channel:   #FF98A4;
-				--pitch8-secondary-note:    #FF4E63;
-				--pitch8-primary-note:      #FFB2BB;
-				--pitch9-secondary-channel: #00A170;
-				--pitch9-primary-channel:   #50FFC9;
-				--pitch9-secondary-note:    #00C78A;
-				--pitch9-primary-note:      #83FFD9;
-				--pitch10-secondary-channel:#A11FFF;
-				--pitch10-primary-channel:  #CE8BFF;
-				--pitch10-secondary-note:   #B757FF;
-				--pitch10-primary-note:     #DFACFF;
-				--noise1-secondary-channel: #6F6F6F;
-				--noise1-primary-channel:   #AAAAAA;
-				--noise1-secondary-note:    #A7A7A7;
-				--noise1-primary-note:      #E0E0E0;
-				--noise2-secondary-channel: #996633;
-				--noise2-primary-channel:   #DDAA77;
-				--noise2-secondary-note:    #CC9966;
-				--noise2-primary-note:      #F0D0BB;
-				--noise3-secondary-channel: #4A6D8F;
-				--noise3-primary-channel:   #77AADD;
-				--noise3-secondary-note:    #6F9FCF;
-				--noise3-primary-note:      #BBD7FF;
-				--noise4-secondary-channel: #7A4F9A;
-				--noise4-primary-channel:   #AF82D2;
-				--noise4-secondary-note:    #9E71C1;
-				--noise4-primary-note:      #D4C1EA;
-				--noise5-secondary-channel: #607837;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-          --mod1-secondary-channel:   #339955;
-					--mod1-primary-channel:     #77fc55;
-					--mod1-secondary-note:      #77ff8a;
-					--mod1-primary-note:        #cdffee;
-					--mod2-secondary-channel:   #993355;
-					--mod2-primary-channel:     #f04960;
-					--mod2-secondary-note:      #f057a0;
-					--mod2-primary-note:        #ffb8de;
-					--mod3-secondary-channel:   #553399;
-					--mod3-primary-channel:     #8855fc;
-					--mod3-secondary-note:      #aa64ff;
-					--mod3-primary-note:	    #f8ddff;
-					--mod4-secondary-channel:   #a86436;
-					--mod4-primary-channel:     #c8a825;
-					--mod4-secondary-note:      #e8ba46;
-					--mod4-primary-note:        #fff6d3;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 
 				.overlay {
@@ -7628,126 +7644,9 @@ export class ColorConfig {
 				} 
 
 			`,
-			"I am on fire": `
+	"I am on fire": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-				--loop-accent: #74f;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-				--tonic: #864;
-				--fifth-note: #468;
-				--third-note: #486;
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
 			--pitch-channel-limit: 10;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-				--pitch1-secondary-channel: #0099A1;
-				--pitch1-primary-channel:   #25F3FF;
-				--pitch1-secondary-note:    #00BDC7;
-				--pitch1-primary-note:      #92F9FF;
-				--pitch2-secondary-channel: #A1A100;
-				--pitch2-primary-channel:   #FFFF25;
-				--pitch2-secondary-note:    #C7C700;
-				--pitch2-primary-note:      #FFFF92;
-				--pitch3-secondary-channel: #C75000;
-				--pitch3-primary-channel:   #FF9752;
-				--pitch3-secondary-note:    #FF771C;
-				--pitch3-primary-note:      #FFCDAB;
-				--pitch4-secondary-channel: #00A100;
-				--pitch4-primary-channel:   #50FF50;
-				--pitch4-secondary-note:    #00C700;
-				--pitch4-primary-note:      #A0FFA0;
-				--pitch5-secondary-channel: #D020D0;
-				--pitch5-primary-channel:   #FF90FF;
-				--pitch5-secondary-note:    #E040E0;
-				--pitch5-primary-note:      #FFC0FF;
-				--pitch6-secondary-channel: #7777B0;
-				--pitch6-primary-channel:   #A0A0FF;
-				--pitch6-secondary-note:    #8888D0;
-				--pitch6-primary-note:      #D0D0FF;
-				--pitch7-secondary-channel: #8AA100;
-				--pitch7-primary-channel:   #DEFF25;
-				--pitch7-secondary-note:    #AAC700;
-				--pitch7-primary-note:      #E6FF92;
-				--pitch8-secondary-channel: #DF0019;
-				--pitch8-primary-channel:   #FF98A4;
-				--pitch8-secondary-note:    #FF4E63;
-				--pitch8-primary-note:      #FFB2BB;
-				--pitch9-secondary-channel: #00A170;
-				--pitch9-primary-channel:   #50FFC9;
-				--pitch9-secondary-note:    #00C78A;
-				--pitch9-primary-note:      #83FFD9;
-				--pitch10-secondary-channel:#A11FFF;
-				--pitch10-primary-channel:  #CE8BFF;
-				--pitch10-secondary-note:   #B757FF;
-				--pitch10-primary-note:     #DFACFF;
-				--noise1-secondary-channel: #6F6F6F;
-				--noise1-primary-channel:   #AAAAAA;
-				--noise1-secondary-note:    #A7A7A7;
-				--noise1-primary-note:      #E0E0E0;
-				--noise2-secondary-channel: #996633;
-				--noise2-primary-channel:   #DDAA77;
-				--noise2-secondary-note:    #CC9966;
-				--noise2-primary-note:      #F0D0BB;
-				--noise3-secondary-channel: #4A6D8F;
-				--noise3-primary-channel:   #77AADD;
-				--noise3-secondary-note:    #6F9FCF;
-				--noise3-primary-note:      #BBD7FF;
-				--noise4-secondary-channel: #7A4F9A;
-				--noise4-primary-channel:   #AF82D2;
-				--noise4-secondary-note:    #9E71C1;
-				--noise4-primary-note:      #D4C1EA;
-				--noise5-secondary-channel: #607837;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-          --mod1-secondary-channel:   #339955;
-					--mod1-primary-channel:     #77fc55;
-					--mod1-secondary-note:      #77ff8a;
-					--mod1-primary-note:        #cdffee;
-					--mod2-secondary-channel:   #993355;
-					--mod2-primary-channel:     #f04960;
-					--mod2-secondary-note:      #f057a0;
-					--mod2-primary-note:        #ffb8de;
-					--mod3-secondary-channel:   #553399;
-					--mod3-primary-channel:     #8855fc;
-					--mod3-secondary-note:      #aa64ff;
-					--mod3-primary-note:	    #f8ddff;
-					--mod4-secondary-channel:   #a86436;
-					--mod4-primary-channel:     #c8a825;
-					--mod4-secondary-note:      #e8ba46;
-					--mod4-primary-note:        #fff6d3;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 
 				.overlay {
@@ -7763,126 +7662,9 @@ export class ColorConfig {
 				}
 
 			`,
-			"BeepBox Pixel": `
+	"BeepBox Pixel": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-				--loop-accent: #74f;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-				--tonic: #864;
-				--fifth-note: #468;
-				--third-note: #486;
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
 			--pitch-channel-limit: 10;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-				--pitch1-secondary-channel: #0099A1;
-				--pitch1-primary-channel:   #25F3FF;
-				--pitch1-secondary-note:    #00BDC7;
-				--pitch1-primary-note:      #92F9FF;
-				--pitch2-secondary-channel: #A1A100;
-				--pitch2-primary-channel:   #FFFF25;
-				--pitch2-secondary-note:    #C7C700;
-				--pitch2-primary-note:      #FFFF92;
-				--pitch3-secondary-channel: #C75000;
-				--pitch3-primary-channel:   #FF9752;
-				--pitch3-secondary-note:    #FF771C;
-				--pitch3-primary-note:      #FFCDAB;
-				--pitch4-secondary-channel: #00A100;
-				--pitch4-primary-channel:   #50FF50;
-				--pitch4-secondary-note:    #00C700;
-				--pitch4-primary-note:      #A0FFA0;
-				--pitch5-secondary-channel: #D020D0;
-				--pitch5-primary-channel:   #FF90FF;
-				--pitch5-secondary-note:    #E040E0;
-				--pitch5-primary-note:      #FFC0FF;
-				--pitch6-secondary-channel: #7777B0;
-				--pitch6-primary-channel:   #A0A0FF;
-				--pitch6-secondary-note:    #8888D0;
-				--pitch6-primary-note:      #D0D0FF;
-				--pitch7-secondary-channel: #8AA100;
-				--pitch7-primary-channel:   #DEFF25;
-				--pitch7-secondary-note:    #AAC700;
-				--pitch7-primary-note:      #E6FF92;
-				--pitch8-secondary-channel: #DF0019;
-				--pitch8-primary-channel:   #FF98A4;
-				--pitch8-secondary-note:    #FF4E63;
-				--pitch8-primary-note:      #FFB2BB;
-				--pitch9-secondary-channel: #00A170;
-				--pitch9-primary-channel:   #50FFC9;
-				--pitch9-secondary-note:    #00C78A;
-				--pitch9-primary-note:      #83FFD9;
-				--pitch10-secondary-channel:#A11FFF;
-				--pitch10-primary-channel:  #CE8BFF;
-				--pitch10-secondary-note:   #B757FF;
-				--pitch10-primary-note:     #DFACFF;
-				--noise1-secondary-channel: #6F6F6F;
-				--noise1-primary-channel:   #AAAAAA;
-				--noise1-secondary-note:    #A7A7A7;
-				--noise1-primary-note:      #E0E0E0;
-				--noise2-secondary-channel: #996633;
-				--noise2-primary-channel:   #DDAA77;
-				--noise2-secondary-note:    #CC9966;
-				--noise2-primary-note:      #F0D0BB;
-				--noise3-secondary-channel: #4A6D8F;
-				--noise3-primary-channel:   #77AADD;
-				--noise3-secondary-note:    #6F9FCF;
-				--noise3-primary-note:      #BBD7FF;
-				--noise4-secondary-channel: #7A4F9A;
-				--noise4-primary-channel:   #AF82D2;
-				--noise4-secondary-note:    #9E71C1;
-				--noise4-primary-note:      #D4C1EA;
-				--noise5-secondary-channel: #607837;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-          --mod1-secondary-channel:   #339955;
-					--mod1-primary-channel:     #77fc55;
-					--mod1-secondary-note:      #77ff8a;
-					--mod1-primary-note:        #cdffee;
-					--mod2-secondary-channel:   #993355;
-					--mod2-primary-channel:     #f04960;
-					--mod2-secondary-note:      #f057a0;
-					--mod2-primary-note:        #ffb8de;
-					--mod3-secondary-channel:   #553399;
-					--mod3-primary-channel:     #8855fc;
-					--mod3-secondary-note:      #aa64ff;
-					--mod3-primary-note:	    #f8ddff;
-					--mod4-secondary-channel:   #a86436;
-					--mod4-primary-channel:     #c8a825;
-					--mod4-secondary-note:      #e8ba46;
-					--mod4-primary-note:        #fff6d3;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}		
 				
 				* {
@@ -7890,8 +7672,8 @@ export class ColorConfig {
 					--file-page-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-file.png");
 					--edit-pencil-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-edit.png");
 					--preferences-gear-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-preferences.png");
-					--instrument-copy-symbol: url("./image_assets/icon-copy.png");
-					--instrument-paste-symbol: url("./image_assets/icon-paste.png");
+					--instrument-copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+					--instrument-paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
 					--play-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-play.png");
 					--pause-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-pause.png");
 					--record-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-record.png");
@@ -7906,32 +7688,32 @@ export class ColorConfig {
 					--export-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-export.png");
 					--export-instrument-symbol: var(--export-symbol);
 					--import-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-import.png");
-					--undo-symbol: url("./image_assets/icon-undo.png");
-					--redo-symbol: url("./image_assets/icon-redo.png");
-					--copy-symbol: url("./image_assets/icon-copy.png");
-					--paste-symbol: url("./image_assets/icon-paste.png");
-					--insert-channel-symbol: url("./image_assets/icon-insertChannel.png");
-					--delete-channel-symbol: url("./image_assets/icon-deleteChannel.png");
-					--select-all-symbol: url("./image_assets/icon-SelectAll.png");
-					--duplicate-symbol: url("./image_assets/icon-duplicate.png");
-					--notes-up-symbol: url("./image_assets/moveNotesUp.png");
-					--notes-down-symbol: url("./image_assets/moveNotesDown.png");
-					--loop-bar-symbol: url("./image_assets/icon-singleBarLoop.png");
-					--fullscreen-symbol: url("./image_assets/icon-fullscreen.png");
-					--loop-within-bar-symbol: url("./image_assets/icon-loop-bar.png");
-	--loop-full-song-symbol: url("./image_assets/icon-loop-song.png");
-	--dont-loop-symbol: url("./image_assets/icon-loop-once.png");
+					--undo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-undo.png");
+					--redo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-redo.png");
+					--copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+					--paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
+					--insert-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-insertChannel.png");
+					--delete-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-deleteChannel.png");
+					--select-all-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-SelectAll.png");
+					--duplicate-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-duplicate.png");
+					--notes-up-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesUp.png");
+					--notes-down-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesDown.png");
+					--loop-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-singleBarLoop.png");
+					--fullscreen-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-fullscreen.png");
+					--loop-within-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-bar.png");
+	--loop-full-song-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-song.png");
+	--dont-loop-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-once.png");
 					}
 					
 						@font-face {
 					   font-family: "AbyssType";
 					   src:
-						url("./image_assets/abysstype.otf") format("opentype") tech(color-COLRv1),
+						url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abysstype.otf") format("opentype") tech(color-COLRv1),
 						}
 
 						/* sets background image */
 						body {
-						background-image: url("./image_assets/diamondsbg.gif") !important;
+						background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/diamondsbg.gif") !important;
 						background-position: center;
 						background-repeat: repeat;
 			
@@ -7943,7 +7725,7 @@ export class ColorConfig {
 							}
 			
 						#text-content {
-								border-image-source: url("./image_assets/beepbox_pixel_border.png");
+								border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/beepbox_pixel_border.png");
 								border-image-slice: 4 fill; 
 							   border-image-width: 8px; 
 							border-image-repeat: stretch; 
@@ -7956,7 +7738,7 @@ export class ColorConfig {
 								image-rendering: optimizeSpeed !important;             /* IE */
 							}
 						#beepboxEditorContainer {
-								border-image-source: url("./image_assets/beepbox_pixel_border.png");
+								border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/beepbox_pixel_border.png");
 								border-image-slice: 4 fill; 
 							   border-image-width: 8px; 
 							border-image-repeat: stretch;
@@ -7988,19 +7770,17 @@ export class ColorConfig {
 						button.importInstrumentButton, 
 						.beepboxEditor select, 
 						.beepboxEditor .select2-selection__rendered {
-								border-image-source: url("./image_assets/beepbox_pixel_border.png") !important;
+								border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/beepbox_pixel_border.png") !important;
 								border-image-slice: 4 fill !important; 
 							   border-image-width: 4px !important; 
 							border-image-repeat: stretch !important;
-								
-			
-								image-rendering: -moz-crisp-edges !important;         /* Firefox */
+										image-rendering: -moz-crisp-edges !important;         /* Firefox */
 								image-rendering: -webkit-optimize-contrast !important; /* Webkit (Chrome/Safari) */
 								image-rendering: -o-crisp-edges !important;            /* Opera */
 								image-rendering: pixelated !important;                 /* Future browsers */
 								image-rendering: optimizeSpeed !important;             /* IE */
 			
-								cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+								cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 							}
 			
 						.beepboxEditor .channelBox {
@@ -8049,7 +7829,7 @@ export class ColorConfig {
 						@font-face {
 					   font-family: "AbyssType_small";
 					   src:
-						url("./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
+						url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
 						}
 			
 						html {
@@ -8062,320 +7842,103 @@ export class ColorConfig {
 			
 						.beepboxEditor input[type="range"]::-webkit-slider-thumb
 						{
-							cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+							cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 						}
 						 
 						.beepboxEditor input[type="range"]::-webkit-slider-runnable-track
 						{
-							cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+							cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 						}
 						 
 						.beepboxEditor input[type="range"]:focus::-webkit-slider-runnable-track
 						{
-							cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+							cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 						}
 						 
 						.beepboxEditor input[type="range"]::-ms-thumb
 						{
-							cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+							cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 						}
 						 
 						.beepboxEditor input[type="range"]::-ms-track
 						{
-							cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+							cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 						}
 						 
 						.beepboxEditor input[type="range"]:focus::-ms-track
 						{
-							cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+							cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 						}
 						 
 						.beepboxEditor input[type="range"]::-moz-range-thumb
 						{
-							cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+							cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 						}
 						 
 						.beepboxEditor input[type="range"]::-moz-range-track
 						{
-							cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+							cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 						}
 						 
 						.beepboxEditor input[type="range"]:focus::-moz-range-track
 						{
-							cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+							cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 						}
 						 
 						.beepboxEditor input[type="text"],
 						.beepboxEditor input[type="number"]
 						{
-							cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+							cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 						}
 						 
 						.beepboxEditor input[type="checkbox"]
 						{
-							cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+							cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 						}
 						 
 						.beepboxEditor input[type="checkbox"]:checked
 						{
-							cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+							cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 						}
 						 
 						.beepboxEditor input[type="checkbox"]:checked:after
 						{
-							cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+							cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 						}
 			
 						div.selectRow span {
-							cursor: url("./image_assets/abyssbox_cursor_hand.png"), pointer !important;
+							cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abyssbox_cursor_hand.png"), pointer !important;
 						}
 			
 			`,
-      "dark classic": `
+    "dark classic": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-				--loop-accent: #74f;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-				--tonic: #864;
-				--fifth-note: #468;
-				--third-note: #486;
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
 			--pitch-channel-limit: 10;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-				--pitch1-secondary-channel: #0099A1;
-				--pitch1-primary-channel:   #25F3FF;
-				--pitch1-secondary-note:    #00BDC7;
-				--pitch1-primary-note:      #92F9FF;
-				--pitch2-secondary-channel: #A1A100;
-				--pitch2-primary-channel:   #FFFF25;
-				--pitch2-secondary-note:    #C7C700;
-				--pitch2-primary-note:      #FFFF92;
-				--pitch3-secondary-channel: #C75000;
-				--pitch3-primary-channel:   #FF9752;
-				--pitch3-secondary-note:    #FF771C;
-				--pitch3-primary-note:      #FFCDAB;
-				--pitch4-secondary-channel: #00A100;
-				--pitch4-primary-channel:   #50FF50;
-				--pitch4-secondary-note:    #00C700;
-				--pitch4-primary-note:      #A0FFA0;
-				--pitch5-secondary-channel: #D020D0;
-				--pitch5-primary-channel:   #FF90FF;
-				--pitch5-secondary-note:    #E040E0;
-				--pitch5-primary-note:      #FFC0FF;
-				--pitch6-secondary-channel: #7777B0;
-				--pitch6-primary-channel:   #A0A0FF;
-				--pitch6-secondary-note:    #8888D0;
-				--pitch6-primary-note:      #D0D0FF;
-				--pitch7-secondary-channel: #8AA100;
-				--pitch7-primary-channel:   #DEFF25;
-				--pitch7-secondary-note:    #AAC700;
-				--pitch7-primary-note:      #E6FF92;
-				--pitch8-secondary-channel: #DF0019;
-				--pitch8-primary-channel:   #FF98A4;
-				--pitch8-secondary-note:    #FF4E63;
-				--pitch8-primary-note:      #FFB2BB;
-				--pitch9-secondary-channel: #00A170;
-				--pitch9-primary-channel:   #50FFC9;
-				--pitch9-secondary-note:    #00C78A;
-				--pitch9-primary-note:      #83FFD9;
-				--pitch10-secondary-channel:#A11FFF;
-				--pitch10-primary-channel:  #CE8BFF;
-				--pitch10-secondary-note:   #B757FF;
-				--pitch10-primary-note:     #DFACFF;
-				--noise1-secondary-channel: #6F6F6F;
-				--noise1-primary-channel:   #AAAAAA;
-				--noise1-secondary-note:    #A7A7A7;
-				--noise1-primary-note:      #E0E0E0;
-				--noise2-secondary-channel: #996633;
-				--noise2-primary-channel:   #DDAA77;
-				--noise2-secondary-note:    #CC9966;
-				--noise2-primary-note:      #F0D0BB;
-				--noise3-secondary-channel: #4A6D8F;
-				--noise3-primary-channel:   #77AADD;
-				--noise3-secondary-note:    #6F9FCF;
-				--noise3-primary-note:      #BBD7FF;
-				--noise4-secondary-channel: #7A4F9A;
-				--noise4-primary-channel:   #AF82D2;
-				--noise4-secondary-note:    #9E71C1;
-				--noise4-primary-note:      #D4C1EA;
-				--noise5-secondary-channel: #607837;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-          --mod1-secondary-channel:   #339955;
-					--mod1-primary-channel:     #77fc55;
-					--mod1-secondary-note:      #77ff8a;
-					--mod1-primary-note:        #cdffee;
-					--mod2-secondary-channel:   #993355;
-					--mod2-primary-channel:     #f04960;
-					--mod2-secondary-note:      #f057a0;
-					--mod2-primary-note:        #ffb8de;
-					--mod3-secondary-channel:   #553399;
-					--mod3-primary-channel:     #8855fc;
-					--mod3-secondary-note:      #aa64ff;
-					--mod3-primary-note:	    #f8ddff;
-					--mod4-secondary-channel:   #a86436;
-					--mod4-primary-channel:     #c8a825;
-					--mod4-secondary-note:      #e8ba46;
-					--mod4-primary-note:        #fff6d3;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 			`,
-        "dark competition": `
+    "dark competition": `
 				:root {
-					--page-margin: black;
-					--editor-background: black;
 					--hover-preview: #ddd;
 					--playhead: #ddd;
 					--primary-text: #ddd;
 					--secondary-text: #8e695b;
-					--inverted-text: black;
 					--text-selection: rgba(169,0,255,0.99);
 					--box-selection-fill: rgba(221,221,221,0.2);
 					--loop-accent: #bf15ba;
 					--link-accent: #f888ff;
 					--ui-widget-background: #443a3a;
-					--ui-widget-focus: #777;
 					--pitch-background: #353333;
 					--tonic: #884a44;
 					--fifth-note: #415498;
-					--third-note: #486;
-					--white-piano-key: #bbb;
-					--black-piano-key: #444;
-                    --white-piano-key-text: #131200;
-                    --black-piano-key-text: #fff;
-					--use-color-formula: false;
 			--pitch-channel-limit: 10;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					--pitch1-secondary-channel: #0099a1;
-					--pitch1-primary-channel:   #25f3ff;
-					--pitch1-secondary-note:    #00bdc7;
-					--pitch1-primary-note:      #92f9ff;
-					--pitch2-secondary-channel: #a1a100;
-					--pitch2-primary-channel:   #ffff25;
-					--pitch2-secondary-note:    #c7c700;
-					--pitch2-primary-note:      #ffff92;
-					--pitch3-secondary-channel: #c75000;
-					--pitch3-primary-channel:   #ff9752;
-					--pitch3-secondary-note:    #ff771c;
-					--pitch3-primary-note:      #ffcdab;
-					--pitch4-secondary-channel: #00a100;
-					--pitch4-primary-channel:   #50ff50;
-					--pitch4-secondary-note:    #00c700;
-					--pitch4-primary-note:      #a0ffa0;
-					--pitch5-secondary-channel: #d020d0;
-					--pitch5-primary-channel:   #ff90ff;
-					--pitch5-secondary-note:    #e040e0;
-					--pitch5-primary-note:      #ffc0ff;
-					--pitch6-secondary-channel: #7777b0;
-					--pitch6-primary-channel:   #a0a0ff;
-					--pitch6-secondary-note:    #8888d0;
-					--pitch6-primary-note:      #d0d0ff;
-					--pitch7-secondary-channel: #8AA100;
-					--pitch7-primary-channel:   #DEFF25;
 					--pitch7-secondary-note:	  #AAC700;
 					--pitch7-primary-note:			#E6FF92;
-					--pitch8-secondary-channel: #DF0019;
-					--pitch8-primary-channel:   #FF98A4;
-					--pitch8-secondary-note:    #FF4E63;
-					--pitch8-primary-note:      #FFB2BB;
-					--pitch9-secondary-channel: #00A170;
-					--pitch9-primary-channel:   #50FFC9;
-					--pitch9-secondary-note:    #00C78A;
 					--pitch9-primary-note:			#83FFD9;
-					--pitch10-secondary-channel:#A11FFF;
-					--pitch10-primary-channel:  #CE8BFF;
-					--pitch10-secondary-note:   #B757FF;
-					--pitch10-primary-note:     #DFACFF;
-					--noise1-secondary-channel: #6f6f6f;
-					--noise1-primary-channel:   #aaaaaa;
-					--noise1-secondary-note:    #a7a7a7;
-					--noise1-primary-note:      #e0e0e0;
-					--noise2-secondary-channel: #996633;
-					--noise2-primary-channel:   #ddaa77;
-					--noise2-secondary-note:    #cc9966;
-					--noise2-primary-note:      #f0d0bb;
-					--noise3-secondary-channel: #4a6d8f;
-					--noise3-primary-channel:   #77aadd;
-					--noise3-secondary-note:    #6f9fcf;
-					--noise3-primary-note:      #bbd7ff;
 					--noise4-secondary-channel: #6B3E8E;
-					--noise4-primary-channel:   #AF82D2;
-					--noise4-secondary-note:    #9E71C1;
-					--noise5-secondary-channel: #607837;
-					--noise5-primary-channel:   #A2BB77;
-					--noise5-secondary-note:    #91AA66;
-					--noise5-primary-note:      #C5E2B2;
-					--mod1-secondary-channel:   #339955;
-					--mod1-primary-channel:     #77fc55;
-					--mod1-secondary-note:      #77ff8a;
-					--mod1-primary-note:        #cdffee;
-					--mod2-secondary-channel:   #993355;
-					--mod2-primary-channel:     #f04960;
-					--mod2-secondary-note:      #f057a0;
-					--mod2-primary-note:        #ffb8de;
-					--mod3-secondary-channel:   #553399;
-					--mod3-primary-channel:     #8855fc;
-					--mod3-secondary-note:      #aa64ff;
 					--mod3-primary-note:			  #f8ddff;
-					--mod4-secondary-channel:   #a86436;
-					--mod4-primary-channel:     #c8a825;
-					--mod4-secondary-note:      #e8ba46;
-					--mod4-primary-note:        #fff6d3;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
-
 			}
 		`,
-        "light classic": `
+    "light classic": `
 			:root {
 				-webkit-text-stroke-width: 0.5px;
 				--page-margin: #685d88;
@@ -8397,9 +7960,6 @@ export class ColorConfig {
 				--third-note: #bbf0ce;
 				--white-piano-key: #eee;
 				--black-piano-key: #666;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
 			--pitch-channel-limit: 10;
 					--track-editor-bg-pitch: #ececec;
 					--track-editor-bg-pitch-dim: #fdfdfd;
@@ -8475,31 +8035,15 @@ export class ColorConfig {
 				--noise5-primary-channel:   #87A74F;
 				--noise5-secondary-note:    #ABC183;
 				--noise5-primary-note:      #68784C;
-					--mod1-secondary-channel:   #339955;
 					--mod1-primary-channel:     #77dd55;
-					--mod1-secondary-note:      #77ff8a;
 					--mod1-primary-note:        #2ad84a;
-					--mod2-secondary-channel:   #993355;
-					--mod2-primary-channel:     #f04960;
-					--mod2-secondary-note:      #f057a0;
 					--mod2-primary-note:        #ba124a;
-					--mod3-secondary-channel:   #553399;
-					--mod3-primary-channel:     #8855fc;
-					--mod3-secondary-note:      #aa64ff;
 					--mod3-primary-note:        #7a1caa;
-					--mod4-secondary-channel:   #a86436;
-					--mod4-primary-channel:     #c8a825;
-					--mod4-secondary-note:      #e8ba46;
 					--mod4-primary-note:        #a86810;
 					--mod-label-primary:        #dddddd;
 					--mod-label-secondary-text: #777;
-					--mod-label-primary-text:   black;
 					--disabled-note-primary:    #666;
 					--disabled-note-secondary:  #aaa;
-
-					
-					
-
 			}
 			
 			.promptContainerBG::before {
@@ -8514,19 +8058,13 @@ export class ColorConfig {
 					box-shadow: inset 0 0 0 1px var(--secondary-text);
 				}
 		`,
-        "jummbox classic": `
+    "jummbox classic": `
 				:root {
 					--page-margin: #040410;
 					--editor-background: #040410;
-					--hover-preview: white;
 					--playhead: rgba(255, 255, 255, 0.9);
-					--primary-text: white;
 					--secondary-text: #84859a;
-					--inverted-text: black;
-					--text-selection: rgba(119,68,255,0.99);
 					--box-selection-fill: #044b94;
-					--loop-accent: #74f;
-					--link-accent: #98f;
 					--ui-widget-background: #393e4f;
 					--ui-widget-focus: #6d6886;
 					--pitch-background: #393e4f;
@@ -8535,8 +8073,6 @@ export class ColorConfig {
 					--third-note: #3b4b71;
 					--white-piano-key: #eee;
 					--black-piano-key: #666;
-                    --white-piano-key-text: #131200;
-                    --black-piano-key-text: #fff;
 					--use-color-formula: true;
 					--track-editor-bg-pitch: #393e4f;
 					--track-editor-bg-pitch-dim: #1c1d28;
@@ -8629,13 +8165,9 @@ export class ColorConfig {
 					--mod-primary-note-lum-scale: 0;
 					--disabled-note-primary:    #91879f;
 					--disabled-note-secondary:  #6a677a;
-
-					
-					
-
 				}
 			`,
-        "forest": `
+    "forest": `
 				:root {
 					--page-margin: #010c03;
 					--editor-background: #010c03;
@@ -8653,10 +8185,8 @@ export class ColorConfig {
 					--pitch-background: #203829;
 					--tonic: #2b8d20;
 					--fifth-note: #385840;
-					--third-note: #486;
 					--white-piano-key: #bda;
 					--black-piano-key: #573;
-                    --white-piano-key-text: #131200;
                     --black-piano-key-text: #ffffff;
 					--use-color-formula: true;
 					--track-editor-bg-pitch: #254820;
@@ -8750,21 +8280,15 @@ export class ColorConfig {
 					--mod-primary-note-lum-scale: 0;
 					--disabled-note-primary:    #536e5c;
 					--disabled-note-secondary:  #395440;
-
-					
-					
-
 				}
 			`,
 	"forest 2": `
 					:root { --page-margin: #132f16; 
 					--editor-background: #002b03;; 
-					--hover-preview: white; 
 					--playhead: rgba(255, 255, 255, 0.9); 
 					--primary-text: #96d69f; 
 					--secondary-text: #7fdb60; 
 					--inverted-text: #2c562e; 
-					--text-selection: rgba(119,68,255,0.99); 
 					--box-selection-fill: #044b94; 
 					--loop-accent: #63e469; 
 					--link-accent: #c5facd; 
@@ -8773,7 +8297,6 @@ export class ColorConfig {
 					--pitch-background: #30583c; 
 					--tonic: #4dac5b; 
 					--fifth-note: #458343; 
-					--third-note: #486;
 					--white-piano-key: #bee9bf; 
 					--black-piano-key: #395e3c;
 					--white-piano-key-text: #024a0c;		
@@ -8796,7 +8319,6 @@ export class ColorConfig {
 					--mod-label-primary: #8dd883; 
 					--mod-label-secondary-text: #7be250; 
 					--mod-label-primary-text: #bcebb4; 
-
 					--pitch-secondary-channel-hue: 120;
 					--pitch-secondary-channel-hue-scale: 8.1;
 					--pitch-secondary-channel-sat: 59;
@@ -8926,7 +8448,7 @@ export class ColorConfig {
 
 					/* sets background image */
 					body {
-						background-image: url("./image_assets/Forest2Trees.png") !important;
+						background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/Forest2Trees.png") !important;
 						background-size: cover;
 						background-position: center top; /* Adjusted to align with the top */
   						background-repeat: no-repeat;
@@ -8939,7 +8461,7 @@ export class ColorConfig {
 						}
 						#text-content {
 						--editor-background: (255, 255, 255, 0);
-							border-image-source: url("./image_assets/forest2_border.png");
+							border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/forest2_border.png");
 							border-image-slice: 16 fill; 
 						   	border-image-width: 32px; 
 							border-image-repeat: repeat; 
@@ -8953,7 +8475,7 @@ export class ColorConfig {
 						}
 					#beepboxEditorContainer {
 						--editor-background: (255, 255, 255, 0);
-							border-image-source: url("./image_assets/forest2_border.png");
+							border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/forest2_border.png");
 							border-image-slice: 16 fill; 
 						   	border-image-width: 32px; 
 							border-image-repeat: repeat; 
@@ -8969,7 +8491,7 @@ export class ColorConfig {
 							image-rendering: optimizeSpeed !important;             /* IE */ 
 						}
 					.beepboxEditor button, .beepboxEditor select, .beepboxEditor .select2-selection__rendered, button {
-							border-image-source: url("./image_assets/forest2_border2.png") !important;
+							border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/forest2_border2.png") !important;
 							border-image-slice: 4 fill !important; 
 						   border-image-width: 4px !important; 
 						border-image-repeat: stretch !important;
@@ -8991,12 +8513,12 @@ export class ColorConfig {
 					border-radius: 5px;
 					} */
 					* {
-						cursor: url("./image_assets/pixel_cursor.png"), auto !important;
+						cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/pixel_cursor.png"), auto !important;
 						--file-page-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-file.png");
 						--edit-pencil-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-edit.png");
 						--preferences-gear-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-preferences.png");
-						--instrument-copy-symbol: url("./image_assets/icon-copy.png");
-						--instrument-paste-symbol: url("./image_assets/icon-paste.png");
+						--instrument-copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+						--instrument-paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
 						--play-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-play.png");
 						--pause-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-pause.png");
 						--record-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-record.png");
@@ -9011,26 +8533,26 @@ export class ColorConfig {
 						--export-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-export.png");
 						--export-instrument-symbol: var(--export-symbol);
 						--import-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-import.png");
-						--undo-symbol: url("./image_assets/icon-undo.png");
-						--redo-symbol: url("./image_assets/icon-redo.png");
-						--copy-symbol: url("./image_assets/icon-copy.png");
-						--paste-symbol: url("./image_assets/icon-paste.png");
-						--insert-channel-symbol: url("./image_assets/icon-insertChannel.png");
-						--delete-channel-symbol: url("./image_assets/icon-deleteChannel.png");
-						--select-all-symbol: url("./image_assets/icon-SelectAll.png");
-						--duplicate-symbol: url("./image_assets/icon-duplicate.png");
-						--notes-up-symbol: url("./image_assets/moveNotesUp.png");
-						--notes-down-symbol: url("./image_assets/moveNotesDown.png");
-						--loop-bar-symbol: url("./image_assets/icon-singleBarLoop.png");
-						--fullscreen-symbol: url("./image_assets/icon-fullscreen.png");
-						--loop-within-bar-symbol: url("./image_assets/icon-loop-bar.png");
-	--loop-full-song-symbol: url("./image_assets/icon-loop-song.png");
-	--dont-loop-symbol: url("./image_assets/icon-loop-once.png");
+						--undo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-undo.png");
+						--redo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-redo.png");
+						--copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+						--paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
+						--insert-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-insertChannel.png");
+						--delete-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-deleteChannel.png");
+						--select-all-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-SelectAll.png");
+						--duplicate-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-duplicate.png");
+						--notes-up-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesUp.png");
+						--notes-down-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesDown.png");
+						--loop-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-singleBarLoop.png");
+						--fullscreen-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-fullscreen.png");
+						--loop-within-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-bar.png");
+	--loop-full-song-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-song.png");
+	--dont-loop-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-once.png");
 						} 
 							@font-face {
 						   font-family: "AbyssType";
 						   src:
-							url("./image_assets/abysstype.otf") format("opentype") tech(color-COLRv1),
+							url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abysstype.otf") format("opentype") tech(color-COLRv1),
 							}
 				
 							button.envelopeDropdown, div.selectRow button:not(.copyButton,.pasteButton,.exportInstrumentButton,.importInstrumentButton) {
@@ -9041,7 +8563,7 @@ export class ColorConfig {
 							@font-face {
 						   font-family: "AbyssType_small";
 						   src:
-							url("./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
+							url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
 							}
 				
 							html {
@@ -9051,11 +8573,10 @@ export class ColorConfig {
 								font-family: 'AbyssType_small' !important;
 							}
 			`,
-        "canyon": `
+    "canyon": `
 				:root {
 					--page-margin: #0a0000;
 					--editor-background: #0a0000;
-					--hover-preview: white;
 					--playhead: rgba(247, 172, 196, 0.9);
 					--primary-text: #f5d6bf;
 					--secondary-text: #934050;
@@ -9072,7 +8593,6 @@ export class ColorConfig {
 					--third-note: #886744;
 					--white-piano-key: #d89898;
 					--black-piano-key: #572b29;
-                    --white-piano-key-text: #131200;
                     --black-piano-key-text: #ffffff;
 					--use-color-formula: true;
 					--track-editor-bg-pitch: #5e3a41;
@@ -9166,17 +8686,13 @@ export class ColorConfig {
 					--mod-primary-note-lum-scale: 0;
 					--disabled-note-primary:    #515164;
 					--disabled-note-secondary:  #2a2a3a;
-
-					
-					
 				}
 			`,
-			"canyon 2": `
+	"canyon 2": `
 			:root {
 				--page-margin: #0a0000;
 				--song-player-margin: var(--page-margin);
 				--editor-background: #5a1616;
-				--hover-preview: white;
 				--playhead: rgba(247, 172, 196, 0.9);
 				--primary-text: #f5d6bf;
 				--secondary-text: #ff234d;
@@ -9193,7 +8709,6 @@ export class ColorConfig {
 				--third-note: #886744;
 				--white-piano-key: #ff8383;
 				--black-piano-key: #2b0806;
-				--white-piano-key-text: #131200;
 				--black-piano-key-text: #ffffff;
 				--use-color-formula: true;
 				--track-editor-bg-pitch: #a80b2b;
@@ -9290,12 +8805,12 @@ export class ColorConfig {
 			}
 			
 			* {
-				cursor: url("./image_assets/pixel_cursor.png"), auto !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/pixel_cursor.png"), auto !important;
 				--file-page-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-file.png");
 				--edit-pencil-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-edit.png");
 				--preferences-gear-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-preferences.png");
-				--instrument-copy-symbol: url("./image_assets/icon-copy.png");
-				--instrument-paste-symbol: url("./image_assets/icon-paste.png");
+				--instrument-copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+				--instrument-paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
 				--play-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-play.png");
 				--pause-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-pause.png");
 				--record-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-record.png");
@@ -9310,33 +8825,33 @@ export class ColorConfig {
 				--export-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-export.png");
 				--export-instrument-symbol: var(--export-symbol);
 				--import-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-import.png");
-				--undo-symbol: url("./image_assets/icon-undo.png");
-				--redo-symbol: url("./image_assets/icon-redo.png");
-				--copy-symbol: url("./image_assets/icon-copy.png");
-				--paste-symbol: url("./image_assets/icon-paste.png");
-				--insert-channel-symbol: url("./image_assets/icon-insertChannel.png");
-				--delete-channel-symbol: url("./image_assets/icon-deleteChannel.png");
-				--select-all-symbol: url("./image_assets/icon-SelectAll.png");
-				--duplicate-symbol: url("./image_assets/icon-duplicate.png");
-				--notes-up-symbol: url("./image_assets/moveNotesUp.png");
-				--notes-down-symbol: url("./image_assets/moveNotesDown.png");
-				--loop-bar-symbol: url("./image_assets/icon-singleBarLoop.png");
-				--fullscreen-symbol: url("./image_assets/icon-fullscreen.png");
-				--loop-within-bar-symbol: url("./image_assets/icon-loop-bar.png");
-	--loop-full-song-symbol: url("./image_assets/icon-loop-song.png");
-	--dont-loop-symbol: url("./image_assets/icon-loop-once.png");
+				--undo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-undo.png");
+				--redo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-redo.png");
+				--copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+				--paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
+				--insert-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-insertChannel.png");
+				--delete-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-deleteChannel.png");
+				--select-all-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-SelectAll.png");
+				--duplicate-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-duplicate.png");
+				--notes-up-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesUp.png");
+				--notes-down-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesDown.png");
+				--loop-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-singleBarLoop.png");
+				--fullscreen-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-fullscreen.png");
+				--loop-within-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-bar.png");
+	--loop-full-song-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-song.png");
+	--dont-loop-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-once.png");
 				} 
 			
 			@font-face {
 				font-family: "AbyssType";
 				src:
-				 url("./image_assets/abysstype.otf") format("opentype") tech(color-COLRv1),
+				 url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abysstype.otf") format("opentype") tech(color-COLRv1),
 				 }
 			
 				 @font-face {
 				font-family: "AbyssType_small";
 				src:
-				 url("./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
+				 url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
 				 }
 			
 				 #pattern-area {
@@ -9438,7 +8953,7 @@ export class ColorConfig {
 					 font-family: 'AbyssType_small' !important;
 				 }
 		`,
-        "midnight": `
+    "midnight": `
 		:root {
 			--page-margin: #000;
 			--editor-background: #000;
@@ -9459,7 +8974,6 @@ export class ColorConfig {
 			--third-note: #19141a;
 			--white-piano-key: #a89e9e;
 			--black-piano-key: #2d2424;
-            --white-piano-key-text: #131200;
             --black-piano-key-text: #ffffff;
 			--use-color-formula: true;
 			--track-editor-bg-pitch: #373737;
@@ -9553,12 +9067,9 @@ export class ColorConfig {
 			--mod-primary-note-lum-scale: 0;
 			--disabled-note-primary:    #66a;
 			--disabled-note-secondary:  #447;
-
-			
-			
 		}
 	`,
-        "gold light": `
+    "gold light": `
 				:root {
 					-webkit-text-stroke-width: 0.5px;
 					--page-margin: #cab1d3;
@@ -9577,7 +9088,6 @@ export class ColorConfig {
 					--pitch-background: #8daf96;
 					--tonic: #a16fb1;
 					--fifth-note: #d08c8c;
-					--third-note: #486;
 					--white-piano-key: #fbffee;
 					--black-piano-key: #c9d8e5;
 					--white-piano-key-text: #101160;
@@ -9674,9 +9184,6 @@ export class ColorConfig {
 					--mod-primary-note-lum-scale: 0;
 					--disabled-note-primary:    #868;
 					--disabled-note-secondary:  #767;
-
-					
-					
 				}
 
 				.promptContainerBG::before {
@@ -9695,16 +9202,12 @@ export class ColorConfig {
 					display: none;
 				}
 			`,
-        "amoled dark": `
+    "amoled dark": `
 				:root {
 					--page-margin: #000;
 					--editor-background: #020406;
-					--hover-preview: white;
 					--playhead: rgba(255, 255, 255, 0.9);
-					--primary-text: white;
 					--secondary-text: #8e88ce;
-					--inverted-text: black;
-					--text-selection: rgba(119,68,255,0.99);
 					--box-selection-fill: #044b94;
 					--loop-accent: #ad38f9;
 					--link-accent: #bd25ff;
@@ -9717,7 +9220,6 @@ export class ColorConfig {
 					--white-piano-key: #02040c;
 					--black-piano-key: #02040c;
                     --white-piano-key-text: #fff;
-                    --black-piano-key-text: #fff;
 					--use-color-formula: true;
 					--track-editor-bg-pitch: #050829;
 					--track-editor-bg-pitch-dim: #010213;
@@ -9810,22 +9312,16 @@ export class ColorConfig {
 					--mod-primary-note-lum-scale: 0;
 					--disabled-note-primary: #91879f;
 					--disabled-note-secondary: #6a677a;
-
-					
-					
 				}
-
 			`,
-        "beachcombing": `
-			:root {
-			  --page-margin: #010121;
+    "beachcombing": `
+		:root {
+			--page-margin: #010121;
   --editor-background: #020222;
   --hover-preview: #f3ffff;
   --playhead: #fff;
   --primary-text: #c1f1ff;
   --secondary-text: #546775;
-  --inverted-text: black;
-  --text-selection: rgba(119,68,255,0.99);
   --box-selection-fill: #3e0028;
   --loop-accent: #5e68fffc;
   --link-accent: #ff3ad5fc;
@@ -9838,8 +9334,6 @@ export class ColorConfig {
   --white-piano-key: #f3f2ff;
   --black-piano-key: #4b4471;
   --white-piano-key-text: #4b4471;
-  --black-piano-key-text: #fff;
-  --use-color-formula: false;
 			--pitch-channel-limit: 10;
   --track-editor-bg-pitch: #34406c;
   --track-editor-bg-pitch-dim: #121931;
@@ -9936,21 +9430,14 @@ export class ColorConfig {
   --mod-label-primary-text: white;
   --disabled-note-primary: #91879f;
   --disabled-note-secondary: #6a677a;
-
-  
-  
-
 			}
 		`,
-        "roe": `
-			:root {
+    "roe": `
+		:root {
 			--page-margin: #050000;
 			--editor-background: #050000;
-			--hover-preview: white;
-			--playhead: white;
 			--primary-text: #b8cee0;
 			--secondary-text: #cb3434;
-			--inverted-text: black;
 			--text-selection: rgb(255 68 68 / 99%);
 			--box-selection-fill: rgb(255 0 0 / 30%);
 			--loop-accent: #7744FF;
@@ -9963,9 +9450,6 @@ export class ColorConfig {
 			--third-note: #733f30;
 			--white-piano-key: #cdcdcd;
 			--black-piano-key: #232323;
-			--white-piano-key-text: #131200;
-			--black-piano-key-text: #fff;
-			--use-color-formula: false;
 			--pitch-channel-limit: 10;
 			--track-editor-bg-pitch: #302938;
 			--track-editor-bg-pitch-dim: #211c26;
@@ -10062,19 +9546,13 @@ export class ColorConfig {
 			--mod-label-primary-text: white;
 			--disabled-note-primary: #c9c9c9;
 			--disabled-note-secondary: #616161;
-
-			
-			
 		}`,
-        "moonlight": `
-			:root {
+    "moonlight": `
+		:root {
 			--page-margin: #020514;
 			--editor-background: #020514;
-			--hover-preview: white;
-			--playhead: white;
 			--primary-text: #D4DCE9;
 			--secondary-text: #3E87DA;
-			--inverted-text: black;
 			--text-selection: #03599bd9;
 			--box-selection-fill: hsl(206deg 66% 41% / 85%);
 			--loop-accent: #639BD6;
@@ -10087,9 +9565,6 @@ export class ColorConfig {
 			--third-note: #528d9b;
 			--white-piano-key: #c1bfe9;
 			--black-piano-key: #454354;
-			--white-piano-key-text: #131200;
-			--black-piano-key-text: #fff;
-			--use-color-formula: false;
 			--pitch-channel-limit: 10;
 			--track-editor-bg-pitch: #25568d80;
 			--track-editor-bg-pitch-dim: #10253c80;
@@ -10186,23 +9661,14 @@ export class ColorConfig {
 			--mod-label-primary-text: white;
 			--disabled-note-primary: #828282;
 			--disabled-note-secondary: #4f4f4f;
-			
-			
-			
 		}`,
-        "autumn": `
+    "autumn": `
 		:root {
 			--page-margin: #060304;
 			--editor-background: #060304;
-			--hover-preview: white;
-			--playhead: white;
-			--primary-text: white;
-			--secondary-text: #999;
-			--inverted-text: black;
 			--text-selection: rgb(115 80 76);
 			--box-selection-fill: rgb(174 73 81 / 45%);
 			--loop-accent: #834A69;
-			--link-accent: #98f;
 			--ui-widget-background: #2a2523;
 			--ui-widget-focus: #4e4c44;
 			--pitch-background: #121212;
@@ -10211,9 +9677,6 @@ export class ColorConfig {
 			--third-note: #778473;
 			--white-piano-key: #b59b9b;
 			--black-piano-key: #231e1e;
-			--white-piano-key-text: #131200;
-			--black-piano-key-text: #fff;
-			--use-color-formula: false;
 			--pitch-channel-limit: 10;
 			--track-editor-bg-pitch: #352f38;
 			--track-editor-bg-pitch-dim: #232025;
@@ -10310,19 +9773,11 @@ export class ColorConfig {
 			--mod-label-primary-text: white;
 			--disabled-note-primary: #5d5d5d;
 			--disabled-note-secondary: #292929;
-
-			
-			
 		}`,
-        "fruit": `
+    "fruit": `
 		:root {
 			--page-margin: #040507;
 			--editor-background: #040507;
-			--hover-preview: white;
-			--playhead: white;
-			--primary-text: white;
-			--secondary-text: #999;
-			--inverted-text: black;
 			--text-selection: rgb(115 103 76);
 			--box-selection-fill: rgb(174 109 73 / 45%);
 			--loop-accent: #EC897D;
@@ -10335,9 +9790,6 @@ export class ColorConfig {
 			--third-note: #1f241e;
 			--white-piano-key: #bbbaba;
 			--black-piano-key: #2d2d2d;
-			--white-piano-key-text: #131200;
-			--black-piano-key-text: #fff;
-			--use-color-formula: false;
 			--pitch-channel-limit: 10;
 			--track-editor-bg-pitch: #2b2d40;
 			--track-editor-bg-pitch-dim: #191a25;
@@ -10434,19 +9886,11 @@ export class ColorConfig {
 			--mod-label-primary-text: white;
 			--disabled-note-primary: #5d5d5d;
 			--disabled-note-secondary: #292929;
-
-			
-			
 		}`,
-        "sunset": `
+    "sunset": `
 		:root {
 			--page-margin: #040300;
 			--editor-background: #040300;
-			--hover-preview: white;
-			--playhead: white;
-			--primary-text: white;
-			--secondary-text: #999;
-			--inverted-text: black;
 			--text-selection: rgb(94 0 157);
 			--box-selection-fill: rgb(174 173 73 / 45%);
 			--loop-accent: #EC897D;
@@ -10459,9 +9903,6 @@ export class ColorConfig {
 			--third-note: #1f2b1a;
 			--white-piano-key: #bbbaba;
 			--black-piano-key: #2d2d2d;
-			--white-piano-key-text: #131200;
-			--black-piano-key-text: #fff;
-			--use-color-formula: false;
 			--pitch-channel-limit: 10;
 			--track-editor-bg-pitch: #2d2e42;
 			--track-editor-bg-pitch-dim: #191a25;
@@ -10558,19 +9999,11 @@ export class ColorConfig {
 			--mod-label-primary-text: white;
 			--disabled-note-primary: #5d5d5d;
 			--disabled-note-secondary: #292929;
-
-			
-			
 		}`,
-        "toxic": `
+    "toxic": `
 		:root {
 			--page-margin: #010003;
 			--editor-background: #010003;
-			--hover-preview: white;
-			--playhead: white;
-			--primary-text: white;
-			--secondary-text: #999;
-			--inverted-text: black;
 			--text-selection: rgb(147 195 0);
 			--box-selection-fill: rgb(145 174 73 / 49%);
 			--loop-accent: #BCDE2C;
@@ -10583,9 +10016,6 @@ export class ColorConfig {
 			--third-note: #25421a;
 			--white-piano-key: #e3e3e3;
 			--black-piano-key: #2d2d2d;
-			--white-piano-key-text: #131200;
-			--black-piano-key-text: #fff;
-			--use-color-formula: false;
 			--pitch-channel-limit: 10;
 			--track-editor-bg-pitch: #38293e;
 			--track-editor-bg-pitch-dim: #251c29;
@@ -10682,11 +10112,8 @@ export class ColorConfig {
 			--mod-label-primary-text: white;
 			--disabled-note-primary: #5d5d5d;
 			--disabled-note-secondary: #292929;
-
-			
-			
 		}`,
-        "violet verdant": `
+    "violet verdant": `
 		:root {
 			--page-margin: #0e031a;
 			--editor-background: #0e031a;
@@ -10694,8 +10121,6 @@ export class ColorConfig {
 			--playhead: rgba(255, 255, 255, 0.9);
 			--primary-text: #f0e0ff;
 			--secondary-text: #706087;
-			--inverted-text: black;
-			--text-selection: rgba(119,68,255,0.99);
 			--box-selection-fill: #225835;
 			--loop-accent: #8f00fb;
 			--link-accent: #82dd5d;
@@ -10707,8 +10132,6 @@ export class ColorConfig {
 			--third-note: #884471;
 			--white-piano-key: #f6e8ff;
 			--black-piano-key: #5a4972;
-			--white-piano-key-text: #131200;
-			--black-piano-key-text: #fff;
 			--use-color-formula: true;
 			--track-editor-bg-pitch: #392a46;
 			--track-editor-bg-pitch-dim: #1c1d28;
@@ -10801,20 +10224,11 @@ export class ColorConfig {
 			--mod-primary-note-lum-scale: 0;
 			--disabled-note-primary: #91879f;
 			--disabled-note-secondary: #6a677a;
-
-			
-			
 		}`,
-        "portal": `
+    "portal": `
 		:root {
 			--page-margin: #04081a;
 			--editor-background: #04081a;
-			--hover-preview: white;
-			--playhead: white;
-			--primary-text: white;
-			--secondary-text: #999;
-			--inverted-text: black;
-			--text-selection: rgba(119,68,255,0.99);
 			--box-selection-fill: rgb(0 72 181);
 			--loop-accent: #44d4ff;
 			--link-accent: #ffa500;
@@ -10826,25 +10240,14 @@ export class ColorConfig {
 			--third-note: #8a52ce;
 			--white-piano-key: #ffffff;
 			--black-piano-key: #516d7a;
-			--white-piano-key-text: #131200;
-			--black-piano-key-text: #fff;
-			--use-color-formula: false;
 			--pitch-channel-limit: 10;
 			--track-editor-bg-pitch: #213352;
 			--track-editor-bg-pitch-dim: #152032;
 			--track-editor-bg-noise: #403524;
 			--track-editor-bg-noise-dim: #2a1f0e;
-			--track-editor-bg-mod: #234;
-			--track-editor-bg-mod-dim: #123;
-			--multiplicative-mod-slider: #456;
-			--overwriting-mod-slider: #654;
 			--indicator-primary: #5490ff;
-			--indicator-secondary: #444;
-			--select2-opt-group: #585858;
-			--input-box-outline: #333;
 			--mute-button-normal: #3372ff;
 			--mute-button-mod: #dd872f;
-			--pitch1-secondary-channel: #0099A1;
 			--pitch1-primary-channel: #77f7ff;
 			--pitch1-secondary-note: #00BDC7;
 			--pitch1-primary-note: #92F9FF;
@@ -10925,15 +10328,11 @@ export class ColorConfig {
 			--mod-label-primary-text: #7bd4ff;
 			--disabled-note-primary: #072f4a;
 			--disabled-note-secondary: #6585a7;
-
-			
-			
 		}`,
-        "fusion": `:root {
+    "fusion": `
+		:root {
 			--page-margin: #0c0306;
 			--editor-background: #0c0306;
-			--hover-preview: white;
-			--playhead: white;
 			--primary-text: #26d9cd;
 			--secondary-text: #ff6666;
 			--inverted-text: white;
@@ -10949,9 +10348,6 @@ export class ColorConfig {
 			--third-note: #48640;
 			--white-piano-key: #cdcdcd;
 			--black-piano-key: #232323;
-			--white-piano-key-text: #131200;
-			--black-piano-key-text: #fff;
-			--use-color-formula: false;
 			--pitch-channel-limit: 10;
 			--track-editor-bg-pitch: #404040bf;
 			--track-editor-bg-pitch-dim: #151515;
@@ -11044,22 +10440,18 @@ export class ColorConfig {
 			--mod4-secondary-note: #cc9966;
 			--mod4-primary-note: #ffcc99;
 			--mod-label-primary: #999;
-			--mod-label-secondary-text: #333;
 			--mod-label-primary-text: black;
 			--disabled-note-primary: #696969;
 			--disabled-note-secondary: #232323;
-
-			
-			
 		}`,
-        "inverse": `:root {
+    "inverse": `
+		:root {
 			--page-margin: #c4c8e3;
 			--editor-background: #c4c8e3;
 			--hover-preview: #000000;
 			--playhead: #243953;
 			--primary-text: black;
 			--secondary-text: #855b95;
-			--inverted-text: black;
 			--text-selection: rgb(132 125 255);
 			--box-selection-fill: rgb(174 109 73 / 65%);
 			--loop-accent: #EC897D;
@@ -11072,9 +10464,6 @@ export class ColorConfig {
 			--third-note: #dce1da;
 			--white-piano-key: #ffffff;
 			--black-piano-key: #615f66;
-			--white-piano-key-text: #131200;
-			--black-piano-key-text: #fff;
-			--use-color-formula: false;
 			--pitch-channel-limit: 10;
 			--track-editor-bg-pitch: #e9ebff;
 			--track-editor-bg-pitch-dim: #e9ebff;
@@ -11171,19 +10560,13 @@ export class ColorConfig {
 			--mod-label-primary-text: black;
 			--disabled-note-primary: #959595;
 			--disabled-note-secondary: #6e6e6e;
-
-			
-			
-			}`,
-        "nebula": `
+	}`,
+    "nebula": `
 		:root {
 			--page-margin: #11001c;
 			--editor-background: #150e1f;
-			--hover-preview: white;
 			--playhead: rgba(255, 255, 255, 0.9);
-			--primary-text: white;
 			--secondary-text: #8C849A;
-			--inverted-text: black;
 			--text-selection: rgba(141,79,201,0.99);
 			--box-selection-fill: #311E44;
 			--loop-accent: #CC688C;
@@ -11196,8 +10579,6 @@ export class ColorConfig {
 			--third-note: #532748;
 			--white-piano-key: #EEEEEE;
 			--black-piano-key: #5F5566;
-			--white-piano-key-text: #131200;
-			--black-piano-key-text: #fff;
 			--use-color-formula: true;
 			--track-editor-bg-pitch: #46374C;
 			--track-editor-bg-pitch-dim: #1F1C2850;
@@ -11290,19 +10671,13 @@ export class ColorConfig {
 			--mod-primary-note-lum-scale: 0;
 			--disabled-note-primary: #aaa;
 			--disabled-note-secondary: #666;
-
-			
-			
 		}`,
-		"Nebula 2": ` 
+	"Nebula 2": ` 
 			:root { 
 				--page-margin: #040410;
 				--editor-background: #11001c;
-				--hover-preview: white;
 				--playhead: rgba(255, 255, 255, 0.9);
-				--primary-text: white;
 				--secondary-text: #8C849A;
-				--inverted-text: black;
 				--text-selection: rgba(141,79,201,0.99);
 				--box-selection-fill: #311E44;
 				--loop-accent: #CC688C;
@@ -11315,8 +10690,6 @@ export class ColorConfig {
 				--third-note: #532748;
 				--white-piano-key: #EEEEEE;
 				--black-piano-key: #5F5566;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
 				--use-color-formula: true;
 				--track-editor-bg-pitch: #46374C;
 				--track-editor-bg-pitch-dim: #1F1C2850;
@@ -11409,9 +10782,6 @@ export class ColorConfig {
 				--mod-primary-note-lum-scale: 0;
 				--disabled-note-primary: #aaa;
 				--disabled-note-secondary: #666;
-				
-				
-				
 			}
 
 			.note-primary {
@@ -11468,7 +10838,7 @@ export class ColorConfig {
 			}
 
 			body {
-				background-image: url("./image_assets/stars.gif") !important;
+				background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/stars.gif") !important;
 				background-size: contain !important;
 				background-position: center top !important;
 				  background-repeat: repeat !important;
@@ -11481,7 +10851,7 @@ export class ColorConfig {
 				}
 			#text-content {
 				--editor-background: rgba(255, 255, 255, 0);
-					border-image-source: url("./image_assets/nebula2_border.png");
+					border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/nebula2_border.png");
 					border-image-slice: 16 fill; 
 					   border-image-width: 32px; 
 					border-image-repeat: repeat; 
@@ -11495,7 +10865,7 @@ export class ColorConfig {
 				}
 			#beepboxEditorContainer {
 				--editor-background: rgba(255, 255, 255, 0);
-					border-image-source: url("./image_assets/nebula2_border.png");
+					border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/nebula2_border.png");
 					border-image-slice: 16 fill; 
 					   border-image-width: 32px; 
 					border-image-repeat: repeat; 
@@ -11511,7 +10881,7 @@ export class ColorConfig {
 					image-rendering: optimizeSpeed !important;             /* IE */ 
 				}
 			.beepboxEditor button, .beepboxEditor select, .beepboxEditor .select2-selection__rendered, button {
-					border-image-source: url("./image_assets/nebula2_border2.png") !important;
+					border-image-source: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/nebula2_border2.png") !important;
 					border-image-slice: 4 fill !important; 
 				   border-image-width: 4px !important; 
 				border-image-repeat: stretch !important;
@@ -11530,12 +10900,12 @@ export class ColorConfig {
 			border-radius: 5px;
 			} */
 			* {
-				cursor: url("./image_assets/pixel_cursor.png"), auto !important;
+				cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/pixel_cursor.png"), auto !important;
 				--file-page-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-file.png");
 				--edit-pencil-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-edit.png");
 				--preferences-gear-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-preferences.png");
-				--instrument-copy-symbol: url("./image_assets/icon-copy.png");
-				--instrument-paste-symbol: url("./image_assets/icon-paste.png");
+				--instrument-copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+				--instrument-paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
 				--play-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-play.png");
 				--pause-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-pause.png");
 				--record-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-record.png");
@@ -11550,32 +10920,32 @@ export class ColorConfig {
 				--export-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-export.png");
 				--export-instrument-symbol: var(--export-symbol);
 				--import-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-import.png");
-				--undo-symbol: url("./image_assets/icon-undo.png");
-				--redo-symbol: url("./image_assets/icon-redo.png");
-				--copy-symbol: url("./image_assets/icon-copy.png");
-				--paste-symbol: url("./image_assets/icon-paste.png");
-				--insert-channel-symbol: url("./image_assets/icon-insertChannel.png");
-				--delete-channel-symbol: url("./image_assets/icon-deleteChannel.png");
-				--select-all-symbol: url("./image_assets/icon-SelectAll.png");
-				--duplicate-symbol: url("./image_assets/icon-duplicate.png");
-				--notes-up-symbol: url("./image_assets/moveNotesUp.png");
-				--notes-down-symbol: url("./image_assets/moveNotesDown.png");
-				--loop-bar-symbol: url("./image_assets/icon-singleBarLoop.png");
-				--fullscreen-symbol: url("./image_assets/icon-fullscreen.png");
-				--loop-within-bar-symbol: url("./image_assets/icon-loop-bar.png");
-	--loop-full-song-symbol: url("./image_assets/icon-loop-song.png");
-	--dont-loop-symbol: url("./image_assets/icon-loop-once.png");
+				--undo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-undo.png");
+				--redo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-redo.png");
+				--copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+				--paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
+				--insert-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-insertChannel.png");
+				--delete-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-deleteChannel.png");
+				--select-all-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-SelectAll.png");
+				--duplicate-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-duplicate.png");
+				--notes-up-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesUp.png");
+				--notes-down-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesDown.png");
+				--loop-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-singleBarLoop.png");
+				--fullscreen-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-fullscreen.png");
+				--loop-within-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-bar.png");
+	--loop-full-song-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-song.png");
+	--dont-loop-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-once.png");
 				} 
 					@font-face {
 				   font-family: "AbyssType";
 				   src:
-					url("./image_assets/abysstype.otf") format("opentype") tech(color-COLRv1),
+					url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abysstype.otf") format("opentype") tech(color-COLRv1),
 					}
 		
 					@font-face {
 				   font-family: "AbyssType_small";
 				   src:
-					url("./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
+					url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
 					}
 		
 					html {
@@ -11584,11 +10954,8 @@ export class ColorConfig {
 					div.channelBoxLabel {
 						font-family: 'AbyssType_small' !important;
 					}
-		
-
-
 		`,
-        "roe light": `
+    "roe light": `
 		:root {
 			--page-margin: #fff5f5;
 			--editor-background: #fff5f5;
@@ -11609,9 +10976,6 @@ export class ColorConfig {
 			--third-note: #c2cc91;
 			--white-piano-key: #cdcdcd;
 			--black-piano-key: #232323;
-			--white-piano-key-text: #131200;
-			--black-piano-key-text: #fff;
-			--use-color-formula: false;
 			--pitch-channel-limit: 10;
 			--track-editor-bg-pitch: #e5e1ea;
 			--track-editor-bg-pitch-dim: #cbc4d4;
@@ -11713,7 +11077,7 @@ export class ColorConfig {
 			box-shadow: inset 0 0 2000px rgba(255, 255, 255, .5);
 		}
 		`,
-		"jummbox light": `
+	"jummbox light": `
 		:root {
 			-webkit-text-stroke-width: 0.5px;
 			--page-margin: #fefdff;
@@ -11836,15 +11200,13 @@ export class ColorConfig {
 			box-shadow: inset 0 0 2000px rgba(255, 255, 255, .5);
 		}
 		`,
-        "energized": `
+    "energized": `
 		:root {
 			--page-margin: #000a08;
 			--editor-background: #000a08;
 			--hover-preview: #ffffcc;
 			--playhead: #ccfff5;
-			--primary-text: white;
 			--secondary-text: #d9d98c;
-			--inverted-text: black;
 			--text-selection: #ffff6659;
 			--box-selection-fill: #ffffff33;
 			--loop-accent: #ffff00;
@@ -11857,7 +11219,6 @@ export class ColorConfig {
 			--third-note: #885a4452;
 			--white-piano-key: #66998f;
 			--black-piano-key: #141f1d;
-			--use-color-formula: false;
 			--pitch-channel-limit: 10;
 			--track-editor-bg-pitch: #66998f40;
 			--track-editor-bg-pitch-dim: #293d3940;
@@ -11954,20 +11315,15 @@ export class ColorConfig {
 			--mod-label-primary-text: white;
 			--disabled-note-primary: #808080;
 			--disabled-note-secondary: #666666;
-
-			
-			
 		}`,
-        "neapolitan": `:root {
+    "neapolitan": `:root {
 			--page-margin: #120807;
 			--editor-background: #120807;
 			--hover-preview: #e79a82;
 			--playhead: #e79a82;
 			--primary-text: #decdbf;
 			--secondary-text: #fa99bb;
-			--inverted-text: black;
 			--text-selection: #990036;
-			--box-selection-fill: rgba(255,255,255,0.2);
 			--loop-accent: #f6377a;
 			--link-accent: #f6377a;
 			--ui-widget-background: #24160f;
@@ -11980,7 +11336,6 @@ export class ColorConfig {
 			--black-piano-key: #482c1e;
 			--white-piano-key-text: black;
 			--black-piano-key-text: white;
-			--use-color-formula: false;
 			--pitch-channel-limit: 10;
 			--track-editor-bg-pitch: #4d2a19;
 			--track-editor-bg-pitch-dim: #27150c;
@@ -12077,18 +11432,13 @@ export class ColorConfig {
 			--mod-label-primary-text: #decdbf;
 			--disabled-note-primary: #bababa;
 			--disabled-note-secondary: #878787;
-
-			
-			
 		}`,
-        "mono": `:root {
+    "mono": `:root {
 			--page-margin: #000;
 			--editor-background: #000;
 			--hover-preview: #808080;
 			--playhead: #808080;
-			--primary-text: white;
 			--secondary-text: #cccccc;
-			--inverted-text: black;
 			--text-selection: #696969;
 			--box-selection-fill: #cccccc40;
 			--loop-accent: #808080;
@@ -12194,15 +11544,12 @@ export class ColorConfig {
 			--disabled-note-primary: #c6c6c6;
 			--disabled-note-secondary: #8c8c8c;
 		}`,
-		"blutonium":
-			`:root {
+	"blutonium":`
+		:root {
 			--page-margin: #02070D;
 			--editor-background: #02070D;
-			--hover-preview: white;
-			--playhead: white;
 			--primary-text: #9bd1ee;
 			--secondary-text: #5a6da8;
-			--inverted-text: black;
 			--text-selection: rgb(68 68 255 / 99%);
 			--box-selection-fill: rgb(0 0 255 / 30%);
 			--loop-accent: #024aca;
@@ -12215,7 +11562,6 @@ export class ColorConfig {
 			--third-note: #1b3740;
 			--white-piano-key: #a6c6ed;
 			--black-piano-key: #2f4687;
-			--use-color-formula: false;
 			--pitch-channel-limit: 10;
 			--track-editor-bg-pitch: #25284c;
 			--track-editor-bg-pitch-dim: #211c26;
@@ -12312,23 +11658,16 @@ export class ColorConfig {
 			--mod-label-primary-text: #ffffffa6;
 			--disabled-note-primary: #c9c9c9;
 			--disabled-note-secondary: #616161;
-
-			
-			
 	}`,
 	"Ghost House": `
 	:root { 
 		--page-margin: #120918; 
 		--editor-background: #120918; 
 		--hover-preview: #c6f7ff; 
-		--playhead: white; 
 		--primary-text: #bbb8db; 
 		--secondary-text: #6f72b5; 
-		--inverted-text: black; 
-		--text-selection: rgba(119,68,255,0.99); 
 		--box-selection-fill: rgb(43 70 171 / 62%); 
 		--loop-accent: #573ebb; 
-		--link-accent: #98f; 
 		--ui-widget-background: #1c1a2f; 
 		--ui-widget-focus: var(--ui-widget-background); 
 		--pitch-background: #3e3a5f; 
@@ -12339,8 +11678,7 @@ export class ColorConfig {
 		--black-piano-key: #1c1a2f; 
 		--white-piano-key-text: #1c1a2f; 
 		--black-piano-key-text: #bbb8db; 
-		--use-color-formula: false;
-			--pitch-channel-limit: 10; 
+		--pitch-channel-limit: 10; 
 		--track-editor-bg-pitch: #3a3b5c; 
 		--track-editor-bg-pitch-dim: #1f2036; 
 		--track-editor-bg-noise: #3c3554; 
@@ -12444,14 +11782,10 @@ export class ColorConfig {
 		--page-margin: #120918; 
 		--editor-background: #1c1a2f; 
 		--hover-preview: #c6f7ff; 
-		--playhead: white; 
 		--primary-text: #bbb8db; 
 		--secondary-text: #6f72b5; 
-		--inverted-text: black; 
-		--text-selection: rgba(119,68,255,0.99); 
 		--box-selection-fill: rgb(43 70 171 / 62%); 
 		--loop-accent: #573ebb; 
-		--link-accent: #98f; 
 		--ui-widget-background: #3e3a5f; 
 		--ui-widget-focus: var(--ui-widget-background); 
 		--pitch-background: var(--ui-widget-background); 
@@ -12462,8 +11796,7 @@ export class ColorConfig {
 		--black-piano-key: #1c1a2f; 
 		--white-piano-key-text: #1c1a2f; 
 		--black-piano-key-text: #bbb8db; 
-		--use-color-formula: false;
-			--pitch-channel-limit: 10; 
+		--pitch-channel-limit: 10; 
 		--track-editor-bg-pitch: #3a3b5c; 
 		--track-editor-bg-pitch-dim: #1f2036; 
 		--track-editor-bg-noise: #3c3554; 
@@ -12563,12 +11896,12 @@ export class ColorConfig {
 		--note-flash-secondary: #ffffff77; }
 	
 		* {
-		cursor: url("./image_assets/pixel_cursor.png"), auto !important;
+		cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/pixel_cursor.png"), auto !important;
 		--file-page-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-file.png");
 		--edit-pencil-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-edit.png");
 		--preferences-gear-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-preferences.png");
-		--instrument-copy-symbol: url("./image_assets/icon-copy.png");
-		--instrument-paste-symbol: url("./image_assets/icon-paste.png");
+		--instrument-copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+		--instrument-paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
 		--play-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-play.png");
 		--pause-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-pause.png");
 		--record-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-record.png");
@@ -12583,26 +11916,26 @@ export class ColorConfig {
 		--export-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-export.png");
 		--export-instrument-symbol: var(--export-symbol);
 		--import-symbol: url("https://choptop84.github.io/choptop84s-image-repository/icon-import.png");
-		--undo-symbol: url("./image_assets/icon-undo.png");
-		--redo-symbol: url("./image_assets/icon-redo.png");
-		--copy-symbol: url("./image_assets/icon-copy.png");
-		--paste-symbol: url("./image_assets/icon-paste.png");
-		--insert-channel-symbol: url("./image_assets/icon-insertChannel.png");
-		--delete-channel-symbol: url("./image_assets/icon-deleteChannel.png");
-		--select-all-symbol: url("./image_assets/icon-SelectAll.png");
-		--duplicate-symbol: url("./image_assets/icon-duplicate.png");
-		--notes-up-symbol: url("./image_assets/moveNotesUp.png");
-		--notes-down-symbol: url("./image_assets/moveNotesDown.png");
-		--loop-bar-symbol: url("./image_assets/icon-singleBarLoop.png");
-		--fullscreen-symbol: url("./image_assets/icon-fullscreen.png");
-		--loop-within-bar-symbol: url("./image_assets/icon-loop-bar.png");
-	--loop-full-song-symbol: url("./image_assets/icon-loop-song.png");
-	--dont-loop-symbol: url("./image_assets/icon-loop-once.png");
+		--undo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-undo.png");
+		--redo-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-redo.png");
+		--copy-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-copy.png");
+		--paste-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-paste.png");
+		--insert-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-insertChannel.png");
+		--delete-channel-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-deleteChannel.png");
+		--select-all-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-SelectAll.png");
+		--duplicate-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-duplicate.png");
+		--notes-up-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesUp.png");
+		--notes-down-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/moveNotesDown.png");
+		--loop-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-singleBarLoop.png");
+		--fullscreen-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-fullscreen.png");
+		--loop-within-bar-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-bar.png");
+	--loop-full-song-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-song.png");
+	--dont-loop-symbol: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/icon-loop-once.png");
 		} 
 			@font-face {
 		   font-family: "AbyssType";
 		   src:
-			url("./image_assets/abysstype.otf") format("opentype") tech(color-COLRv1),
+			url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abysstype.otf") format("opentype") tech(color-COLRv1),
 			}
 	
 			#beepboxEditorContainer, .track-area, .beepboxEditor, #text-content, div.noSelection, .beepboxEditor .loopEditor {
@@ -12612,7 +11945,7 @@ export class ColorConfig {
 			@font-face {
 		   font-family: "AbyssType_small";
 		   src:
-			url("./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
+			url("${ location.pathname.includes("player") ? "." : ""}./image_assets/abysstype_small.otf") format("opentype") tech(color-COLRv1),
 			}
 	
 			body {
@@ -12707,33 +12040,6 @@ export class ColorConfig {
 	`,
 	"ultrabox dark": `
 		:root {
-		--page-margin: black;
-		--editor-background: black;
-		--secondary-text: #999;
-		--inverted-text: black;
-		--text-selection: rgba(119,68,255,0.99);
-		--box-selection-fill: rgba(255,255,255,0.2);
-		--ui-widget-background: #444;
-		--ui-widget-focus: #777;
-		--pitch-background: #444;
-		--tonic: #864;
-		--fifth-note: #468;
-		--third-note: #486;
-		--use-color-formula: false;
-		--track-editor-bg-pitch: #444;
-		--track-editor-bg-pitch-dim: #333;
-		--track-editor-bg-noise: #444;
-		--track-editor-bg-noise-dim: #333;
-		--track-editor-bg-mod: #234;
-		--track-editor-bg-mod-dim: #123;
-		--multiplicative-mod-slider: #456;
-		--overwriting-mod-slider: #654;
-		--indicator-primary: #74f;
-		--indicator-secondary: #444;
-		--select2-opt-group: #585858;
-		--input-box-outline: #333;
-		--mute-button-normal: #ffa033;
-		--mute-button-mod: #9a6bff;
         --mod-title: #CCCCCC;
 		--loop-accent: #CCCCCC;
 		--playhead: #CCCCCC;
@@ -12743,7 +12049,6 @@ export class ColorConfig {
 		--indicator-primary: #FF8EC5;
 		--indicator-secondary: #E856B2;
 		--white-piano-key: #CCCCCC;
-		--black-piano-key: #444;
 		--text-selection: #932253;
 		--oscilloscope-line-L: #CCCCCC;
 		--oscilloscope-line-R: #932253;
@@ -12780,89 +12085,11 @@ export class ColorConfig {
 		--pitch8-primary-channel:   #FF60A5;
 		--pitch8-secondary-note:    #8E1C4E;
 		--pitch8-primary-note:      #FF8EC5;
-        --noise1-secondary-channel: #6F6F6F;
-		--noise1-primary-channel:   #AAAAAA;
-		--noise1-secondary-note:    #A7A7A7;
-		--noise1-primary-note:      #E0E0E0;
-		--noise2-secondary-channel: #996633;
-		--noise2-primary-channel:   #DDAA77;
-		--noise2-secondary-note:    #CC9966;
-		--noise2-primary-note:      #F0D0BB;
-		--noise3-secondary-channel: #4A6D8F;
-		--noise3-primary-channel:   #77AADD;
-		--noise3-secondary-note:    #6F9FCF;
-		--noise3-primary-note:      #BBD7FF;
-		--noise4-secondary-channel: #7A4F9A;
-		--noise4-primary-channel:   #AF82D2;
-		--noise4-secondary-note:    #9E71C1;
-		--noise4-primary-note:      #D4C1EA;
-		--noise5-secondary-channel: #607837;
-		--noise5-primary-channel:   #A2BB77;
-		--noise5-secondary-note:    #91AA66;
-		--noise5-primary-note:      #C5E2B2;
-        --mod1-secondary-channel:   #339955;
-		--mod1-primary-channel:     #77fc55;
-		--mod1-secondary-note:      #77ff8a;
-		--mod1-primary-note:        #cdffee;
-		--mod2-secondary-channel:   #993355;
-		--mod2-primary-channel:     #f04960;
-		--mod2-secondary-note:      #f057a0;
-		--mod2-primary-note:        #ffb8de;
-		--mod3-secondary-channel:   #553399;
-		--mod3-primary-channel:     #8855fc;
-		--mod3-secondary-note:      #aa64ff;
-		--mod3-primary-note:	    #f8ddff;
-		--mod4-secondary-channel:   #a86436;
-		--mod4-primary-channel:     #c8a825;
-		--mod4-secondary-note:      #e8ba46;
-		--mod4-primary-note:        #fff6d3;
-		--mod-label-primary:        #999;
-		--mod-label-secondary-text: #333;
-		--mod-label-primary-text:   black;
-		--disabled-note-primary:    #999;
-		--disabled-note-secondary:  #666;
 		}`,
-		"modbox classic": `
+	"modbox classic": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
 				--loop-accent: #9900cc;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-				--tonic: #864;
-				--fifth-note: #468;
-				--third-note: #486;
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
+				--noise-channel-limit: 4;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -12877,8 +12104,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -12901,17 +12126,6 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-
 				--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
@@ -12929,10 +12143,7 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-         --mod1-secondary-channel: #0099a1;
+        	 	--mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
 				--mod1-primary-note:      #25f3ff;
@@ -12948,59 +12159,18 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
-
-					
-					
 				}
 			`,
-			"modbox 2": `
+	"modbox 2": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
 				--loop-accent: #00ff00;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
 				--tonic: #c4ffa3;
 				--fifth-note: #96fffb;
 				--third-note: #9698ff;
 				--octave-scrollbar: #00ff00;
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
 				--black-piano-key-text: #00ff00;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					--pitch-channel-limit: 6;
-					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
+				--pitch-channel-limit: 6;
+				--noise-channel-limit: 4;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -13015,8 +12185,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -13039,15 +12207,7 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-				--noise1-secondary-channel: #991010;
+--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
 				--noise1-primary-note:      #ff1616;
@@ -13064,9 +12224,6 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
          --mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
@@ -13083,62 +12240,17 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 			`,
-			"modbox artic": `
+	"modbox artic": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-
 				--loop-accent: #ffffff;
-
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-
 				--tonic: #eafffe;
 				--fifth-note: #b7f1ff;
 				--third-note: #9698ff;
 				--octave-scrollbar: #a5eeff;
-
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-
 				--black-piano-key-text: #42dcff;
-
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
-					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
+				--noise-channel-limit: 4;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -13153,8 +12265,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -13177,14 +12287,6 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
 				--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
@@ -13202,9 +12304,6 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
          --mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
@@ -13221,62 +12320,17 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 			`,
-			"modbox ocean": `
+	"modbox ocean": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-
 				--loop-accent: #5982ff;
-
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-
 				--tonic: #090b3a;
 				--fifth-note: #3f669b;
 				--third-note: #6f91bf;
 				--octave-scrollbar: #a5eeff;
-
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-
 				--black-piano-key-text: #4449a3;
-
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
-					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
+				--noise-channel-limit: 4;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -13291,8 +12345,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -13315,14 +12367,6 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
 				--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
@@ -13340,10 +12384,7 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-         --mod1-secondary-channel: #0099a1;
+        		 --mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
 				--mod1-primary-note:      #25f3ff;
@@ -13359,62 +12400,17 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 			`,
-			"modbox windows": `
+	"modbox windows": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-
 				--loop-accent: #2779c2;
-
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-
 				--tonic: #da4e2a;
 				--fifth-note: #5d9511;
 				--third-note: #2779c2;
 				--octave-scrollbar: #295294;
-
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-
 				--black-piano-key-text: #fdd01d;
-
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
-					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
+				--noise-channel-limit: 4;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -13429,8 +12425,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -13453,14 +12447,6 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
 				--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
@@ -13478,10 +12464,7 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-         --mod1-secondary-channel: #0099a1;
+         		--mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
 				--mod1-primary-note:      #25f3ff;
@@ -13497,62 +12480,17 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 			`,
-			"modbox grassland": `
+	"modbox grassland": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-
 				--loop-accent: #a0d168;
-
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-
 				--tonic: #20330a;
 				--fifth-note: #74bc21;
 				--third-note: #a0d168;
 				--octave-scrollbar: #74bc21;
-
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-
 				--black-piano-key-text: #69c400;
-
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
-					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
+				--noise-channel-limit: 4;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -13567,8 +12505,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -13591,14 +12527,6 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
 				--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
@@ -13616,10 +12544,7 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-         --mod1-secondary-channel: #0099a1;
+         		--mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
 				--mod1-primary-note:      #25f3ff;
@@ -13635,62 +12560,17 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 			`,
-			"modbox dessert": `
+	"modbox dessert": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-
 				--loop-accent: #ff6254;
-
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-
 				--tonic: #fffc5b;
 				--fifth-note: #ff5e3a;
 				--third-note: #ffa03a;
 				--octave-scrollbar: #ff5e3a;
-
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-
 				--black-piano-key-text: #fffc5b;
-
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
-					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
+				--noise-channel-limit: 4;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -13705,8 +12585,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -13729,14 +12607,6 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
 				--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
@@ -13754,10 +12624,7 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-         --mod1-secondary-channel: #0099a1;
+         		--mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
 				--mod1-primary-note:      #25f3ff;
@@ -13773,62 +12640,17 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 			`,
-			"modbox kahoot": `
+	"modbox kahoot": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-
 				--loop-accent: #ff3355;
-
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-
 				--tonic: #45a3e5;
 				--fifth-note: #864cbf;
 				--third-note: #bf4ca8;
 				--octave-scrollbar: #eb670f;
-
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-
 				--black-piano-key-text: #66bf39;
-
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
-					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
+				--noise-channel-limit: 4;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -13843,8 +12665,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -13867,14 +12687,6 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
 				--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
@@ -13892,10 +12704,7 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-         --mod1-secondary-channel: #0099a1;
+         		--mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
 				--mod1-primary-note:      #25f3ff;
@@ -13911,62 +12720,17 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 			`,
-			"modbox egg": `
+	"modbox egg": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-
 				--loop-accent: #6b003a;
-
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-
 				--tonic: #fffafa;
 				--fifth-note: #ff91ce;
 				--third-note: #ff91a3;
 				--octave-scrollbar: #ffb1f4;
-
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-
 				--black-piano-key-text: #75093e;
-
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
-					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
+				--noise-channel-limit: 4;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -13981,8 +12745,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -14005,14 +12767,6 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
 				--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
@@ -14030,10 +12784,7 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-         --mod1-secondary-channel: #0099a1;
+         		--mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
 				--mod1-primary-note:      #25f3ff;
@@ -14049,62 +12800,17 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 			`,
-			"modbox pony": `
+	"modbox pony": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-
 				--loop-accent: #4b4b4b;
-
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-
 				--tonic: #1a2844;
 				--fifth-note: #dabbe6;
 				--third-note: #faf4c3;
 				--octave-scrollbar: #5f4c99;
-
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-
 				--black-piano-key-text: #818383;
-
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
-					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
+				--noise-channel-limit: 4;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -14119,8 +12825,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -14143,14 +12847,6 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
 				--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
@@ -14168,10 +12864,7 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-         --mod1-secondary-channel: #0099a1;
+         		--mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
 				--mod1-primary-note:      #25f3ff;
@@ -14187,32 +12880,11 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 			`,
-			"modbox woodkid": `
+	"modbox woodkid": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-
 				--loop-accent: #e83c4e;
-
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-
 				--tonic: #fff6fe;
 				--pitch1-background: #41323b;
 				--pitch2-background: #41323b;
@@ -14226,32 +12898,8 @@ export class ColorConfig {
 				--pitch10-background: #41323b;
 				--pitch11-background: #41323b;
 				--octave-scrollbar: #ef3027;
-
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-
 				--black-piano-key-text: #ffedca;
-
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
-					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
+				--noise-channel-limit: 4;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -14266,8 +12914,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -14290,14 +12936,6 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
 				--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
@@ -14315,10 +12953,7 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-         --mod1-secondary-channel: #0099a1;
+         		--mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
 				--mod1-primary-note:      #25f3ff;
@@ -14334,32 +12969,11 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 			`,
-			"modbox midnight": `
+	"modbox midnight": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-
 				--loop-accent: #445566;
-
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-
 				--tonic: #222222;
 				--pitch1-background: #222222;
 				--pitch2-background: #222222;
@@ -14372,33 +12986,8 @@ export class ColorConfig {
 				--pitch9-background: #222222;
 				--pitch10-background: #222222;
 				--pitch11-background: #222222;
-
-
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-
 				--black-piano-key-text: #000000;
-
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
-					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
+				--noise-channel-limit: 4;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -14413,8 +13002,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -14437,14 +13024,6 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
 				--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
@@ -14462,10 +13041,7 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-         --mod1-secondary-channel: #0099a1;
+         		--mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
 				--mod1-primary-note:      #25f3ff;
@@ -14481,61 +13057,16 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 			`,
-			"modbox snedbox": `
+	"modbox snedbox": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-
 				--loop-accent: #a53a3d;
-
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-
 				--tonic: #222222;
 				--fifth-note: #60389b;
 				--third-note: #10997e;
-
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-
 				--black-piano-key-text: #ffffff;
-
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
 					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -14550,8 +13081,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -14574,15 +13103,7 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-				--noise1-secondary-channel: #991010;
+--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
 				--noise1-primary-note:      #ff1616;
@@ -14599,9 +13120,6 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
          --mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
@@ -14618,32 +13136,12 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 			`,
-			"modbox unnamed": `
+	"modbox unnamed": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-
+			
 				--loop-accent: #ffffff;
-
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-
 				--tonic: #ffffa0; 
 				--pitch1-background: #ffffa0; 
 				--pitch2-background: #ffffa0; 
@@ -14657,32 +13155,8 @@ export class ColorConfig {
 				--pitch10-background: #ffffa0; 
 				--pitch11-background: #ffffa0; 
 				--octave-scrollbar: #ffffff;
-
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-
 				--black-piano-key-text: #ffffff;
-
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
 					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -14697,8 +13171,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -14721,15 +13193,7 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-				--noise1-secondary-channel: #991010;
+--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
 				--noise1-primary-note:      #ff1616;
@@ -14746,9 +13210,6 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
          --mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
@@ -14765,32 +13226,11 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 			`,
-			"modbox halloween": `
+	"modbox halloween": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-
 				--loop-accent: #9e2200;
-
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-
 				--tonic: #9e2200; 
 				--pitch1-background: #754a3f; 
 				--pitch2-background: #754a3f; 
@@ -14804,32 +13244,8 @@ export class ColorConfig {
 				--pitch10-background: #754a3f; 
 				--pitch11-background: #754a3f; 
 				--octave-scrollbar: #9e2200;
-
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-
 				--black-piano-key-text: #ffffff;
-
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
 					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -14844,8 +13260,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -14868,15 +13282,7 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-				--noise1-secondary-channel: #991010;
+--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
 				--noise1-primary-note:      #ff1616;
@@ -14893,9 +13299,6 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
          --mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
@@ -14912,32 +13315,11 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 			`,
-			"modbox frozen": `
+	"modbox frozen": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-
 				--loop-accent: #38ef17;
-
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-
 				--tonic: #88bce8; 
 				--pitch1-background: #99c8ef; 
 				--pitch2-background: #abd3f4; 
@@ -14951,32 +13333,8 @@ export class ColorConfig {
 				--pitch10-background: #abd3f4; 
 				--pitch11-background: #99c8ef;
 				--octave-scrollbar: #ffffff; 
-
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-
 				--black-piano-key-text: #38ef17;
-
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
 					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -14991,8 +13349,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -15015,15 +13371,7 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-				--noise1-secondary-channel: #991010;
+--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
 				--noise1-primary-note:      #ff1616;
@@ -15040,9 +13388,6 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
          --mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
@@ -15059,30 +13404,12 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
+
 				}
 			`,
-			"modbox cinnamon": `
+	"modbox cinnamon": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-				--loop-accent: #ba8418;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-
-				--pitch-background: #444; 
+--loop-accent: #ba8418;
 				--tonic: #f5bb00; 
 				--pitch1-background: #f5bb00; 
 				--pitch2-background: #f5bb00; 
@@ -15097,30 +13424,8 @@ export class ColorConfig {
 				--pitch11-background: #f5bb00; 
 				--octave-scrollbar: #e59900;
 
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #ffff25;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
+--black-piano-key-text: #ffff25;
 					--noise-channel-limit: 4;
-
-					--pitch1-secondary-channel: #0099a1;
-					--pitch1-primary-channel:   #25f3ff;
 					--pitch1-secondary-note:    #0099a1;
 					--pitch1-primary-note:      #25f3ff;
 					--pitch2-secondary-channel: #439143;
@@ -15135,8 +13440,6 @@ export class ColorConfig {
 					--pitch4-primary-channel:   #ff9752;
 					--pitch4-secondary-note:    #c75000;
 					--pitch4-primary-note:      #ff9752;
-					--pitch5-secondary-channel: #d020d0;
-					--pitch5-primary-channel:   #FF90FF;
 					--pitch5-secondary-note:    #d020d0;
 					--pitch5-primary-note:      #ff90ff;
 					--pitch6-secondary-channel: #552377;
@@ -15159,15 +13462,7 @@ export class ColorConfig {
 					--pitch10-primary-channel:  #d85d00;
 					--pitch10-secondary-note:   #b25915;
 					--pitch10-primary-note:     #d85d00;
-					--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-					--noise1-secondary-channel: #991010;
+		--noise1-secondary-channel: #991010;
 					--noise1-primary-channel:   #ff1616;
 					--noise1-secondary-note:    #991010;
 					--noise1-primary-note:      #ff1616;
@@ -15184,9 +13479,6 @@ export class ColorConfig {
 					--noise4-secondary-note:    #7c9b42;
 					--noise4-primary-note:      #a5ff00;
 					--noise5-secondary-channel: #7c9b42;
-					--noise5-primary-channel:   #A2BB77;
-					--noise5-secondary-note:    #91AA66;
-					--noise5-primary-note:      #C5E2B2;
 			 --mod1-secondary-channel: #0099a1;
 					--mod1-primary-channel:   #25f3ff;
 					--mod1-secondary-note:    #0099a1;
@@ -15203,31 +13495,11 @@ export class ColorConfig {
 					--mod4-primary-channel:   #ff9752;
 					--mod4-secondary-note:    #c75000;
 					--mod4-primary-note:      #ff9752;
-						--mod-label-primary:        #999;
-						--mod-label-secondary-text: #333;
-						--mod-label-primary-text:   black;
-						--disabled-note-primary:    #999;
-						--disabled-note-secondary:  #666;
-					
 				}
 			`,
-			"modbox float": `
+	"modbox float": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-				--loop-accent: #ffffff;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-
-				--pitch-background: #444; 
+			--loop-accent: #ffffff;
 				--tonic: #ffffff; 
 				--pitch1-background: #ededed;  
 				--pitch2-background: #cecece;  
@@ -15241,31 +13513,8 @@ export class ColorConfig {
 				--pitch10-background: #565656; 
 				--pitch11-background: #282828; 
 				--octave-scrollbar: #ffffff; 
-				
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
 				--black-piano-key-text: #000000;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
 					--noise-channel-limit: 4;
-
-					--pitch1-secondary-channel: #0099a1;
-					--pitch1-primary-channel:   #25f3ff;
 					--pitch1-secondary-note:    #0099a1;
 					--pitch1-primary-note:      #25f3ff;
 					--pitch2-secondary-channel: #439143;
@@ -15280,8 +13529,6 @@ export class ColorConfig {
 					--pitch4-primary-channel:   #ff9752;
 					--pitch4-secondary-note:    #c75000;
 					--pitch4-primary-note:      #ff9752;
-					--pitch5-secondary-channel: #d020d0;
-					--pitch5-primary-channel:   #FF90FF;
 					--pitch5-secondary-note:    #d020d0;
 					--pitch5-primary-note:      #ff90ff;
 					--pitch6-secondary-channel: #552377;
@@ -15304,15 +13551,7 @@ export class ColorConfig {
 					--pitch10-primary-channel:  #d85d00;
 					--pitch10-secondary-note:   #b25915;
 					--pitch10-primary-note:     #d85d00;
-					--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-					--noise1-secondary-channel: #991010;
+		--noise1-secondary-channel: #991010;
 					--noise1-primary-channel:   #ff1616;
 					--noise1-secondary-note:    #991010;
 					--noise1-primary-note:      #ff1616;
@@ -15329,9 +13568,6 @@ export class ColorConfig {
 					--noise4-secondary-note:    #7c9b42;
 					--noise4-primary-note:      #a5ff00;
 					--noise5-secondary-channel: #7c9b42;
-					--noise5-primary-channel:   #A2BB77;
-					--noise5-secondary-note:    #91AA66;
-					--noise5-primary-note:      #C5E2B2;
 			 --mod1-secondary-channel: #0099a1;
 					--mod1-primary-channel:   #25f3ff;
 					--mod1-secondary-note:    #0099a1;
@@ -15348,31 +13584,11 @@ export class ColorConfig {
 					--mod4-primary-channel:   #ff9752;
 					--mod4-secondary-note:    #c75000;
 					--mod4-primary-note:      #ff9752;
-						--mod-label-primary:        #999;
-						--mod-label-secondary-text: #333;
-						--mod-label-primary-text:   black;
-						--disabled-note-primary:    #999;
-						--disabled-note-secondary:  #666;
-					
 				}
 			`,
-			"modbox rainbow": `
-			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-				--loop-accent: #ff0000;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-
-				--pitch-background: #444; 
+	"modbox rainbow": `
+		:root {
+			--loop-accent: #ff0000;
 				--tonic: #ffaaaa; 
 				--pitch1-background: #ffceaa; 
 				--pitch2-background: #ffdfaa; 
@@ -15386,31 +13602,9 @@ export class ColorConfig {
 				--pitch10-background: #e0b2ff; 
 				--pitch11-background: #ffafe9; 
 				--octave-scrollbar: #43ff00; 
-				
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #000000;
+--white-piano-key-text: #000000;
 				--black-piano-key-text: #fefe00;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
 					--noise-channel-limit: 4;
-
-					--pitch1-secondary-channel: #0099a1;
-					--pitch1-primary-channel:   #25f3ff;
 					--pitch1-secondary-note:    #0099a1;
 					--pitch1-primary-note:      #25f3ff;
 					--pitch2-secondary-channel: #439143;
@@ -15425,8 +13619,6 @@ export class ColorConfig {
 					--pitch4-primary-channel:   #ff9752;
 					--pitch4-secondary-note:    #c75000;
 					--pitch4-primary-note:      #ff9752;
-					--pitch5-secondary-channel: #d020d0;
-					--pitch5-primary-channel:   #FF90FF;
 					--pitch5-secondary-note:    #d020d0;
 					--pitch5-primary-note:      #ff90ff;
 					--pitch6-secondary-channel: #552377;
@@ -15449,15 +13641,7 @@ export class ColorConfig {
 					--pitch10-primary-channel:  #d85d00;
 					--pitch10-secondary-note:   #b25915;
 					--pitch10-primary-note:     #d85d00;
-					--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-					--noise1-secondary-channel: #991010;
+		--noise1-secondary-channel: #991010;
 					--noise1-primary-channel:   #ff1616;
 					--noise1-secondary-note:    #991010;
 					--noise1-primary-note:      #ff1616;
@@ -15474,9 +13658,6 @@ export class ColorConfig {
 					--noise4-secondary-note:    #7c9b42;
 					--noise4-primary-note:      #a5ff00;
 					--noise5-secondary-channel: #7c9b42;
-					--noise5-primary-channel:   #A2BB77;
-					--noise5-secondary-note:    #91AA66;
-					--noise5-primary-note:      #C5E2B2;
 			 --mod1-secondary-channel: #0099a1;
 					--mod1-primary-channel:   #25f3ff;
 					--mod1-secondary-note:    #0099a1;
@@ -15493,31 +13674,12 @@ export class ColorConfig {
 					--mod4-primary-channel:   #ff9752;
 					--mod4-secondary-note:    #c75000;
 					--mod4-primary-note:      #ff9752;
-						--mod-label-primary:        #999;
-						--mod-label-secondary-text: #333;
-						--mod-label-primary-text:   black;
-						--disabled-note-primary:    #999;
-						--disabled-note-secondary:  #666;
-					
 				}
 			`,
-			"modbox bitbeam": `
+	"modbox bitbeam": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-				--loop-accent: #fefe00;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-
-				--pitch-background: #444; 
+			
+--loop-accent: #fefe00;
 				--tonic: #fefe00; 
 				--pitch1-background: #111111; 
 				--pitch2-background: #111111; 
@@ -15531,31 +13693,8 @@ export class ColorConfig {
 				--pitch10-background: #111111; 
 				--pitch11-background: #111111;
 				--octave-scrollbar: #0001fc;  
-				
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
 				--black-piano-key-text: #8bac0f;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
 					--noise-channel-limit: 4;
-
-					--pitch1-secondary-channel: #0099a1;
-					--pitch1-primary-channel:   #25f3ff;
 					--pitch1-secondary-note:    #0099a1;
 					--pitch1-primary-note:      #25f3ff;
 					--pitch2-secondary-channel: #439143;
@@ -15570,8 +13709,6 @@ export class ColorConfig {
 					--pitch4-primary-channel:   #ff9752;
 					--pitch4-secondary-note:    #c75000;
 					--pitch4-primary-note:      #ff9752;
-					--pitch5-secondary-channel: #d020d0;
-					--pitch5-primary-channel:   #FF90FF;
 					--pitch5-secondary-note:    #d020d0;
 					--pitch5-primary-note:      #ff90ff;
 					--pitch6-secondary-channel: #552377;
@@ -15594,15 +13731,7 @@ export class ColorConfig {
 					--pitch10-primary-channel:  #d85d00;
 					--pitch10-secondary-note:   #b25915;
 					--pitch10-primary-note:     #d85d00;
-					--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-					--noise1-secondary-channel: #991010;
+		--noise1-secondary-channel: #991010;
 					--noise1-primary-channel:   #ff1616;
 					--noise1-secondary-note:    #991010;
 					--noise1-primary-note:      #ff1616;
@@ -15619,9 +13748,6 @@ export class ColorConfig {
 					--noise4-secondary-note:    #7c9b42;
 					--noise4-primary-note:      #a5ff00;
 					--noise5-secondary-channel: #7c9b42;
-					--noise5-primary-channel:   #A2BB77;
-					--noise5-secondary-note:    #91AA66;
-					--noise5-primary-note:      #C5E2B2;
 			 --mod1-secondary-channel: #0099a1;
 					--mod1-primary-channel:   #25f3ff;
 					--mod1-secondary-note:    #0099a1;
@@ -15638,31 +13764,11 @@ export class ColorConfig {
 					--mod4-primary-channel:   #ff9752;
 					--mod4-secondary-note:    #c75000;
 					--mod4-primary-note:      #ff9752;
-						--mod-label-primary:        #999;
-						--mod-label-secondary-text: #333;
-						--mod-label-primary-text:   black;
-						--disabled-note-primary:    #999;
-						--disabled-note-secondary:  #666;
-					
 				}
 			`,
-			"modbox gameboy": `
+	"modbox gameboy": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
 				--loop-accent: #9bbc0f;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-
-				--pitch-background: #444; 
 				--tonic: #9bbc0f; 
 				--pitch1-background: #9bbc0f; 
 				--pitch2-background: #9bbc0f; 
@@ -15676,31 +13782,7 @@ export class ColorConfig {
 				--pitch10-background: #0f380f; 
 				--pitch11-background: #0f380f; 
 				--octave-scrollbar: #9bbc0f;  
-				
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
 					--noise-channel-limit: 4;
-
-					--pitch1-secondary-channel: #0099a1;
-					--pitch1-primary-channel:   #25f3ff;
 					--pitch1-secondary-note:    #0099a1;
 					--pitch1-primary-note:      #25f3ff;
 					--pitch2-secondary-channel: #439143;
@@ -15715,8 +13797,6 @@ export class ColorConfig {
 					--pitch4-primary-channel:   #ff9752;
 					--pitch4-secondary-note:    #c75000;
 					--pitch4-primary-note:      #ff9752;
-					--pitch5-secondary-channel: #d020d0;
-					--pitch5-primary-channel:   #FF90FF;
 					--pitch5-secondary-note:    #d020d0;
 					--pitch5-primary-note:      #ff90ff;
 					--pitch6-secondary-channel: #552377;
@@ -15739,15 +13819,7 @@ export class ColorConfig {
 					--pitch10-primary-channel:  #d85d00;
 					--pitch10-secondary-note:   #b25915;
 					--pitch10-primary-note:     #d85d00;
-					--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-					--noise1-secondary-channel: #991010;
+		--noise1-secondary-channel: #991010;
 					--noise1-primary-channel:   #ff1616;
 					--noise1-secondary-note:    #991010;
 					--noise1-primary-note:      #ff1616;
@@ -15764,9 +13836,6 @@ export class ColorConfig {
 					--noise4-secondary-note:    #7c9b42;
 					--noise4-primary-note:      #a5ff00;
 					--noise5-secondary-channel: #7c9b42;
-					--noise5-primary-channel:   #A2BB77;
-					--noise5-secondary-note:    #91AA66;
-					--noise5-primary-note:      #C5E2B2;
 			 --mod1-secondary-channel: #0099a1;
 					--mod1-primary-channel:   #25f3ff;
 					--mod1-secondary-note:    #0099a1;
@@ -15783,36 +13852,15 @@ export class ColorConfig {
 					--mod4-primary-channel:   #ff9752;
 					--mod4-secondary-note:    #c75000;
 					--mod4-primary-note:      #ff9752;
-						--mod-label-primary:        #999;
-						--mod-label-secondary-text: #333;
-						--mod-label-primary-text:   black;
-						--disabled-note-primary:    #999;
-						--disabled-note-secondary:  #666;
-					
 				}
 			`,
-			"modbox piano": `
+	"modbox piano": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-				--loop-accent: #ffffff;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
+			--loop-accent: #ffffff;
 				--use-piano-scheme: true;
-
 				--tonic: #fff;
 				--third-note: #7a7a7a;
 				--fifth-note: #7a7a7a;
-
 				--white-tonic: #fff;
 				--black-tonic: #222;
 				--white-third-note: #f7f7f7;
@@ -15822,29 +13870,7 @@ export class ColorConfig {
 				--pitch-white-key: #bfbfbf;
 				--pitch-black-key: #7a7a7a;
 				--octave-scrollbar: #211616;
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
 					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -15859,8 +13885,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -15883,15 +13907,7 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-				--noise1-secondary-channel: #991010;
+--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
 				--noise1-primary-note:      #ff1616;
@@ -15908,9 +13924,6 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
          --mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
@@ -15927,17 +13940,9 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
-
-					
-					
 				}
 			`,
-			"nepbox snedbox": `
+	"nepbox snedbox": `
 			:root {
 				--page-margin: #000;
 				--editor-background: #060606;
@@ -15948,20 +13953,15 @@ export class ColorConfig {
 				--inverted-text: #000;
 				--text-selection: rgba(98, 46, 164, .99);
 				--box-selection-fill: #b74a4a;
-
 				--loop-accent: #7744FF;
-
 				--link-accent: #ff00e1;
 				--ui-widget-background: #484848;
 				--ui-widget-focus: #3e3e3e;
 				--pitch-background: #444444;
-
 				--use-piano-scheme: true;
-
 				--tonic: #886644;
 				--third-note: #7a7a7a;
 				--fifth-note: #7a7a7a;
-
 				--white-tonic: #886644;
 				--black-tonic: #886644;
 				--white-third-note: #f7f7f7;
@@ -15970,7 +13970,6 @@ export class ColorConfig {
 				--black-fifth-note: #444444;
 				--pitch-white-key: #bfbfbf;
 				--pitch-black-key: #7a7a7a;
-
 				--pitch1-background: #ffffff;
 				--pitch2-background: #ffffff;
 				--pitch3-background: #ffffff;
@@ -15980,33 +13979,10 @@ export class ColorConfig {
 				--pitch9-background: #ffffff;
 				--pitch10-background: #ffffff;
 				--pitch11-background: #ffffff;
-
 				--pitch-white-key: #bfbfbf;
 				--pitch-black-key: #7a7a7a;
 				--octave-scrollbar: #211616;
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
 					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -16021,8 +13997,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -16045,15 +14019,7 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-				--noise1-secondary-channel: #991010;
+--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
 				--noise1-primary-note:      #ff1616;
@@ -16070,9 +14036,6 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
          --mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
@@ -16089,17 +14052,9 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
-
-					
-					
 				}
 			`,
-			"nepbox piano": `
+	"nepbox piano": `
 			:root {
 				--page-margin: #000;
 				--editor-background: #060606;
@@ -16110,18 +14065,14 @@ export class ColorConfig {
 				--inverted-text: #000;
 				--text-selection: rgba(98, 46, 164, .99);
 				--box-selection-fill: #b74a4a;
-
 				--loop-accent: #7744FF;
-
 				--link-accent: #ff00e1;
 				--ui-widget-background: #484848;
 				--ui-widget-focus: #3e3e3e;
 				--pitch-background: #444444;
-
 				--tonic: #ffffff;
 				--third-note: #ffffff;
 				--fifth-note: #ffffff;
-
 				--pitch1-background: #ffffff;
 				--pitch2-background: #ffffff;
 				--pitch3-background: #ffffff;
@@ -16131,33 +14082,10 @@ export class ColorConfig {
 				--pitch9-background: #ffffff;
 				--pitch10-background: #ffffff;
 				--pitch11-background: #ffffff;
-
 				--pitch-white-key: #bfbfbf;
 				--pitch-black-key: #7a7a7a;
 				--octave-scrollbar: #211616;
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					
 					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -16172,8 +14100,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -16196,15 +14122,7 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-				--noise1-secondary-channel: #991010;
+--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
 				--noise1-primary-note:      #ff1616;
@@ -16221,9 +14139,6 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
          --mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
@@ -16240,17 +14155,9 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
-
-					
-					
 				}
 			`,
-			"nepbox laffey": `
+	"nepbox laffey": `
 			:root {
 				--page-margin: #000;
 				--editor-background: #060606;
@@ -16261,14 +14168,11 @@ export class ColorConfig {
 				--inverted-text: #000;
 				--text-selection: rgba(98, 46, 164, .99);
 				--box-selection-fill: #b74a4a;
-
 				--loop-accent: #7744FF;
-
 				--link-accent: #ff00e1;
 				--ui-widget-background: #484848;
 				--ui-widget-focus: #3e3e3e;
 				--pitch-background: #444444;
-
 				--tonic: #dbbeed;
 				--pitch1-background: #1a2182; 
 				--pitch2-background: #1a2182; 
@@ -16282,14 +14186,10 @@ export class ColorConfig {
 				--pitch10-background: #1a2182; 
 				--pitch11-background: #1a2182;
 				--octave-scrollbar: #852929;
-
 				--white-piano-key: #bababa;
 				--black-piano-key: #444444;
 				--white-piano-key-text: #484848;
-
 				--black-piano-key-text: #ffffff;
-
-				--use-color-formula: false;
 				--track-editor-bg-pitch: #424242;
 				--track-editor-bg-pitch-dim: #000;
 				--track-editor-bg-noise: #424242;
@@ -16346,15 +14246,7 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-				--noise1-secondary-channel: #868686;
+--noise1-secondary-channel: #868686;
 				--noise1-primary-channel: #fff;
 				--noise1-secondary-note: #868686;
 				--noise1-primary-note: #fff;
@@ -16380,48 +14272,12 @@ export class ColorConfig {
 				--mod4-primary-note: #0c79ff;
 				--disabled-note-primary: #999;
 				--disabled-note-secondary: #696969;
-
-				
 				}
 			`,
-			"zefbox": `
+	"zefbox": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-				--loop-accent: #C3593D;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-				--tonic: #864;
-				--fifth-note: #468;
+			--loop-accent: #C3593D;
 				--third-note: #ff8864;
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
 				--pitch1-secondary-channel: #06c400;
 				--pitch1-primary-channel:   #08ff00;
 				--pitch1-secondary-note:    #06c400;
@@ -16482,7 +14338,7 @@ export class ColorConfig {
 				--noise5-primary-channel:   #E819B4;
 				--noise5-secondary-note:    #B7148E;
 				--noise5-primary-note:      #E819B4;
-       --mod1-secondary-channel: #06c400;
+       			--mod1-secondary-channel: #06c400;
 				--mod1-primary-channel:   #08ff00;
 				--mod1-secondary-note:    #06c400;
 				--mod1-primary-note:      #06e000;
@@ -16498,182 +14354,96 @@ export class ColorConfig {
 				--mod4-primary-channel:   #e20000;
 				--mod4-secondary-note:    #c90000;
 				--mod4-primary-note:      #e20000;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
-
-					
-					
 				}
 			`,
-			"sandbox classic": `
-			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-				--loop-accent: #198195;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-				--tonic: #864;
-				--fifth-note: #468;
-				--third-note: #486;
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					--pitch-channel-limit: 6;
-					--noise-channel-limit: 4;
-				--pitch1-secondary-channel: #539999;
-				--pitch1-primary-channel:   #5EB1B1;
-				--pitch1-secondary-note:    #539999;
-				--pitch1-primary-note:      #5EB1B1;
-				--pitch2-secondary-channel: #95933C;
-				--pitch2-primary-channel:   #B0AD44;
-				--pitch2-secondary-note:    #95933C;
-				--pitch2-primary-note:      #B0AD44;
-				--pitch3-secondary-channel: #E75566;
-				--pitch3-primary-channel:   #FF9AA6;
-				--pitch3-secondary-note:    #E75566;
-				--pitch3-primary-note:      #FF9AA6;
-				--pitch4-secondary-channel: #8B4343;
-				--pitch4-primary-channel:   #FF8844;
-				--pitch4-secondary-note:    #8B4343;
-				--pitch4-primary-note:      #FF8844;
-				--pitch5-secondary-channel: #888888;
-				--pitch5-primary-channel:   #BBBBBB;
-				--pitch5-secondary-note:    #888888;
-				--pitch5-primary-note:      #BBBBBB;
-				--pitch6-secondary-channel: #BB6906;
-				--pitch6-primary-channel:   #FE8D00;
-				--pitch6-secondary-note:    #BB6906;
-				--pitch6-primary-note:      #FE8D00;
-				--pitch7-secondary-channel: #539999;
-				--pitch7-primary-channel:   #5EB1B1;
-				--pitch7-secondary-note:    #539999;
-				--pitch7-primary-note:      #5EB1B1;
-				--pitch8-secondary-channel: #95933C;
-				--pitch8-primary-channel:   #B0AD44;
-				--pitch8-secondary-note:    #95933C;
-				--pitch8-primary-note:      #B0AD44;
-				--pitch9-secondary-channel: #E75566;
-				--pitch9-primary-channel:   #FF9AA6;
-				--pitch9-secondary-note:    #E75566;
-				--pitch9-primary-note:      #FF9AA6;
-				--pitch10-secondary-channel: #8B4343;
-				--pitch10-primary-channel:   #FF8844;
-				--pitch10-secondary-note:    #8B4343;
-				--pitch10-primary-note:      #FF8844;			
-				--noise1-secondary-channel: #ABABAB;
-				--noise1-primary-channel:   #D6D6D6;
-				--noise1-secondary-note:    #ABABAB;
-				--noise1-primary-note:      #D6D6D6;
-				--noise2-secondary-channel: #A18F51;
-				--noise2-primary-channel:   #F6BB6A;
-				--noise2-secondary-note:    #A18F51;
-				--noise2-primary-note:      #F6BB6A;
-				--noise3-secondary-channel: #5869BD;
-				--noise3-primary-channel:   #768DFC;
-				--noise3-secondary-note:    #5869BD;
-				--noise3-primary-note:      #768DFC;
-				--noise4-secondary-channel: #8888D0;
-				--noise4-primary-channel:   #D0D0FF;
-				--noise4-secondary-note:    #8888D0;
-				--noise4-primary-note:      #D0D0FF;
-				--noise5-secondary-channel: #A18F51;
-				--noise5-primary-channel:   #F6BB6A;
-				--noise5-secondary-note:    #A18F51;
-				--noise5-primary-note:      #F6BB6A;			
+	"sandbox classic": `
+		:root {
+			--loop-accent: #198195;
+			--pitch-channel-limit: 6;
+			--noise-channel-limit: 4;
+			--pitch1-secondary-channel: #539999;
+			--pitch1-primary-channel:   #5EB1B1;
+			--pitch1-secondary-note:    #539999;
+			--pitch1-primary-note:      #5EB1B1;
+			--pitch2-secondary-channel: #95933C;
+			--pitch2-primary-channel:   #B0AD44;
+			--pitch2-secondary-note:    #95933C;
+			--pitch2-primary-note:      #B0AD44;
+			--pitch3-secondary-channel: #E75566;
+			--pitch3-primary-channel:   #FF9AA6;
+			--pitch3-secondary-note:    #E75566;
+			--pitch3-primary-note:      #FF9AA6;
+			--pitch4-secondary-channel: #8B4343;
+			--pitch4-primary-channel:   #FF8844;
+			--pitch4-secondary-note:    #8B4343;
+			--pitch4-primary-note:      #FF8844;
+			--pitch5-secondary-channel: #888888;
+			--pitch5-primary-channel:   #BBBBBB;
+			--pitch5-secondary-note:    #888888;
+			--pitch5-primary-note:      #BBBBBB;
+			--pitch6-secondary-channel: #BB6906;
+			--pitch6-primary-channel:   #FE8D00;
+			--pitch6-secondary-note:    #BB6906;
+			--pitch6-primary-note:      #FE8D00;
+			--pitch7-secondary-channel: #539999;
+			--pitch7-primary-channel:   #5EB1B1;
+			--pitch7-secondary-note:    #539999;
+			--pitch7-primary-note:      #5EB1B1;
+			--pitch8-secondary-channel: #95933C;
+			--pitch8-primary-channel:   #B0AD44;
+			--pitch8-secondary-note:    #95933C;
+			--pitch8-primary-note:      #B0AD44;
+			--pitch9-secondary-channel: #E75566;
+			--pitch9-primary-channel:   #FF9AA6;
+			--pitch9-secondary-note:    #E75566;
+			--pitch9-primary-note:      #FF9AA6;
+			--pitch10-secondary-channel: #8B4343;
+			--pitch10-primary-channel:   #FF8844;
+			--pitch10-secondary-note:    #8B4343;
+			--pitch10-primary-note:      #FF8844;			
+			--noise1-secondary-channel: #ABABAB;
+			--noise1-primary-channel:   #D6D6D6;
+			--noise1-secondary-note:    #ABABAB;
+			--noise1-primary-note:      #D6D6D6;
+			--noise2-secondary-channel: #A18F51;
+			--noise2-primary-channel:   #F6BB6A;
+			--noise2-secondary-note:    #A18F51;
+			--noise2-primary-note:      #F6BB6A;
+			--noise3-secondary-channel: #5869BD;
+			--noise3-primary-channel:   #768DFC;
+			--noise3-secondary-note:    #5869BD;
+			--noise3-primary-note:      #768DFC;
+			--noise4-secondary-channel: #8888D0;
+			--noise4-primary-channel:   #D0D0FF;
+			--noise4-secondary-note:    #8888D0;
+			--noise4-primary-note:      #D0D0FF;
+			--noise5-secondary-channel: #A18F51;
+			--noise5-primary-channel:   #F6BB6A;
+			--noise5-secondary-note:    #A18F51;
+			--noise5-primary-note:      #F6BB6A;			
          	--mod1-secondary-channel: #539999;
-				--mod1-primary-channel:   #5EB1B1;
-				--mod1-secondary-note:    #539999;
-				--mod1-primary-note:      #5EB1B1;
-				--mod2-secondary-channel: #95933C;
-				--mod2-primary-channel:   #B0AD44;
-				--mod2-secondary-note:    #95933C;
-				--mod2-primary-note:      #B0AD44;
-				--mod3-secondary-channel: #E75566;
-				--mod3-primary-channel:   #FF9AA6;
-				--mod3-secondary-note:    #E75566;
-				--mod3-primary-note:      #FF9AA6;
-				--mod4-secondary-channel: #8B4343;
-				--mod4-primary-channel:   #FF8844;
-				--mod4-secondary-note:    #8B4343;
-				--mod4-primary-note:      #FF8844;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
-
-					
-					
+			--mod1-primary-channel:   #5EB1B1;
+			--mod1-secondary-note:    #539999;
+			--mod1-primary-note:      #5EB1B1;
+			--mod2-secondary-channel: #95933C;
+			--mod2-primary-channel:   #B0AD44;
+			--mod2-secondary-note:    #95933C;
+			--mod2-primary-note:      #B0AD44;
+			--mod3-secondary-channel: #E75566;
+			--mod3-primary-channel:   #FF9AA6;
+			--mod3-secondary-note:    #E75566;
+			--mod3-primary-note:      #FF9AA6;
+			--mod4-secondary-channel: #8B4343;
+			--mod4-primary-channel:   #FF8844;
+			--mod4-secondary-note:    #8B4343;
+			--mod4-primary-note:      #FF8844;
 				}
 			`,
-			"harrybox": `
+	"harrybox": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
 				--loop-accent: #9900cc;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-				--tonic: #864;
-				--fifth-note: #468;
-				--third-note: #486;
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					--pitch-channel-limit: 10;
-					--noise-channel-limit: 2;
+				--pitch-channel-limit: 10;
+				--noise-channel-limit: 2;
 				--pitch1-secondary-channel: #00ffff;
 				--pitch1-primary-channel:   #00ffff;
 				--pitch1-secondary-note:    #00ffff;
@@ -16750,55 +14520,15 @@ export class ColorConfig {
 				--mod4-primary-channel:   #008c8c;
 				--mod4-secondary-note:    #008c8c;
 				--mod4-primary-note:      #008c8c;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
-
-					
-					
 				}
 			`,
-			"brucebox": `
+	"brucebox": `
 			:root {
 				font: 16px/2 cursive;
 				--page-margin: #4667CE;
 				--editor-background: #4667CE;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-				--loop-accent: #74f;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-				--tonic: #864;
-				--fifth-note: #468;
-				--third-note: #486;
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
 					--track-editor-bg-pitch-dim: #444;
-					--track-editor-bg-noise: #444;
 					--track-editor-bg-noise-dim: #444;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
 					--pitch-channel-limit: 3;
 					--noise-channel-limit: 1;
 				--pitch1-secondary-channel: #bda822;
@@ -16842,47 +14572,6 @@ export class ColorConfig {
 				--pitch10-secondary-note:    #bda822;
 				--pitch10-primary-note:      #fcdb00;
 				--noise1-secondary-channel: #991010;
-				--noise1-secondary-channel: #6F6F6F;
-				--noise1-primary-channel:   #AAAAAA;
-				--noise1-secondary-note:    #A7A7A7;
-				--noise1-primary-note:      #E0E0E0;
-				--noise2-secondary-channel: #996633;
-				--noise2-primary-channel:   #DDAA77;
-				--noise2-secondary-note:    #CC9966;
-				--noise2-primary-note:      #F0D0BB;
-				--noise3-secondary-channel: #4A6D8F;
-				--noise3-primary-channel:   #77AADD;
-				--noise3-secondary-note:    #6F9FCF;
-				--noise3-primary-note:      #BBD7FF;
-				--noise4-secondary-channel: #7A4F9A;
-				--noise4-primary-channel:   #AF82D2;
-				--noise4-secondary-note:    #9E71C1;
-				--noise4-primary-note:      #D4C1EA;
-				--noise5-secondary-channel: #607837;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-          --mod1-secondary-channel:   #339955;
-					--mod1-primary-channel:     #77fc55;
-					--mod1-secondary-note:      #77ff8a;
-					--mod1-primary-note:        #cdffee;
-					--mod2-secondary-channel:   #993355;
-					--mod2-primary-channel:     #f04960;
-					--mod2-secondary-note:      #f057a0;
-					--mod2-primary-note:        #ffb8de;
-					--mod3-secondary-channel:   #553399;
-					--mod3-primary-channel:     #8855fc;
-					--mod3-secondary-note:      #aa64ff;
-					--mod3-primary-note:	    #f8ddff;
-					--mod4-secondary-channel:   #a86436;
-					--mod4-primary-channel:     #c8a825;
-					--mod4-secondary-note:      #e8ba46;
-					--mod4-primary-note:        #fff6d3;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 
 				span input, 
@@ -16905,48 +14594,16 @@ export class ColorConfig {
 					color: white;
 				}
 			`,
-			"shitbox 1.0": `
-			
+	"shitbox 1.0": `
 			:root {
 			   --page-margin: #252525;
 			   --editor-background: #252525;
-			   --hover-preview: white;
-			   --playhead: white;
 			   --primary-text: #6e6e6e;
-			   --secondary-text: #999;
-			   --inverted-text: black;
-			   --text-selection: rgba(119,68,255,0.99);
-			   --box-selection-fill: rgba(255,255,255,0.2);
-			   --loop-accent: #74f;
 			   --link-accent: #945800;
-			   --ui-widget-background: #444;
 			   --ui-widget-focus: #565656;
-			   --pitch-background: #444;
-			   --tonic: #864;
-			   --fifth-note: #468;
-			   --third-note: #486;
-			   --white-piano-key: #bbb;
-			   --black-piano-key: #444;
-			   --white-piano-key-text: #131200;
-			   --black-piano-key-text: #fff;
-				   --use-color-formula: false;
-				   --track-editor-bg-pitch: #444;
 				   --track-editor-bg-pitch-dim: #444;
-				   --track-editor-bg-noise: #444;
 				   --track-editor-bg-noise-dim: #444;
-				   --track-editor-bg-mod: #234;
-				   --track-editor-bg-mod-dim: #123;
-				   --multiplicative-mod-slider: #456;
-				   --overwriting-mod-slider: #654;
-				   --indicator-primary: #74f;
-				   --indicator-secondary: #444;
-				   --select2-opt-group: #585858;
-				   --input-box-outline: #333;
-				   --mute-button-normal: #ffa033;
-				   --mute-button-mod: #9a6bff;
-				   --noise-channel-limit: 3;
-			   	--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
+				   --noise-channel-limit: 3;				
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -16961,8 +14618,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -16985,57 +14640,6 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-			   --noise1-secondary-channel: #6F6F6F;
-			   --noise1-primary-channel:   #AAAAAA;
-			   --noise1-secondary-note:    #A7A7A7;
-			   --noise1-primary-note:      #E0E0E0;
-			   --noise2-secondary-channel: #996633;
-			   --noise2-primary-channel:   #DDAA77;
-			   --noise2-secondary-note:    #CC9966;
-			   --noise2-primary-note:      #F0D0BB;
-			   --noise3-secondary-channel: #4A6D8F;
-			   --noise3-primary-channel:   #77AADD;
-			   --noise3-secondary-note:    #6F9FCF;
-			   --noise3-primary-note:      #BBD7FF;
-			   --noise4-secondary-channel: #7A4F9A;
-			   --noise4-primary-channel:   #AF82D2;
-			   --noise4-secondary-note:    #9E71C1;
-			   --noise4-primary-note:      #D4C1EA;
-			   --noise5-secondary-channel: #607837;
-			   --noise5-primary-channel:   #A2BB77;
-			   --noise5-secondary-note:    #91AA66;
-			   --noise5-primary-note:      #C5E2B2;
-		 --mod1-secondary-channel:   #339955;
-				   --mod1-primary-channel:     #77fc55;
-				   --mod1-secondary-note:      #77ff8a;
-				   --mod1-primary-note:        #cdffee;
-				   --mod2-secondary-channel:   #993355;
-				   --mod2-primary-channel:     #f04960;
-				   --mod2-secondary-note:      #f057a0;
-				   --mod2-primary-note:        #ffb8de;
-				   --mod3-secondary-channel:   #553399;
-				   --mod3-primary-channel:     #8855fc;
-				   --mod3-secondary-note:      #aa64ff;
-				   --mod3-primary-note:	    #f8ddff;
-				   --mod4-secondary-channel:   #a86436;
-				   --mod4-primary-channel:     #c8a825;
-				   --mod4-secondary-note:      #e8ba46;
-				   --mod4-primary-note:        #fff6d3;
-				   --mod-label-primary:        #999;
-				   --mod-label-secondary-text: #333;
-				   --mod-label-primary-text:   black;
-				   --disabled-note-primary:    #999;
-				   --disabled-note-secondary:  #666;
 				   --mod-title: #6e6e6e;
 			   }
 
@@ -17089,15 +14693,11 @@ export class ColorConfig {
 			   background-color: black;
 			   }	
 		   `,
-			 "shitbox 2.0": `
+	"shitbox 2.0": `
 			:root {
 			--page-margin: maroon;
-					--editor-background: black;
-					--hover-preview: white;
 					--playhead: firebrick;
 					--primary-text: silver;
-					--secondary-text: #999;
-					--inverted-text: black;
 				--text-selection: rgba(139,69,19,0.99);
 					--box-selection-fill: rgba(220,20,60,0.2);
 					--loop-accent: #841;
@@ -17108,25 +14708,6 @@ export class ColorConfig {
 					--tonic: #522;
 					--fifth-note: #f75;
 					--third-note: #9d3535;
-					--white-piano-key: #bbb;
-					--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
 					--pitch-channel-limit: 6;
 					--noise-channel-limit: 3;
 				--pitch1-secondary-channel: #7e4a35;
@@ -17169,18 +14750,6 @@ export class ColorConfig {
 					--pitch10-primary-channel:   #ccc795;
 					--pitch10-secondary-note:    #838060;
 					--pitch10-primary-note:      #f2ecb1;
-					--noise1-secondary-channel: #6f6f6f;
-					--noise1-primary-channel:   #aaaaaa;
-					--noise1-secondary-note:    #a7a7a7;
-					--noise1-primary-note:      #e0e0e0;
-					--noise2-secondary-channel: #996633;
-					--noise2-primary-channel:   #ddaa77;
-					--noise2-secondary-note:    #cc9966;
-					--noise2-primary-note:      #f0d0bb;
-					--noise3-secondary-channel: #4a6d8f;
-					--noise3-primary-channel:   #77aadd;
-					--noise3-secondary-note:    #6f9fcf;
-					--noise3-primary-note:      #bbd7ff;
 					--noise4-secondary-channel: #6f6f6f;
 					--noise4-primary-channel:   #aaaaaa;
 					--noise4-secondary-note:    #a7a7a7;
@@ -17205,140 +14774,20 @@ export class ColorConfig {
 					--mod4-primary-channel:   #ccc795;
 					--mod4-secondary-note:    #838060;
 					--mod4-primary-note:      #f2ecb1;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
-
-					
-					
 				}
 			`,
-			 "shitbox 3.0": `
-			
-			 :root {
-				--page-margin: #252525;
-				--editor-background: #252525;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: #C8C8C8;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-				--loop-accent: #74f;
-				--link-accent: #945800;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-				--tonic: #864;
-				--fifth-note: #468;
-				--third-note: #486;
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #444;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #444;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-					--pitch-channel-limit: 6;
-					--noise-channel-limit: 3;
-				--pitch1-secondary-channel: #0099A1;
-				--pitch1-primary-channel:   #25F3FF;
-				--pitch1-secondary-note:    #00BDC7;
-				--pitch1-primary-note:      #92F9FF;
-				--pitch2-secondary-channel: #A1A100;
-				--pitch2-primary-channel:   #FFFF25;
-				--pitch2-secondary-note:    #C7C700;
-				--pitch2-primary-note:      #FFFF92;
-				--pitch3-secondary-channel: #C75000;
-				--pitch3-primary-channel:   #FF9752;
-				--pitch3-secondary-note:    #FF771C;
-				--pitch3-primary-note:      #FFCDAB;
-				--pitch4-secondary-channel: #00A100;
-				--pitch4-primary-channel:   #50FF50;
-				--pitch4-secondary-note:    #00C700;
-				--pitch4-primary-note:      #A0FFA0;
-				--pitch5-secondary-channel: #D020D0;
-				--pitch5-primary-channel:   #FF90FF;
-				--pitch5-secondary-note:    #E040E0;
-				--pitch5-primary-note:      #FFC0FF;
-				--pitch6-secondary-channel: #7777B0;
-				--pitch6-primary-channel:   #A0A0FF;
-				--pitch6-secondary-note:    #8888D0;
-				--pitch6-primary-note:      #D0D0FF;
-				--pitch7-secondary-channel: #8AA100;
-				--pitch7-primary-channel:   #DEFF25;
-				--pitch7-secondary-note:    #AAC700;
-				--pitch7-primary-note:      #E6FF92;
-				--pitch8-secondary-channel: #DF0019;
-				--pitch8-primary-channel:   #FF98A4;
-				--pitch8-secondary-note:    #FF4E63;
-				--pitch8-primary-note:      #FFB2BB;
-				--pitch9-secondary-channel: #00A170;
-				--pitch9-primary-channel:   #50FFC9;
-				--pitch9-secondary-note:    #00C78A;
-				--pitch9-primary-note:      #83FFD9;
-				--pitch10-secondary-channel:#A11FFF;
-				--pitch10-primary-channel:  #CE8BFF;
-				--pitch10-secondary-note:   #B757FF;
-				--pitch10-primary-note:     #DFACFF;
-				--noise1-secondary-channel: #6F6F6F;
-				--noise1-primary-channel:   #AAAAAA;
-				--noise1-secondary-note:    #A7A7A7;
-				--noise1-primary-note:      #E0E0E0;
-				--noise2-secondary-channel: #996633;
-				--noise2-primary-channel:   #DDAA77;
-				--noise2-secondary-note:    #CC9966;
-				--noise2-primary-note:      #F0D0BB;
-				--noise3-secondary-channel: #4A6D8F;
-				--noise3-primary-channel:   #77AADD;
-				--noise3-secondary-note:    #6F9FCF;
-				--noise3-primary-note:      #BBD7FF;
-				--noise4-secondary-channel: #7A4F9A;
-				--noise4-primary-channel:   #AF82D2;
-				--noise4-secondary-note:    #9E71C1;
-				--noise4-primary-note:      #D4C1EA;
-				--noise5-secondary-channel: #607837;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-          --mod1-secondary-channel:   #339955;
-					--mod1-primary-channel:     #77fc55;
-					--mod1-secondary-note:      #77ff8a;
-					--mod1-primary-note:        #cdffee;
-					--mod2-secondary-channel:   #993355;
-					--mod2-primary-channel:     #f04960;
-					--mod2-secondary-note:      #f057a0;
-					--mod2-primary-note:        #ffb8de;
-					--mod3-secondary-channel:   #553399;
-					--mod3-primary-channel:     #8855fc;
-					--mod3-secondary-note:      #aa64ff;
-					--mod3-primary-note:	    #f8ddff;
-					--mod4-secondary-channel:   #a86436;
-					--mod4-primary-channel:     #c8a825;
-					--mod4-secondary-note:      #e8ba46;
-					--mod4-primary-note:        #fff6d3;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
-					--mod-title: #C8C8C8;
-				}
+	"shitbox 3.0": `
+		:root {
+			--page-margin: #252525;
+			--editor-background: #252525;
+			--primary-text: #C8C8C8;
+			--link-accent: #945800;
+			--track-editor-bg-pitch-dim: #444;
+			--track-editor-bg-noise-dim: #444;
+			--pitch-channel-limit: 6;
+			--noise-channel-limit: 3;
+			--mod-title: #C8C8C8;
+		}
 
 				.beepboxEditor input[type="range"]::-moz-range-thumb {
 					width: 8px !important;
@@ -17390,50 +14839,21 @@ export class ColorConfig {
 				background-color: black;
 				}	
 			`,
-			"shitbox ModBox 2.0": `
-			
+	"shitbox ModBox 2.0": `
 			:root {
 			   --page-margin: #252525;
 			   --editor-background: #252525;
-			   --hover-preview: white;
-			   --playhead: white;
 			   --primary-text: #C8C8C8;
-			   --secondary-text: #999;
-			   --inverted-text: black;
-			   --text-selection: rgba(119,68,255,0.99);
-			   --box-selection-fill: rgba(255,255,255,0.2);
 			   --loop-accent: #00ff00;
 			   --link-accent: #945800;
-			   --ui-widget-background: #444;
 			   --ui-widget-focus: #565656;
-			   --pitch-background: #444;
 			   --tonic: #c4ffa3;
 				--fifth-note: #96fffb;
 				--third-note: #9698ff;
 				--octave-scrollbar: #00ff00;
-			   --white-piano-key: #bbb;
-			   --black-piano-key: #444;
-			   --white-piano-key-text: #131200;
-			   --black-piano-key-text: #fff;
-				   --use-color-formula: false;
-				   --track-editor-bg-pitch: #444;
 				   --track-editor-bg-pitch-dim: #444;
-				   --track-editor-bg-noise: #444;
 				   --track-editor-bg-noise-dim: #444;
-				   --track-editor-bg-mod: #234;
-				   --track-editor-bg-mod-dim: #123;
-				   --multiplicative-mod-slider: #456;
-				   --overwriting-mod-slider: #654;
-				   --indicator-primary: #74f;
-				   --indicator-secondary: #444;
-				   --select2-opt-group: #585858;
-				   --input-box-outline: #333;
-				   --mute-button-normal: #ffa033;
-				   --mute-button-mod: #9a6bff;
-				   
 				   --noise-channel-limit: 3;
-			  --pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -17448,8 +14868,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -17472,15 +14890,7 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-				--noise1-secondary-channel: #991010;
+--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
 				--noise1-primary-note:      #ff1616;
@@ -17497,9 +14907,6 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
          --mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
@@ -17516,11 +14923,6 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-				   --mod-label-primary:        #999;
-				   --mod-label-secondary-text: #333;
-				   --mod-label-primary-text:   black;
-				   --disabled-note-primary:    #999;
-				   --disabled-note-secondary:  #666;
 			   }
 
 			   .beepboxEditor input[type="range"]::-moz-range-thumb {
@@ -17574,22 +14976,14 @@ export class ColorConfig {
 				   font-family: monospace !important;
 				   }
 		   `,
-			"shitbox Realm": `
+	"shitbox Realm": `
 			:root {
 			   --page-margin: #252525;
 			   --editor-background: #252525;
-			   --hover-preview: white;
-			   --playhead: white;
 			   --primary-text: #6e6e6e;
-			   --secondary-text: #999;
-			   --inverted-text: black;
-			   --text-selection: rgba(119,68,255,0.99);
-			   --box-selection-fill: rgba(255,255,255,0.2);
 			   --loop-accent: #673daf;
 			   --link-accent: #945800;
-			   --ui-widget-background: #444;
 			   --ui-widget-focus: #565656;
-			   --pitch-background: #444;
 			   --tonic: #673daf;
 			   --fifth-note: #673daf;
 			   --third-note: #673daf;
@@ -17603,29 +14997,10 @@ export class ColorConfig {
 			   --pitch10-background: #673daf;
 			   --pitch11-background: #673daf;
 			   --octave-scrollbar: #673daf;
-			   --white-piano-key: #bbb;
-			   --black-piano-key: #444;
-			   --white-piano-key-text: #131200;
-			   --black-piano-key-text: #fff;
-				   --use-color-formula: false;
-				   --track-editor-bg-pitch: #444;
 				   --track-editor-bg-pitch-dim: #444;
-				   --track-editor-bg-noise: #444;
-				   --track-editor-bg-noise-dim: #444;
-				   --track-editor-bg-mod: #234;
-				   --track-editor-bg-mod-dim: #123;
-				   --multiplicative-mod-slider: #456;
-				   --overwriting-mod-slider: #654;
-				   --indicator-primary: #74f;
-				   --indicator-secondary: #444;
-				   --select2-opt-group: #585858;
-				   --input-box-outline: #333;
-				   --mute-button-normal: #ffa033;
-				   --mute-button-mod: #9a6bff;
 				   
+				   --track-editor-bg-noise-dim: #444;
 				   --noise-channel-limit: 3;
-				--pitch1-secondary-channel: #0099a1;
-				--pitch1-primary-channel:   #25f3ff;
 				--pitch1-secondary-note:    #0099a1;
 				--pitch1-primary-note:      #25f3ff;
 				--pitch2-secondary-channel: #439143;
@@ -17640,8 +15015,6 @@ export class ColorConfig {
 				--pitch4-primary-channel:   #ff9752;
 				--pitch4-secondary-note:    #c75000;
 				--pitch4-primary-note:      #ff9752;
-				--pitch5-secondary-channel: #d020d0;
-				--pitch5-primary-channel:   #FF90FF;
 				--pitch5-secondary-note:    #d020d0;
 				--pitch5-primary-note:      #ff90ff;
 				--pitch6-secondary-channel: #552377;
@@ -17664,15 +15037,7 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-				--noise1-secondary-channel: #991010;
+--noise1-secondary-channel: #991010;
 				--noise1-primary-channel:   #ff1616;
 				--noise1-secondary-note:    #991010;
 				--noise1-primary-note:      #ff1616;
@@ -17689,9 +15054,6 @@ export class ColorConfig {
 				--noise4-secondary-note:    #7c9b42;
 				--noise4-primary-note:      #a5ff00;
 				--noise5-secondary-channel: #7c9b42;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
          --mod1-secondary-channel: #0099a1;
 				--mod1-primary-channel:   #25f3ff;
 				--mod1-secondary-note:    #0099a1;
@@ -17708,11 +15070,6 @@ export class ColorConfig {
 				--mod4-primary-channel:   #ff9752;
 				--mod4-secondary-note:    #c75000;
 				--mod4-primary-note:      #ff9752;
-				   --mod-label-primary:        #999;
-				   --mod-label-secondary-text: #333;
-				   --mod-label-primary-text:   black;
-				   --disabled-note-primary:    #999;
-				   --disabled-note-secondary:  #666;
 				   --mod-title: #6e6e6e;
 			   }
 
@@ -17767,128 +15124,17 @@ export class ColorConfig {
 				   font: monospace !important;
 				   }
 		   `,
-			"shitbox4": `
+	"shitbox4": `
 			:root {
 			   font: 20px/2 monospace;
 			   --page-margin: #252525;
 			   --editor-background: #252525;
-			   --hover-preview: white;
-			   --playhead: white;
 			   --primary-text: #C8C8C8;
-			   --secondary-text: #999;
-			   --inverted-text: black;
-			   --text-selection: rgba(119,68,255,0.99);
-			   --box-selection-fill: rgba(255,255,255,0.2);
-			   --loop-accent: #74f;
 			   --link-accent: #945800;
-			   --ui-widget-background: #444;
-			   --ui-widget-focus: #777;
-			   --pitch-background: #444;
-			   --tonic: #864;
-			   --fifth-note: #468;
-			   --third-note: #486;
-			   --white-piano-key: #bbb;
-			   --black-piano-key: #444;
-			   --white-piano-key-text: #131200;
-			   --black-piano-key-text: #fff;
-				   --use-color-formula: false;
-				   --track-editor-bg-pitch: #444;
 				   --track-editor-bg-pitch-dim: #444;
-				   --track-editor-bg-noise: #444;
 				   --track-editor-bg-noise-dim: #444;
-				   --track-editor-bg-mod: #234;
-				   --track-editor-bg-mod-dim: #123;
-				   --multiplicative-mod-slider: #456;
-				   --overwriting-mod-slider: #654;
-				   --indicator-primary: #74f;
-				   --indicator-secondary: #444;
-				   --select2-opt-group: #585858;
-				   --input-box-outline: #333;
-				   --mute-button-normal: #ffa033;
-				   --mute-button-mod: #9a6bff;
 				   --pitch-channel-limit: 6;
 				   --noise-channel-limit: 3;
-			   --pitch1-secondary-channel: #0099A1;
-			   --pitch1-primary-channel:   #25F3FF;
-			   --pitch1-secondary-note:    #00BDC7;
-			   --pitch1-primary-note:      #92F9FF;
-			   --pitch2-secondary-channel: #A1A100;
-			   --pitch2-primary-channel:   #FFFF25;
-			   --pitch2-secondary-note:    #C7C700;
-			   --pitch2-primary-note:      #FFFF92;
-			   --pitch3-secondary-channel: #C75000;
-			   --pitch3-primary-channel:   #FF9752;
-			   --pitch3-secondary-note:    #FF771C;
-			   --pitch3-primary-note:      #FFCDAB;
-			   --pitch4-secondary-channel: #00A100;
-			   --pitch4-primary-channel:   #50FF50;
-			   --pitch4-secondary-note:    #00C700;
-			   --pitch4-primary-note:      #A0FFA0;
-			   --pitch5-secondary-channel: #D020D0;
-			   --pitch5-primary-channel:   #FF90FF;
-			   --pitch5-secondary-note:    #E040E0;
-			   --pitch5-primary-note:      #FFC0FF;
-			   --pitch6-secondary-channel: #7777B0;
-			   --pitch6-primary-channel:   #A0A0FF;
-			   --pitch6-secondary-note:    #8888D0;
-			   --pitch6-primary-note:      #D0D0FF;
-			   --pitch7-secondary-channel: #8AA100;
-			   --pitch7-primary-channel:   #DEFF25;
-			   --pitch7-secondary-note:    #AAC700;
-			   --pitch7-primary-note:      #E6FF92;
-			   --pitch8-secondary-channel: #DF0019;
-			   --pitch8-primary-channel:   #FF98A4;
-			   --pitch8-secondary-note:    #FF4E63;
-			   --pitch8-primary-note:      #FFB2BB;
-			   --pitch9-secondary-channel: #00A170;
-			   --pitch9-primary-channel:   #50FFC9;
-			   --pitch9-secondary-note:    #00C78A;
-			   --pitch9-primary-note:      #83FFD9;
-			   --pitch10-secondary-channel:#A11FFF;
-			   --pitch10-primary-channel:  #CE8BFF;
-			   --pitch10-secondary-note:   #B757FF;
-			   --pitch10-primary-note:     #DFACFF;
-			   --noise1-secondary-channel: #6F6F6F;
-			   --noise1-primary-channel:   #AAAAAA;
-			   --noise1-secondary-note:    #A7A7A7;
-			   --noise1-primary-note:      #E0E0E0;
-			   --noise2-secondary-channel: #996633;
-			   --noise2-primary-channel:   #DDAA77;
-			   --noise2-secondary-note:    #CC9966;
-			   --noise2-primary-note:      #F0D0BB;
-			   --noise3-secondary-channel: #4A6D8F;
-			   --noise3-primary-channel:   #77AADD;
-			   --noise3-secondary-note:    #6F9FCF;
-			   --noise3-primary-note:      #BBD7FF;
-			   --noise4-secondary-channel: #7A4F9A;
-			   --noise4-primary-channel:   #AF82D2;
-			   --noise4-secondary-note:    #9E71C1;
-			   --noise4-primary-note:      #D4C1EA;
-			   --noise5-secondary-channel: #607837;
-			   --noise5-primary-channel:   #A2BB77;
-			   --noise5-secondary-note:    #91AA66;
-			   --noise5-primary-note:      #C5E2B2;
-		 --mod1-secondary-channel:   #339955;
-				   --mod1-primary-channel:     #77fc55;
-				   --mod1-secondary-note:      #77ff8a;
-				   --mod1-primary-note:        #cdffee;
-				   --mod2-secondary-channel:   #993355;
-				   --mod2-primary-channel:     #f04960;
-				   --mod2-secondary-note:      #f057a0;
-				   --mod2-primary-note:        #ffb8de;
-				   --mod3-secondary-channel:   #553399;
-				   --mod3-primary-channel:     #8855fc;
-				   --mod3-secondary-note:      #aa64ff;
-				   --mod3-primary-note:	    #f8ddff;
-				   --mod4-secondary-channel:   #a86436;
-				   --mod4-primary-channel:     #c8a825;
-				   --mod4-secondary-note:      #e8ba46;
-				   --mod4-primary-note:        #fff6d3;
-				   --mod-label-primary:        #999;
-				   --mod-label-secondary-text: #333;
-				   --mod-label-primary-text:   black;
-				   --disabled-note-primary:    #999;
-				   --disabled-note-secondary:  #666;
 			   }
 
 			   .beepboxEditor input[type="range"]::-moz-range-thumb {
@@ -17934,44 +15180,8 @@ export class ColorConfig {
 				   color: #C8C8C8;
 				   }
 		   `,
-			"nerdbox": `
+	"nerdbox": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-				--loop-accent: #74f;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-				--tonic: #864;
-				--fifth-note: #468;
-				--third-note: #486;
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
 					--pitch-channel-limit: 9;
 					--noise-channel-limit: 3;
 				--pitch1-secondary-channel: #139620;
@@ -18050,14 +15260,6 @@ export class ColorConfig {
 				--mod4-primary-channel:   #9456ff;
 				--mod4-secondary-note:    #6038a5;
 				--mod4-primary-note:      #ff35e0;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
-
-					
-					
 				}
 			`,
 	"nepbox": `
@@ -18083,7 +15285,6 @@ export class ColorConfig {
 				--black-piano-key: #fff;
 				--white-piano-key-text: #fff;
 				--black-piano-key-text: #000;
-				--use-color-formula: false;
 				--track-editor-bg-pitch: #424242;
 				--track-editor-bg-pitch-dim: #000;
 				--track-editor-bg-noise: #424242;
@@ -18140,15 +15341,7 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d85d00;
 				--pitch10-secondary-note:   #b25915;
 				--pitch10-primary-note:     #d85d00;
-				--pitch11-secondary-channel:#891a60;
-				--pitch11-primary-channel:  #ff00a1;
-				--pitch11-secondary-note:   #891a60;
-				--pitch11-primary-note:     #ff00a1;
-				--pitch12-secondary-channel:#965cbc;
-				--pitch12-primary-channel:  #c26afc;
-				--pitch12-secondary-note:   #965cbc;
-				--pitch12-primary-note:     #c26afc;
-				--noise1-secondary-channel: #868686;
+--noise1-secondary-channel: #868686;
 				--noise1-primary-channel: #fff;
 				--noise1-secondary-note: #868686;
 				--noise1-primary-note: #fff;
@@ -18176,139 +15369,108 @@ export class ColorConfig {
 				--disabled-note-secondary: #696969;
 				}
 			`,
-			 "cardboardbox classic": `
-				:root {
-					--page-margin: #0f0700;
---editor-background: #0f0700;
---hover-preview: #75461d;
---playhead: #75461d;
---primary-text: #ddd;
---secondary-text: #8e695b;
---inverted-text: black;
---text-selection: #75461d;
---box-selection-fill: rgba(117, 70, 29,0.5);
---loop-accent: #75461d;
---link-accent: #75461d;
---ui-widget-background: #574a3e;
---ui-widget-focus: #756453;
---pitch-background: #361900;
---tonic: #fdba9a;
---fifth-note: #7f78d2;
---third-note: #886444;
---white-piano-key: #bbb;
---black-piano-key: #444;
---use-color-formula: false;
---pitch-channel-limit: 10;
---track-editor-bg-pitch: #444;
---track-editor-bg-pitch-dim: #333;
---track-editor-bg-noise: #444;
---track-editor-bg-noise-dim: #333;
---track-editor-bg-mod: #234;
---track-editor-bg-mod-dim: #123;
---multiplicative-mod-slider: #456;
---overwriting-mod-slider: #654;
---indicator-primary: #74f;
---indicator-secondary: #444;
---select2-opt-group: #585858;
---input-box-outline: #333;
---mute-button-normal: #ffa033;
---mute-button-mod: #9a6bff;
---pitch1-secondary-channel: #798566;
---pitch1-primary-channel: #9dab86;
---pitch1-secondary-note: #798566;
---pitch1-primary-note: #9dab86;
---pitch2-secondary-channel: #a6733d;
---pitch2-primary-channel: #e6a157;
---pitch2-secondary-note: #a6733d;
---pitch2-primary-note: #e6a157;
---pitch3-secondary-channel: #874c27;
---pitch3-primary-channel: #eb8242;
---pitch3-secondary-note: #874c27;
---pitch3-primary-note: #eb8242;
---pitch4-secondary-channel: #395866;
---pitch4-primary-channel: #537d91;
---pitch4-secondary-note: #395866;
---pitch4-primary-note: #537d91;
---pitch5-secondary-channel: #779992;
---pitch5-primary-channel: #a4d1c8;
---pitch5-secondary-note: #779992;
---pitch5-primary-note: #a4d1c8;
---pitch6-secondary-channel: #7777b0;
---pitch6-primary-channel: #a0a0ff;
---pitch6-secondary-note: #8888d0;
---pitch6-primary-note: #d0d0ff;
---pitch7-secondary-channel: #300707;
---pitch7-primary-channel: #560d0d;
---pitch7-secondary-note: #300707;
---pitch7-primary-note: #560d0d;
---pitch8-secondary-channel: #486312;
---pitch8-primary-channel: #76a21e;
---pitch8-secondary-note: #486312;
---pitch8-primary-note: #76a21e;
---pitch9-secondary-channel: #4a1242;
---pitch9-primary-channel: #721b65;
---pitch9-secondary-note: #4a1242;
---pitch9-primary-note: #721b65;
---pitch10-secondary-channel: #7a312d;
---pitch10-primary-channel: #f8615a;
---pitch10-secondary-note: #7a312d;
---pitch10-primary-note: #f8615a;
---noise1-secondary-channel: #5f6582;
---noise1-primary-channel: #a6b1e1;
---noise1-secondary-note: #5f6582;
---noise1-primary-note: #a6b1e1;
---noise2-secondary-channel: #996633;
---noise2-primary-channel: #ddaa77;
---noise2-secondary-note: #cc9966;
---noise2-primary-note: #f0d0bb;
---noise3-secondary-channel: #4a6d8f;
---noise3-primary-channel: #77aadd;
---noise3-secondary-note: #6f9fcf;
---noise3-primary-note: #bbd7ff;
---noise4-secondary-channel: #6B3E8E;
---noise4-primary-channel: #AF82D2;
---noise4-secondary-note: #9E71C1;
---noise4-primary-note: #D4C1EA;
---noise5-secondary-channel: #996633;
---noise5-primary-channel: #ddaa77;
---noise5-secondary-note: #cc9966;
---noise5-primary-note: #f0d0bb;
---mod1-secondary-channel: #339955;
---mod1-primary-channel: #77fc55;
---mod1-secondary-note: #77ff8a;
---mod1-primary-note: #cdffee;
---mod2-secondary-channel: #993355;
---mod2-primary-channel: #f04960;
---mod2-secondary-note: #f057a0;
---mod2-primary-note: #ffb8de;
---mod3-secondary-channel: #553399;
---mod3-primary-channel: #8855fc;
---mod3-secondary-note: #aa64ff;
---mod3-primary-note: #f8ddff;
---mod4-secondary-channel: #a86436;
---mod4-primary-channel: #c8a825;
---mod4-secondary-note: #e8ba46;
---mod4-primary-note: #fff6d3;
---mod-label-primary: #999;
---mod-label-secondary-text: #333;
---mod-label-primary-text: black;
-
-			
-			
-				}
+	"cardboardbox classic": `
+		:root {
+			--page-margin: #0f0700;
+			--editor-background: #0f0700;
+			--hover-preview: #75461d;
+			--playhead: #75461d;
+			--primary-text: #ddd;
+			--secondary-text: #8e695b;
+			--text-selection: #75461d;
+			--box-selection-fill: rgba(117, 70, 29,0.5);
+			--loop-accent: #75461d;
+			--link-accent: #75461d;
+			--ui-widget-background: #574a3e;
+			--ui-widget-focus: #756453;
+			--pitch-background: #361900;
+			--tonic: #fdba9a;
+			--fifth-note: #7f78d2;
+			--third-note: #886444;
+			--pitch-channel-limit: 10;
+			--pitch1-secondary-channel: #798566;
+			--pitch1-primary-channel: #9dab86;
+			--pitch1-secondary-note: #798566;
+			--pitch1-primary-note: #9dab86;
+			--pitch2-secondary-channel: #a6733d;
+			--pitch2-primary-channel: #e6a157;
+			--pitch2-secondary-note: #a6733d;
+			--pitch2-primary-note: #e6a157;
+			--pitch3-secondary-channel: #874c27;
+			--pitch3-primary-channel: #eb8242;
+			--pitch3-secondary-note: #874c27;
+			--pitch3-primary-note: #eb8242;
+			--pitch4-secondary-channel: #395866;
+			--pitch4-primary-channel: #537d91;
+			--pitch4-secondary-note: #395866;
+			--pitch4-primary-note: #537d91;
+			--pitch5-secondary-channel: #779992;
+			--pitch5-primary-channel: #a4d1c8;
+			--pitch5-secondary-note: #779992;
+			--pitch5-primary-note: #a4d1c8;
+			--pitch6-primary-channel: #a0a0ff;
+			--pitch6-secondary-note: #8888d0;
+			--pitch6-primary-note: #d0d0ff;
+			--pitch7-secondary-channel: #300707;
+			--pitch7-primary-channel: #560d0d;
+			--pitch7-secondary-note: #300707;
+			--pitch7-primary-note: #560d0d;
+			--pitch8-secondary-channel: #486312;
+			--pitch8-primary-channel: #76a21e;
+			--pitch8-secondary-note: #486312;
+			--pitch8-primary-note: #76a21e;
+			--pitch9-secondary-channel: #4a1242;
+			--pitch9-primary-channel: #721b65;
+			--pitch9-secondary-note: #4a1242;
+			--pitch9-primary-note: #721b65;
+			--pitch10-secondary-channel: #7a312d;
+			--pitch10-primary-channel: #f8615a;
+			--pitch10-secondary-note: #7a312d;
+			--pitch10-primary-note: #f8615a;
+			--noise1-secondary-channel: #5f6582;
+			--noise1-primary-channel: #a6b1e1;
+			--noise1-secondary-note: #5f6582;
+			--noise1-primary-note: #a6b1e1;
+			--noise2-primary-channel: #ddaa77;
+			--noise2-secondary-note: #cc9966;
+			--noise2-primary-note: #f0d0bb;
+			--noise3-primary-channel: #77aadd;
+			--noise3-secondary-note: #6f9fcf;
+			--noise3-primary-note: #bbd7ff;
+			--noise4-secondary-channel: #6B3E8E;
+			--noise4-primary-channel: #AF82D2;
+			--noise4-secondary-note: #9E71C1;
+			--noise4-primary-note: #D4C1EA;
+			--noise5-secondary-channel: #996633;
+			--noise5-primary-channel: #ddaa77;
+			--noise5-secondary-note: #cc9966;
+			--noise5-primary-note: #f0d0bb;
+			--mod1-secondary-channel: #339955;
+			--mod1-primary-channel: #77fc55;
+			--mod1-secondary-note: #77ff8a;
+			--mod1-primary-note: #cdffee;
+			--mod2-secondary-channel: #993355;
+			--mod2-primary-channel: #f04960;
+			--mod2-secondary-note: #f057a0;
+			--mod2-primary-note: #ffb8de;
+			--mod3-secondary-channel: #553399;
+			--mod3-primary-channel: #8855fc;
+			--mod3-secondary-note: #aa64ff;
+			--mod3-primary-note: #f8ddff;
+			--mod4-secondary-channel: #a86436;
+			--mod4-primary-channel: #c8a825;
+			--mod4-secondary-note: #e8ba46;
+			--mod4-primary-note: #fff6d3;
+			--mod-label-primary: #999;
+			--mod-label-primary-text: black;
+	}
 			`,
-			"blubox classic": `
+	"blubox classic": `
 			:root {
 				--page-margin: #040410;
 					--editor-background: #040410;
-					--hover-preview: white;
-					--playhead: white;
-					--primary-text: white;
 					--secondary-text: #84859a;
-					--inverted-text: black;
-					--text-selection: rgba(119,68,255,0.99);
 					--box-selection-fill: #044b94;
-					--loop-accent: #74f;
 					--link-accent: #024ACA;
 					--ui-widget-background: #393e4f;
 					--ui-widget-focus: #6d6886;
@@ -18316,9 +15478,6 @@ export class ColorConfig {
 					--tonic: #725491;
 					--fifth-note: #54547a;
 					--third-note: #446288;
-					--white-piano-key: #bbb;
-					--black-piano-key: #444;
-					--use-color-formula: false;
 					--pitch-channel-limit: 10;
 					--track-editor-bg-pitch: #393e4f;
 					--track-editor-bg-pitch-dim: #1c1d28;
@@ -18333,7 +15492,6 @@ export class ColorConfig {
 					--select2-opt-group: #5d576f;
 					--input-box-outline: #222;
 					--mute-button-normal: #886eae;
-					--mute-button-mod: #9a6bff;
 					--pitch1-secondary-channel: #0A89FF;
 					--pitch1-primary-channel:   #024ACA;
 					--pitch1-secondary-note:    #0A89FF;
@@ -18409,49 +15567,16 @@ export class ColorConfig {
 					--mod-label-primary:        #282840;
 					--mod-label-secondary-text: rgb(87, 86, 120);
 					--mod-label-primary-text:   white;
-
-					
-					
 				}
 			`,
-		"dogebox classic": `
+	"dogebox classic": `
 				:root {
 			--page-margin: #0d0063;
 			--editor-background: #0D0063;
-			--hover-preview: white;
-			--playhead: white;
-			--primary-text: white;
-			--secondary-text: #999;
-			--inverted-text: black;
-			--text-selection: rgba(119,68,255,0.99);
-			--box-selection-fill: rgba(255,255,255,0.2);
-			--loop-accent: #74f;
-			--link-accent: #98f;
-			--ui-widget-background: #444;
-			--ui-widget-focus: #777;
-			--pitch-background: #322c59;
+		--pitch-background: #322c59;
 			--tonic: #1c1933;
 			--fifth-note: #7b74ad;
 			--third-note: #445888;
-			--white-piano-key: #bbb;
-			--black-piano-key: #444;
-			--white-piano-key-text: #131200;
-			--black-piano-key-text: #fff;
-			--use-color-formula: false;
-			--track-editor-bg-pitch: #444;
-			--track-editor-bg-pitch-dim: #333;
-			--track-editor-bg-noise: #444;
-			--track-editor-bg-noise-dim: #333;
-			--track-editor-bg-mod: #234;
-			--track-editor-bg-mod-dim: #123;
-			--multiplicative-mod-slider: #456;
-			--overwriting-mod-slider: #654;
-			--indicator-primary: #74f;
-			--indicator-secondary: #444;
-			--select2-opt-group: #585858;
-			--input-box-outline: #333;
-			--mute-button-normal: #ffa033;
-			--mute-button-mod: #9a6bff;
 			--pitch-channel-limit: 6;
 			--noise-channel-limit: 3;
 			--pitch1-secondary-channel: #c7ac00;
@@ -18466,15 +15591,12 @@ export class ColorConfig {
 			--pitch3-primary-channel: #ffc6a1;
 			--pitch3-secondary-note: #b37466;
 			--pitch3-primary-note: #ffc6a1;
-			--pitch4-secondary-channel: #00a100;
 			--pitch4-primary-channel: #50ff50;
 			--pitch4-secondary-note: #00c700;
 			--pitch4-primary-note: #a0ffa0;
-			--pitch5-secondary-channel: #d020d0;
 			--pitch5-primary-channel: #ff90ff;
 			--pitch5-secondary-note: #e040e0;
 			--pitch5-primary-note: #ffc0ff;
-			--pitch6-secondary-channel: #7777b0;
 			--pitch6-primary-channel: #a0a0ff;
 			--pitch6-secondary-note: #8888d0;
 			--pitch6-primary-note: #d0d0ff;
@@ -18498,11 +15620,9 @@ export class ColorConfig {
 			--noise1-primary-channel: #cee9eb;
 			--noise1-secondary-note: #95acad;
 			--noise1-primary-note: #cee9eb;
-			--noise2-secondary-channel: #996633;
 			--noise2-primary-channel: #ddaa77;
 			--noise2-secondary-note: #cc9966;
 			--noise2-primary-note: #f0d0bb;
-			--noise3-secondary-channel: #4a6d8f;
 			--noise3-primary-channel: #77aadd;
 			--noise3-secondary-note: #6f9fcf;
 			--noise3-primary-note: #bbd7ff;
@@ -18511,9 +15631,6 @@ export class ColorConfig {
 			--noise4-secondary-note:    #7c9b42;
 			--noise4-primary-note:      #a5ff00;
 			--noise5-secondary-channel: #7c9b42;
-			--noise5-primary-channel:   #A2BB77;
-			--noise5-secondary-note:    #91AA66;
-			--noise5-primary-note:      #C5E2B2;
       	 	--mod1-secondary-channel: #c7ac00;
 			--mod1-primary-channel: #fcf403;
 			--mod1-secondary-note: #c7c700;
@@ -18530,175 +15647,80 @@ export class ColorConfig {
 			--mod4-primary-channel: #50ff50;
 			--mod4-secondary-note: #00c700;
 			--mod4-primary-note: #a0ffa0;
-			--mod-label-primary:        #999;
-			--mod-label-secondary-text: #333;
-			--mod-label-primary-text:   black;
-			--disabled-note-primary:    #999;
-			--disabled-note-secondary:  #666;
-
-			
-			
+	}
+			`,
+	"dogebox dark": `
+		:root {
+			--page-margin: #000;
+			--editor-background: #000;
+			--secondary-text: #000;
+			--text-selection: #000;
+			--box-selection-fill: #000;
+			--loop-accent: #000;
+			--link-accent: #000;
+			--ui-widget-background: #000;
+			--ui-widget-focus: #000;
+			--pitch-background: #000;
+			--tonic: #000;
+			--fifth-note: #000;
+			--third-note: #000;
+			--white-piano-key: #000;
+			--black-piano-key: #000;
+		}
+	`,
+	"todbox classic": `
+		:root {
+			--pitch-channel-limit: 6;
+			--noise-channel-limit: 3;
+			--pitch7-secondary-channel: #0099a1;
+			--pitch7-primary-channel:   #25f3ff;
+			--pitch7-secondary-note:    #00bdc7;
+			--pitch7-primary-note:      #92f9ff;
+			--pitch8-secondary-channel: #a1a100;
+			--pitch8-primary-channel:   #ffff25;
+			--pitch8-secondary-note:    #c7c700;
+			--pitch8-primary-note:      #ffff92;
+			--pitch9-secondary-channel: #c75000;
+			--pitch9-primary-channel:   #ff9752;
+			--pitch9-secondary-note:    #ff771c;
+			--pitch9-primary-note:      #ffcdab;
+			--pitch10-secondary-channel: #00a100;
+			--pitch10-primary-channel:   #50ff50;
+			--pitch10-secondary-note:    #00c700;
+			--pitch10-primary-note:      #a0ffa0;
+			--noise4-secondary-channel: #6f6f6f;
+			--noise4-primary-channel:   #aaaaaa;
+			--noise4-secondary-note:    #a7a7a7;
+			--noise4-primary-note:      #e0e0e0;
+			--noise5-secondary-channel: #996633;
+			--noise5-primary-channel:   #ddaa77;
+			--noise5-secondary-note:    #cc9966;
+			--noise5-primary-note:      #f0d0bb;
+			--mod1-secondary-channel: #0099a1;
+			--mod1-primary-channel:   #25f3ff;
+			--mod1-secondary-note:    #00bdc7;
+			--mod1-primary-note:      #92f9ff;
+			--mod2-secondary-channel: #a1a100;
+			--mod2-primary-channel:   #ffff25;
+			--mod2-secondary-note:    #c7c700;
+			--mod2-primary-note:      #ffff92;
+			--mod3-secondary-channel: #c75000;
+			--mod3-primary-channel:   #ff9752;
+			--mod3-secondary-note:    #ff771c;
+			--mod3-primary-note:      #ffcdab;
+			--mod4-secondary-channel: #00a100;
+			--mod4-primary-channel:   #50ff50;
+			--mod4-secondary-note:    #00c700;
+			--mod4-primary-note:      #a0ffa0;
 				}
 			`,
-		  "dogebox dark": `
-				:root {
-					--page-margin: #000;
-					--editor-background: #000;
-					--hover-preview: white;
-					--playhead: white;
-					--primary-text: white;
-					--secondary-text: #000;
-					--inverted-text: black;
-					--text-selection: #000;
-					--box-selection-fill: #000;
-					--loop-accent: #000;
-					--link-accent: #000;
-					--ui-widget-background: #000;
-					--ui-widget-focus: #000;
-					--pitch-background: #000;
-					--tonic: #000;
-					--fifth-note: #000;
-					--third-note: #000;
-					--white-piano-key: #000;
-					--black-piano-key: #000;
-				}
-			`,
-			    "todbox classic": `
-				:root {
-					--page-margin: black;
-					--editor-background: black;
-					--hover-preview: white;
-					--playhead: white;
-					--primary-text: white;
-					--secondary-text: #999;
-					--inverted-text: black;
-					--text-selection: rgba(119,68,255,0.99);
-					--box-selection-fill: rgba(255,255,255,0.2);
-					--loop-accent: #74f;
-					--link-accent: #98f;
-					--ui-widget-background: #444;
-					--ui-widget-focus: #777;
-					--pitch-background: #444;
-					--tonic: #864;
-					--fifth-note: #468;
-					--third-note: #486;
-					--white-piano-key: #bbb;
-					--black-piano-key: #444;
-						--white-piano-key-text: #131200;
-						--black-piano-key-text: #fff;
-						--use-color-formula: false;
-						--track-editor-bg-pitch: #444;
-						--track-editor-bg-pitch-dim: #333;
-						--track-editor-bg-noise: #444;
-						--track-editor-bg-noise-dim: #333;
-						--track-editor-bg-mod: #234;
-						--track-editor-bg-mod-dim: #123;
-						--multiplicative-mod-slider: #456;
-						--overwriting-mod-slider: #654;
-						--indicator-primary: #74f;
-						--indicator-secondary: #444;
-						--select2-opt-group: #585858;
-						--input-box-outline: #333;
-						--mute-button-normal: #ffa033;
-						--mute-button-mod: #9a6bff;s
-						--pitch-channel-limit: 6;
-					--noise-channel-limit: 3;
-					--pitch1-secondary-channel: #0099a1;
-					--pitch1-primary-channel:   #25f3ff;
-					--pitch1-secondary-note:    #00bdc7;
-					--pitch1-primary-note:      #92f9ff;
-					--pitch2-secondary-channel: #a1a100;
-					--pitch2-primary-channel:   #ffff25;
-					--pitch2-secondary-note:    #c7c700;
-					--pitch2-primary-note:      #ffff92;
-					--pitch3-secondary-channel: #c75000;
-					--pitch3-primary-channel:   #ff9752;
-					--pitch3-secondary-note:    #ff771c;
-					--pitch3-primary-note:      #ffcdab;
-					--pitch4-secondary-channel: #00a100;
-					--pitch4-primary-channel:   #50ff50;
-					--pitch4-secondary-note:    #00c700;
-					--pitch4-primary-note:      #a0ffa0;
-					--pitch5-secondary-channel: #d020d0;
-					--pitch5-primary-channel:   #ff90ff;
-					--pitch5-secondary-note:    #e040e0;
-					--pitch5-primary-note:      #ffc0ff;
-					--pitch6-secondary-channel: #7777b0;
-					--pitch6-primary-channel:   #a0a0ff;
-					--pitch6-secondary-note:    #8888d0;
-					--pitch6-primary-note:      #d0d0ff;
-					--pitch7-secondary-channel: #0099a1;
-					--pitch7-primary-channel:   #25f3ff;
-					--pitch7-secondary-note:    #00bdc7;
-					--pitch7-primary-note:      #92f9ff;
-					--pitch8-secondary-channel: #a1a100;
-					--pitch8-primary-channel:   #ffff25;
-					--pitch8-secondary-note:    #c7c700;
-					--pitch8-primary-note:      #ffff92;
-					--pitch9-secondary-channel: #c75000;
-					--pitch9-primary-channel:   #ff9752;
-					--pitch9-secondary-note:    #ff771c;
-					--pitch9-primary-note:      #ffcdab;
-					--pitch10-secondary-channel: #00a100;
-					--pitch10-primary-channel:   #50ff50;
-					--pitch10-secondary-note:    #00c700;
-					--pitch10-primary-note:      #a0ffa0;
-					--noise1-secondary-channel: #6f6f6f;
-					--noise1-primary-channel:   #aaaaaa;
-					--noise1-secondary-note:    #a7a7a7;
-					--noise1-primary-note:      #e0e0e0;
-					--noise2-secondary-channel: #996633;
-					--noise2-primary-channel:   #ddaa77;
-					--noise2-secondary-note:    #cc9966;
-					--noise2-primary-note:      #f0d0bb;
-					--noise3-secondary-channel: #4a6d8f;
-					--noise3-primary-channel:   #77aadd;
-					--noise3-secondary-note:    #6f9fcf;
-					--noise3-primary-note:      #bbd7ff;
-					--noise4-secondary-channel: #6f6f6f;
-					--noise4-primary-channel:   #aaaaaa;
-					--noise4-secondary-note:    #a7a7a7;
-					--noise4-primary-note:      #e0e0e0;
-					--noise5-secondary-channel: #996633;
-					--noise5-primary-channel:   #ddaa77;
-					--noise5-secondary-note:    #cc9966;
-					--noise5-primary-note:      #f0d0bb;
-					--mod1-secondary-channel: #0099a1;
-					--mod1-primary-channel:   #25f3ff;
-					--mod1-secondary-note:    #00bdc7;
-					--mod1-primary-note:      #92f9ff;
-					--mod2-secondary-channel: #a1a100;
-					--mod2-primary-channel:   #ffff25;
-					--mod2-secondary-note:    #c7c700;
-					--mod2-primary-note:      #ffff92;
-					--mod3-secondary-channel: #c75000;
-					--mod3-primary-channel:   #ff9752;
-					--mod3-secondary-note:    #ff771c;
-					--mod3-primary-note:      #ffcdab;
-					--mod4-secondary-channel: #00a100;
-					--mod4-primary-channel:   #50ff50;
-					--mod4-secondary-note:    #00c700;
-					--mod4-primary-note:      #a0ffa0;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
-
-					
-					
-				}
-			`,
-			 "todbox dark mode": `
+	"todbox dark mode": `
 			:root {
 				-webkit-text-stroke-width: 0.5px;
-					--page-margin: black;
-					--editor-background: black;
 					--hover-preview: #999999;
 					--playhead: #999999;
 					--primary-text: #999999;
 					--secondary-text: #444444;
-					--inverted-text: black;
 				--text-selection: #999999;
 					--box-selection-fill: #999999;
 					--loop-accent: #999999;
@@ -18711,23 +15733,6 @@ export class ColorConfig {
 					--third-note: #2d3c27;
 					--white-piano-key: #999999;
 					--black-piano-key: #101010;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
 					--pitch-channel-limit: 6;
 					--noise-channel-limit: 3;
 					--pitch1-secondary-channel: #004444;
@@ -18806,30 +15811,14 @@ export class ColorConfig {
 					--mod4-primary-channel:   #009900;
 					--mod4-secondary-note:    #004400;
 					--mod4-primary-note:      #009900;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
-
-					
 					
 				}
 				.beepboxEditor button, .beepboxEditor select, button {
 					box-shadow: inset 0 0 0 1px var(--secondary-text);
 				}
 			`,
-			"mainbox 1.0": `
+	"mainbox 1.0": `
 			:root {
-				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
 				--loop-accent: #2F1C40;
 				--link-accent: #543873;
 				--ui-widget-background: #2F1C40;
@@ -18840,23 +15829,6 @@ export class ColorConfig {
 				--third-note: #884487;
 				--white-piano-key: #156CB6;
 				--black-piano-key: #130D14;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
 					--pitch-channel-limit: 6;
 					--noise-channel-limit: 3;
 					--pitch1-secondary-channel: #156C99;
@@ -18881,8 +15853,6 @@ export class ColorConfig {
 					--pitch5-primary-note:      #848ED8;
 					--pitch6-secondary-channel: #585882;
 					--pitch6-primary-channel:   #5A72DD;
-					--pitch6-secondary-note:    #8888d0;
-					--pitch6-primary-note:      #d0d0ff;
 					--pitch7-secondary-channel: #7D7C2E;
 					--pitch7-primary-channel:   #B0C952;
 					--pitch7-secondary-note:    #7D7C2E;
@@ -18904,21 +15874,12 @@ export class ColorConfig {
 					--noise1-secondary-note:    #A1A3B7;
 					--noise1-primary-note:      #DDBADD;
 					--noise2-secondary-channel: #865E40;
-					--noise2-primary-channel:   #ddaa77;
 					--noise2-secondary-note:    #C7B47A;
 					--noise2-primary-note:      #CFC587;
 					--noise3-secondary-channel: #7E7068;
 					--noise3-primary-channel:   #B19998;
 					--noise3-secondary-note:    #BAA6BC;
 					--noise3-primary-note:      #EDDCEC;
-				--noise4-secondary-channel: #7A4F9A;
-				--noise4-primary-channel:   #AF82D2;
-				--noise4-secondary-note:    #9E71C1;
-				--noise4-primary-note:      #D4C1EA;
-				--noise5-secondary-channel: #607837;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
           --mod1-secondary-channel: #156C99;
 					--mod1-primary-channel:   #00CFDF;
 					--mod1-secondary-note:    #0080A8;
@@ -18935,275 +15896,26 @@ export class ColorConfig {
 					--mod4-primary-channel:   #00915C;
 					--mod4-secondary-note:    #004337;
 					--mod4-primary-note:      #00915E;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
-
-					
-					
 				}
 			`,
-			 "fogbox": `
+	"fogbox": `
 			:root {
 				--page-margin: #252525;
 				--editor-background: #252525;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-				--loop-accent: #74f;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-				--tonic: #864;
-				--fifth-note: #468;
-				--third-note: #486;
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
 					--pitch-channel-limit: 10;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-				--pitch1-secondary-channel: #0099A1;
-				--pitch1-primary-channel:   #25F3FF;
-				--pitch1-secondary-note:    #00BDC7;
-				--pitch1-primary-note:      #92F9FF;
-				--pitch2-secondary-channel: #A1A100;
-				--pitch2-primary-channel:   #FFFF25;
-				--pitch2-secondary-note:    #C7C700;
-				--pitch2-primary-note:      #FFFF92;
-				--pitch3-secondary-channel: #C75000;
-				--pitch3-primary-channel:   #FF9752;
-				--pitch3-secondary-note:    #FF771C;
-				--pitch3-primary-note:      #FFCDAB;
-				--pitch4-secondary-channel: #00A100;
-				--pitch4-primary-channel:   #50FF50;
-				--pitch4-secondary-note:    #00C700;
-				--pitch4-primary-note:      #A0FFA0;
-				--pitch5-secondary-channel: #D020D0;
-				--pitch5-primary-channel:   #FF90FF;
-				--pitch5-secondary-note:    #E040E0;
-				--pitch5-primary-note:      #FFC0FF;
-				--pitch6-secondary-channel: #7777B0;
-				--pitch6-primary-channel:   #A0A0FF;
-				--pitch6-secondary-note:    #8888D0;
-				--pitch6-primary-note:      #D0D0FF;
-				--pitch7-secondary-channel: #8AA100;
-				--pitch7-primary-channel:   #DEFF25;
-				--pitch7-secondary-note:    #AAC700;
-				--pitch7-primary-note:      #E6FF92;
-				--pitch8-secondary-channel: #DF0019;
-				--pitch8-primary-channel:   #FF98A4;
-				--pitch8-secondary-note:    #FF4E63;
-				--pitch8-primary-note:      #FFB2BB;
-				--pitch9-secondary-channel: #00A170;
-				--pitch9-primary-channel:   #50FFC9;
-				--pitch9-secondary-note:    #00C78A;
-				--pitch9-primary-note:      #83FFD9;
-				--pitch10-secondary-channel:#A11FFF;
-				--pitch10-primary-channel:  #CE8BFF;
-				--pitch10-secondary-note:   #B757FF;
-				--pitch10-primary-note:     #DFACFF;
-				--noise1-secondary-channel: #6F6F6F;
-				--noise1-primary-channel:   #AAAAAA;
-				--noise1-secondary-note:    #A7A7A7;
-				--noise1-primary-note:      #E0E0E0;
-				--noise2-secondary-channel: #996633;
-				--noise2-primary-channel:   #DDAA77;
-				--noise2-secondary-note:    #CC9966;
-				--noise2-primary-note:      #F0D0BB;
-				--noise3-secondary-channel: #4A6D8F;
-				--noise3-primary-channel:   #77AADD;
-				--noise3-secondary-note:    #6F9FCF;
-				--noise3-primary-note:      #BBD7FF;
-				--noise4-secondary-channel: #7A4F9A;
-				--noise4-primary-channel:   #AF82D2;
-				--noise4-secondary-note:    #9E71C1;
-				--noise4-primary-note:      #D4C1EA;
-				--noise5-secondary-channel: #607837;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-          --mod1-secondary-channel:   #339955;
-					--mod1-primary-channel:     #77fc55;
-					--mod1-secondary-note:      #77ff8a;
-					--mod1-primary-note:        #cdffee;
-					--mod2-secondary-channel:   #993355;
-					--mod2-primary-channel:     #f04960;
-					--mod2-secondary-note:      #f057a0;
-					--mod2-primary-note:        #ffb8de;
-					--mod3-secondary-channel:   #553399;
-					--mod3-primary-channel:     #8855fc;
-					--mod3-secondary-note:      #aa64ff;
-					--mod3-primary-note:	    #f8ddff;
-					--mod4-secondary-channel:   #a86436;
-					--mod4-primary-channel:     #c8a825;
-					--mod4-secondary-note:      #e8ba46;
-					--mod4-primary-note:        #fff6d3;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
-
-					
-					
 				}
 			`,
-			"foxbox": `
+	"foxbox": `
 			:root {
 				--page-margin: #ADD8E6;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-				--loop-accent: #74f;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-				--tonic: #864;
-				--fifth-note: #468;
-				--third-note: #486;
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
 					--pitch-channel-limit: 10;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
-				--pitch1-secondary-channel: #0099A1;
-				--pitch1-primary-channel:   #25F3FF;
-				--pitch1-secondary-note:    #00BDC7;
-				--pitch1-primary-note:      #92F9FF;
-				--pitch2-secondary-channel: #A1A100;
-				--pitch2-primary-channel:   #FFFF25;
-				--pitch2-secondary-note:    #C7C700;
-				--pitch2-primary-note:      #FFFF92;
-				--pitch3-secondary-channel: #C75000;
-				--pitch3-primary-channel:   #FF9752;
-				--pitch3-secondary-note:    #FF771C;
-				--pitch3-primary-note:      #FFCDAB;
-				--pitch4-secondary-channel: #00A100;
-				--pitch4-primary-channel:   #50FF50;
-				--pitch4-secondary-note:    #00C700;
-				--pitch4-primary-note:      #A0FFA0;
-				--pitch5-secondary-channel: #D020D0;
-				--pitch5-primary-channel:   #FF90FF;
-				--pitch5-secondary-note:    #E040E0;
-				--pitch5-primary-note:      #FFC0FF;
-				--pitch6-secondary-channel: #7777B0;
-				--pitch6-primary-channel:   #A0A0FF;
-				--pitch6-secondary-note:    #8888D0;
-				--pitch6-primary-note:      #D0D0FF;
-				--pitch7-secondary-channel: #8AA100;
-				--pitch7-primary-channel:   #DEFF25;
-				--pitch7-secondary-note:    #AAC700;
-				--pitch7-primary-note:      #E6FF92;
-				--pitch8-secondary-channel: #DF0019;
-				--pitch8-primary-channel:   #FF98A4;
-				--pitch8-secondary-note:    #FF4E63;
-				--pitch8-primary-note:      #FFB2BB;
-				--pitch9-secondary-channel: #00A170;
-				--pitch9-primary-channel:   #50FFC9;
-				--pitch9-secondary-note:    #00C78A;
-				--pitch9-primary-note:      #83FFD9;
-				--pitch10-secondary-channel:#A11FFF;
-				--pitch10-primary-channel:  #CE8BFF;
-				--pitch10-secondary-note:   #B757FF;
-				--pitch10-primary-note:     #DFACFF;
-				--noise1-secondary-channel: #6F6F6F;
-				--noise1-primary-channel:   #AAAAAA;
-				--noise1-secondary-note:    #A7A7A7;
-				--noise1-primary-note:      #E0E0E0;
-				--noise2-secondary-channel: #996633;
-				--noise2-primary-channel:   #DDAA77;
-				--noise2-secondary-note:    #CC9966;
-				--noise2-primary-note:      #F0D0BB;
-				--noise3-secondary-channel: #4A6D8F;
-				--noise3-primary-channel:   #77AADD;
-				--noise3-secondary-note:    #6F9FCF;
-				--noise3-primary-note:      #BBD7FF;
-				--noise4-secondary-channel: #7A4F9A;
-				--noise4-primary-channel:   #AF82D2;
-				--noise4-secondary-note:    #9E71C1;
-				--noise4-primary-note:      #D4C1EA;
-				--noise5-secondary-channel: #607837;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-          --mod1-secondary-channel:   #339955;
-					--mod1-primary-channel:     #77fc55;
-					--mod1-secondary-note:      #77ff8a;
-					--mod1-primary-note:        #cdffee;
-					--mod2-secondary-channel:   #993355;
-					--mod2-primary-channel:     #f04960;
-					--mod2-secondary-note:      #f057a0;
-					--mod2-primary-note:        #ffb8de;
-					--mod3-secondary-channel:   #553399;
-					--mod3-primary-channel:     #8855fc;
-					--mod3-secondary-note:      #aa64ff;
-					--mod3-primary-note:	    #f8ddff;
-					--mod4-secondary-channel:   #a86436;
-					--mod4-primary-channel:     #c8a825;
-					--mod4-secondary-note:      #e8ba46;
-					--mod4-primary-note:        #fff6d3;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;	
-
-					
-					
 				}
 			`,
-				"lemmbox dark": `
+	"lemmbox dark": `
 					:root {
 					--page-margin: #020009;
 					--editor-background: #020009;
-					--hover-preview: white;
-					--playhead: white;
-					--primary-text: white;
 					--secondary-text: white;
-					--inverted-text: black;
 					--text-selection: #c2a855;
 					--box-selection-fill: rgba(255, 255, 255, 0.2);
 					--loop-accent: #fff570;
@@ -19213,28 +15925,10 @@ export class ColorConfig {
 					--pitch-background: #443d4a;
 					--tonic: #c2a855;
 					--fifth-note: #a0cd7c;
-					--third-note: #486;
-					--white-piano-key: #bbb;
-					--black-piano-key: #444;
-					--white-piano-key-text: #131200;
-					--black-piano-key-text: #fff;
-					--use-color-formula: false;
 					--pitch-channel-limit: 10;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
 					--indicator-primary: #6a38ff;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
 					--input-box-outline: #403b4f;
-					--mute-button-normal: #ffa033;
 					--mute-button-mod: #8066cc;
-
 					--pitch1-secondary-channel: #e64951;
 					--pitch1-primary-channel: #f0565e;
 					--pitch1-secondary-note: #f34149;
@@ -19285,27 +15979,27 @@ export class ColorConfig {
 					--pitch10-secondary-note: #e13e60;
 					--pitch10-primary-note: #ed8090;
 
-					--noise1-secondary-channel: #6F6F6F;
+					
 					--noise1-primary-channel: #AAAAAA;
 					--noise1-secondary-note: #A7A7A7;
 					--noise1-primary-note: #E0E0E0;
 
-					--noise2-secondary-channel: #996633;
+					
 					--noise2-primary-channel: #DDAA77;
 					--noise2-secondary-note: #CC9966;
 					--noise2-primary-note: #F0D0BB;
 
-					--noise3-secondary-channel: #4A6D8F;
+					
 					--noise3-primary-channel: #77AADD;
 					--noise3-secondary-note: #6F9FCF;
 					--noise3-primary-note: #BBD7FF;
 
-					--noise4-secondary-channel: #7A4F9A;
+					
 					--noise4-primary-channel: #AF82D2;
 					--noise4-secondary-note: #9E71C1;
 					--noise4-primary-note: #D4C1EA;
 
-					--noise5-secondary-channel: #607837;
+					
 					--noise5-primary-channel: #A2BB77;
 					--noise5-secondary-note: #91AA66;
 					--noise5-primary-note: #C5E2B2;
@@ -19331,7 +16025,7 @@ export class ColorConfig {
 					--mod4-primary-note: #fff6d3;
 
 					--mod-label-primary: #999;
-					--mod-label-secondary-text: #333;
+					
 					--mod-label-primary-text: black;
 					--disabled-note-primary: #999;
 					--disabled-note-secondary: #666;
@@ -19452,127 +16146,11 @@ export class ColorConfig {
 			--oscilloscope-line-R: white;
 			--oscilloscope-line-L: var(--secondary-text);
 		}`,
-			 "wackybox": `
+	"wackybox": `
 			:root {
 				--page-margin: black;
-				--editor-background: black;
-				--hover-preview: white;
-				--playhead: white;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
-				--box-selection-fill: rgba(255,255,255,0.2);
-				--loop-accent: #74f;
-				--link-accent: #98f;
-				--ui-widget-background: #444;
-				--ui-widget-focus: #777;
-				--pitch-background: #444;
-				--tonic: #864;
-				--fifth-note: #468;
-				--third-note: #486;
-				--white-piano-key: #bbb;
-				--black-piano-key: #444;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
-					--track-editor-bg-pitch: #444;
-					--track-editor-bg-pitch-dim: #333;
-					--track-editor-bg-noise: #444;
-					--track-editor-bg-noise-dim: #333;
-					--track-editor-bg-mod: #234;
-					--track-editor-bg-mod-dim: #123;
-					--multiplicative-mod-slider: #456;
-					--overwriting-mod-slider: #654;
-					--indicator-primary: #74f;
-					--indicator-secondary: #444;
-					--select2-opt-group: #585858;
-					--input-box-outline: #333;
-					--mute-button-normal: #ffa033;
-					--mute-button-mod: #9a6bff;
 					--pitch-channel-limit: 6;
 					--noise-channel-limit: 3;
-				--pitch1-secondary-channel: #0099A1;
-				--pitch1-primary-channel:   #25F3FF;
-				--pitch1-secondary-note:    #00BDC7;
-				--pitch1-primary-note:      #92F9FF;
-				--pitch2-secondary-channel: #A1A100;
-				--pitch2-primary-channel:   #FFFF25;
-				--pitch2-secondary-note:    #C7C700;
-				--pitch2-primary-note:      #FFFF92;
-				--pitch3-secondary-channel: #C75000;
-				--pitch3-primary-channel:   #FF9752;
-				--pitch3-secondary-note:    #FF771C;
-				--pitch3-primary-note:      #FFCDAB;
-				--pitch4-secondary-channel: #00A100;
-				--pitch4-primary-channel:   #50FF50;
-				--pitch4-secondary-note:    #00C700;
-				--pitch4-primary-note:      #A0FFA0;
-				--pitch5-secondary-channel: #D020D0;
-				--pitch5-primary-channel:   #FF90FF;
-				--pitch5-secondary-note:    #E040E0;
-				--pitch5-primary-note:      #FFC0FF;
-				--pitch6-secondary-channel: #7777B0;
-				--pitch6-primary-channel:   #A0A0FF;
-				--pitch6-secondary-note:    #8888D0;
-				--pitch6-primary-note:      #D0D0FF;
-				--pitch7-secondary-channel: #8AA100;
-				--pitch7-primary-channel:   #DEFF25;
-				--pitch7-secondary-note:    #AAC700;
-				--pitch7-primary-note:      #E6FF92;
-				--pitch8-secondary-channel: #DF0019;
-				--pitch8-primary-channel:   #FF98A4;
-				--pitch8-secondary-note:    #FF4E63;
-				--pitch8-primary-note:      #FFB2BB;
-				--pitch9-secondary-channel: #00A170;
-				--pitch9-primary-channel:   #50FFC9;
-				--pitch9-secondary-note:    #00C78A;
-				--pitch9-primary-note:      #83FFD9;
-				--pitch10-secondary-channel:#A11FFF;
-				--pitch10-primary-channel:  #CE8BFF;
-				--pitch10-secondary-note:   #B757FF;
-				--pitch10-primary-note:     #DFACFF;
-				--noise1-secondary-channel: #6F6F6F;
-				--noise1-primary-channel:   #AAAAAA;
-				--noise1-secondary-note:    #A7A7A7;
-				--noise1-primary-note:      #E0E0E0;
-				--noise2-secondary-channel: #996633;
-				--noise2-primary-channel:   #DDAA77;
-				--noise2-secondary-note:    #CC9966;
-				--noise2-primary-note:      #F0D0BB;
-				--noise3-secondary-channel: #4A6D8F;
-				--noise3-primary-channel:   #77AADD;
-				--noise3-secondary-note:    #6F9FCF;
-				--noise3-primary-note:      #BBD7FF;
-				--noise4-secondary-channel: #7A4F9A;
-				--noise4-primary-channel:   #AF82D2;
-				--noise4-secondary-note:    #9E71C1;
-				--noise4-primary-note:      #D4C1EA;
-				--noise5-secondary-channel: #607837;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-          --mod1-secondary-channel:   #339955;
-					--mod1-primary-channel:     #77fc55;
-					--mod1-secondary-note:      #77ff8a;
-					--mod1-primary-note:        #cdffee;
-					--mod2-secondary-channel:   #993355;
-					--mod2-primary-channel:     #f04960;
-					--mod2-secondary-note:      #f057a0;
-					--mod2-primary-note:        #ffb8de;
-					--mod3-secondary-channel:   #553399;
-					--mod3-primary-channel:     #8855fc;
-					--mod3-secondary-note:      #aa64ff;
-					--mod3-primary-note:	    #f8ddff;
-					--mod4-secondary-channel:   #a86436;
-					--mod4-primary-channel:     #c8a825;
-					--mod4-secondary-note:      #e8ba46;
-					--mod4-primary-note:        #fff6d3;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
 				}
 
 			* {
@@ -19621,15 +16199,12 @@ export class ColorConfig {
 }
 
 			`,
-			 "microbox": `
+	"microbox": `
 				:root {
 					--page-margin: #000000;
 					--editor-background: #000000;
-					--hover-preview: white;
 					--playhead: rgba(255, 255, 255, 0.9);
-					--primary-text: white;
 					--secondary-text: #93B6AD;
-					--inverted-text: black;
 					--text-selection: rgba(47,255,250,0.99);
 					--box-selection-fill: #03B068;
 					--loop-accent: #FF0061;
@@ -19732,22 +16307,13 @@ export class ColorConfig {
 					--mod-primary-note-sat-scale: 0;
 					--mod-primary-note-lum: 85;
 					--mod-primary-note-lum-scale: 0;
-
-					
-					
 				}
 			`,
-			"paandorasbox": `
+	"paandorasbox": `
 			:root {
 			 --page-margin: #200000;
 			  --editor-background: #200000;
-			  --hover-preview: white;
-			  --playhead: white;
-			  --primary-text: white;
-			  --secondary-text: #999;
-			  --inverted-text: black;
 			  --text-selection: #FF5100;
-			  --box-selection-fill: rgba(255,255,255,0.2);
 			  --loop-accent: #FF5100;
 			  --link-accent: #0F0;
 			  --ui-widget-background: #562334;
@@ -19756,9 +16322,6 @@ export class ColorConfig {
 			  --tonic: #FF5100;
 			  --fifth-note: #00B6FF;
 			  --third-note: #bf32b0;
-			  --white-piano-key: #bbb;
-			  --black-piano-key: #444;
-			  --use-color-formula: false;
 			  --pitch-channel-limit: 10;
 			  --track-editor-bg-pitch: #380C14;
 			  --track-editor-bg-pitch-dim: #200000;
@@ -19766,14 +16329,7 @@ export class ColorConfig {
 			  --track-editor-bg-noise-dim: #101A0F;
 			  --track-editor-bg-mod: #234C82;
 			  --track-editor-bg-mod-dim: #0D1D33;
-			  --multiplicative-mod-slider: #456;
-			  --overwriting-mod-slider: #654;
 			  --indicator-primary: #FF5100;
-			  --indicator-secondary: #444;
-			  --select2-opt-group: #585858;
-			  --input-box-outline: #333;
-			  --mute-button-normal: #ffa033;
-			  --mute-button-mod: #9a6bff;
 			  --pitch1-secondary-channel: #00B200;
 			  --pitch1-primary-channel: #0F0;
 			  --pitch1-secondary-note: #00B200;
@@ -19855,13 +16411,10 @@ export class ColorConfig {
 			  --mod-label-primary-text: #331512;
 			  --disabled-note-primary: #994038;
 			  --disabled-note-secondary: #331512;
-
-			  
-			  
 			}
 			`,
-			"midbox":
-		`:root {
+	"midbox": `
+		:root {
 			--page-margin: #010a1e;
 			--editor-background: #010a1e;
 			--hover-preview: #dfe9fe;
@@ -19978,16 +16531,15 @@ export class ColorConfig {
 
 			
 			
-		}`,
-		"dogebox2": `
+		}
+			
+		`,
+	"dogebox2": `
 			:root {
 				--page-margin: #000015;
 				--editor-background: #000015;
 				--hover-preview: #00ffff;
 				--playhead: #00ffff;
-				--primary-text: white;
-				--secondary-text: #999;
-				--inverted-text: black;
 				--text-selection: rgba(255, 127, 80, 0.99);
 				--box-selection-fill: rgba(255, 255, 255, 0.2);
 				--loop-accent: #ff00ff;
@@ -20001,7 +16553,6 @@ export class ColorConfig {
 				--white-piano-key: #ffffff;
 				--black-piano-key: #222222;
 				--white-piano-key-text: #000000;
-				--use-color-formula: false;
 				--pitch-channel-limit: 10;
 				--track-editor-bg-pitch: #222222;
 				--track-editor-bg-pitch-dim: #111111;
@@ -20098,38 +16649,13 @@ export class ColorConfig {
 				--mod4-primary-note: #b2fffb;
 				--disabled-note-primary: #c6c6c6;
 				--disabled-note-secondary: #8c8c8c;
-
-				
-				
 				}`,
-				"birdbox dark": `
-				:root {
-					--page-margin: #000;
-					--editor-background: #000;
-					--hover-preview: white;
-					--playhead: white;
-					--primary-text: white;
-					--secondary-text: #000;
-					--inverted-text: black;
-					--text-selection: #000;
-					--box-selection-fill: #000;
-					--loop-accent: #000;
-					--link-accent: #000;
-					--ui-widget-background: #000;
-					--ui-widget-focus: #000;
-					--pitch-background: #000;
-					--tonic: #000;
-					--fifth-note: #000;
-					--third-note: #000;
-					--white-piano-key: #000;
-					--black-piano-key: #000;
-				}
-
-				html {
-				filter: brightness(0);
-				}
-			`,
-			"birdbox light": `
+	"birdbox dark": `
+		html {
+			filter: brightness(0);
+			}
+		`,
+	"birdbox light": `
 			:root {
 				-webkit-text-stroke-width: 0.5px;
 				--page-margin: #685d88;
@@ -20151,9 +16677,6 @@ export class ColorConfig {
 				--third-note: #bbf0ce;
 				--white-piano-key: #eee;
 				--black-piano-key: #666;
-				--white-piano-key-text: #131200;
-				--black-piano-key-text: #fff;
-					--use-color-formula: false;
 					--pitch-channel-limit: 10;
 					--track-editor-bg-pitch: #ececec;
 					--track-editor-bg-pitch-dim: #fdfdfd;
@@ -20229,25 +16752,13 @@ export class ColorConfig {
 				--noise5-primary-channel:   #87A74F;
 				--noise5-secondary-note:    #ABC183;
 				--noise5-primary-note:      #68784C;
-					--mod1-secondary-channel:   #339955;
 					--mod1-primary-channel:     #77dd55;
-					--mod1-secondary-note:      #77ff8a;
 					--mod1-primary-note:        #2ad84a;
-					--mod2-secondary-channel:   #993355;
-					--mod2-primary-channel:     #f04960;
-					--mod2-secondary-note:      #f057a0;
 					--mod2-primary-note:        #ba124a;
-					--mod3-secondary-channel:   #553399;
-					--mod3-primary-channel:     #8855fc;
-					--mod3-secondary-note:      #aa64ff;
 					--mod3-primary-note:        #7a1caa;
-					--mod4-secondary-channel:   #a86436;
-					--mod4-primary-channel:     #c8a825;
-					--mod4-secondary-note:      #e8ba46;
 					--mod4-primary-note:        #a86810;
 					--mod-label-primary:        #dddddd;
 					--mod-label-secondary-text: #777;
-					--mod-label-primary-text:   black;
 					--disabled-note-primary:    #666;
 					--disabled-note-secondary:  #aaa;
 			}
@@ -20268,16 +16779,13 @@ export class ColorConfig {
 					box-shadow: inset 0 0 0 1px var(--secondary-text);
 				}
 		`,
-		"azur lane":`
+	"azur lane":`
 		:root {
 			--page-margin: #19337e;
 			--editor-background: #000333cf;
-			--hover-preview: white;
 			--playhead: rgba(255, 255, 255, 0.9);
 			--primary-text: #9af9ff;
 			--secondary-text: #4072dd;
-			--inverted-text: black;
-			--text-selection: rgba(119,68,255,0.99);
 			--box-selection-fill: #044b94;
 			--loop-accent: #950d0d;
 			--link-accent: #0072ff;
@@ -20286,12 +16794,8 @@ export class ColorConfig {
 			--pitch-background: #20468b73;
 			--tonic: #c9c9c9;
 			--fifth-note: #731d1d;
-			--third-note: #486;
 			--white-piano-key: #eee;
 			--black-piano-key: #000;
-			--white-piano-key-text: #131200;
-			--black-piano-key-text: #fff;
-			--use-color-formula: false;
 			--pitch-channel-limit: 10;
 			--track-editor-bg-pitch: #535a73;
 			--track-editor-bg-pitch-dim: #353643;
@@ -20386,9 +16890,6 @@ export class ColorConfig {
 		  --mod4-primary-note: #fff;
 		  --disabled-note-primary: #3a3a3a;
 		  --disabled-note-secondary: #000;
-
-		  
-		  
 			}
 
 		.promptContainerBG::before {
@@ -20402,18 +16903,18 @@ export class ColorConfig {
 		}
 		.instructions-column > section:first-of-type > p:first-of-type:after {
 		display: block;
-		content: url("./image_assets/UltraboxAzurLaneThemeStarterSquad.png");
+		content: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/UltraboxAzurLaneThemeStarterSquad.png");
 		width: 100%;
 		text-align: center;
 		margin-top: 25px;
 		}
 		/* sets cursor */
 		* {
-		cursor: url("./image_assets/UltraBoxAzurLaneThemeMouse.png"), auto !important;
+		cursor: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/UltraBoxAzurLaneThemeMouse.png"), auto !important;
 		}
 		/* sets background image */
 		body {
-		background-image: url("./image_assets/UltraBoxAzurLaneThemeMemoryTaskBackground.png") !important;
+		background-image: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/UltraBoxAzurLaneThemeMemoryTaskBackground.png") !important;
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
@@ -20427,22 +16928,16 @@ export class ColorConfig {
 		}
 		#text-content > section > h1 {
 		margin: auto;
-		content: url("./image_assets/UltraBoxALThemeLogo.png");
+		content: url("${ location.pathname.includes("player") ? "." : ""}./image_assets/UltraBoxALThemeLogo.png");
 		}
 	}`,
-"WeebBox": `
+	"WeebBox": `
 	:root {
 		--page-margin: #040410;
 		--editor-background: #040410;
-		--hover-preview: white;
 		--playhead: rgba(255, 255, 255, 0.9);
-		--primary-text: white;
 		--secondary-text: #84859a;
-		--inverted-text: black;
-		--text-selection: rgba(119,68,255,0.99);
 		--box-selection-fill: #044b94;
-		--loop-accent: #74f;
-		--link-accent: #98f;
 		--ui-widget-background: #393e4f;
 		--ui-widget-focus: #6d6886;
 		--pitch-background: #393e4f55;
@@ -20451,8 +16946,6 @@ export class ColorConfig {
 		--third-note: #3b4b71;
 		--white-piano-key: #eee;
 		--black-piano-key: #666;
-		--white-piano-key-text: #131200;
-		--black-piano-key-text: #fff;
 		--use-color-formula: true;
 		--track-editor-bg-pitch: #393e4f;
 		--track-editor-bg-pitch-dim: #1c1d28;
@@ -20562,12 +17055,8 @@ export class ColorConfig {
 	"BoxBeep Dark": `
 		:root {
 			--page-margin: #97a277;
-			--editor-background: black;
-			--hover-preview: white;
 			--playhead: rgba(255,255,255,255.5);
-			--primary-text: white;
 			--secondary-text: #888;
-			--inverted-text: black;
 			--text-selection: rgba(55, 85, 0, 0.99);
 			--box-selection-fill: rgba(225,255,255,0.1);
 			--loop-accent: #670;
@@ -20673,7 +17162,7 @@ export class ColorConfig {
 		}
 
 		`,
-		"BoxBeep light": `
+	"BoxBeep light": `
 		:root {
 			--page-margin: white;
 			--editor-background: white;
@@ -20782,47 +17271,45 @@ export class ColorConfig {
 			display:none;
 		}
 		`,
-
-		"Protanopia": `
-:root { 
---page-margin: #000000; 
---editor-background: #000000; 
---hover-preview: white; 
---playhead: rgba(255, 255, 255, 0.9); 
---primary-text: #ffffff; 
---secondary-text: #e5e5e5; 
---inverted-text: #000000; 
---text-selection: rgba(119,68,255,0.99); 
---box-selection-fill: #044b94; 
---loop-accent: #ffffff; 
---link-accent: #8915c8; 
---ui-widget-background: #676767; 
---ui-widget-focus: #696969; 
---pitch-background: #302f36; 
---tonic: #19181c; 
---fifth-note: #1b1924; 
---third-note: #192415;
---white-piano-key: #a6a6a6; 
---black-piano-key: #484848; 
---use-color-formula: false;
-			--pitch-channel-limit: 10; 
---track-editor-bg-pitch: #666666; 
---track-editor-bg-pitch-dim: #383838; 
---track-editor-bg-noise: #438240; 
---track-editor-bg-noise-dim: #1e361d; 
---track-editor-bg-mod: #5f419c; 
---track-editor-bg-mod-dim: #3e2b66; 
---multiplicative-mod-slider: #b62326; 
---overwriting-mod-slider: #5f1214; 
---indicator-primary: #ccffdb; 
---indicator-secondary: #55dee6; 
---select2-opt-group: #595959; 
---input-box-outline: #ffffff; 
---mute-button-normal: #f11d22; 
---mute-button-mod: #4b57c2; 
---mod-label-primary: #0909ff; 
---mod-label-secondary-text: #ffffff; 
---mod-label-primary-text: #c8ecfd; 
+	"Protanopia": `
+		:root { 
+		--page-margin: #000000; 
+		--editor-background: #000000; 
+		
+		--playhead: rgba(255, 255, 255, 0.9); 
+		--primary-text: #ffffff; 
+		--secondary-text: #e5e5e5; 
+		--inverted-text: #000000; 
+		
+		--box-selection-fill: #044b94; 
+		--loop-accent: #ffffff; 
+		--link-accent: #8915c8; 
+		--ui-widget-background: #676767; 
+		--ui-widget-focus: #696969; 
+		--pitch-background: #302f36; 
+		--tonic: #19181c; 
+		--fifth-note: #1b1924; 
+		--third-note: #192415;
+		--white-piano-key: #a6a6a6; 
+		--black-piano-key: #484848; 
+		--pitch-channel-limit: 10; 
+		--track-editor-bg-pitch: #666666; 
+		--track-editor-bg-pitch-dim: #383838; 
+		--track-editor-bg-noise: #438240; 
+		--track-editor-bg-noise-dim: #1e361d; 
+		--track-editor-bg-mod: #5f419c; 
+		--track-editor-bg-mod-dim: #3e2b66; 
+		--multiplicative-mod-slider: #b62326; 
+		--overwriting-mod-slider: #5f1214; 
+		--indicator-primary: #ccffdb; 
+		--indicator-secondary: #55dee6; 
+		--select2-opt-group: #595959; 
+		--input-box-outline: #ffffff; 
+		--mute-button-normal: #f11d22; 
+		--mute-button-mod: #4b57c2; 
+		--mod-label-primary: #0909ff; 
+		--mod-label-secondary-text: #ffffff; 
+		--mod-label-primary-text: #c8ecfd; 
 				--pitch1-secondary-channel: #160740;
 				--pitch1-primary-channel:   #482d8a;
 
@@ -20881,97 +17368,50 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #d46195;
 
 				--pitch10-secondary-note:   #ba497c;
-				--pitch10-primary-note:     #d46195;
-
-				--noise1-secondary-channel: #6F6F6F;
-				--noise1-primary-channel:   #AAAAAA;
-
-				--noise1-secondary-note:    #A7A7A7;
-				--noise1-primary-note:      #E0E0E0;
-
-				--noise2-secondary-channel: #996633;
-				--noise2-primary-channel:   #DDAA77;
-				--noise2-secondary-note:    #CC9966;
-				--noise2-primary-note:      #F0D0BB;
-				--noise3-secondary-channel: #4A6D8F;
-				--noise3-primary-channel:   #77AADD;
-				--noise3-secondary-note:    #6F9FCF;
-				--noise3-primary-note:      #BBD7FF;
-				--noise4-secondary-channel: #7A4F9A;
-				--noise4-primary-channel:   #AF82D2;
-				--noise4-secondary-note:    #9E71C1;
-				--noise4-primary-note:      #D4C1EA;
-				--noise5-secondary-channel: #607837;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-          				--mod1-secondary-channel:   #339955;
-					--mod1-primary-channel:     #77fc55;
-					--mod1-secondary-note:      #77ff8a;
-					--mod1-primary-note:        #cdffee;
-					--mod2-secondary-channel:   #993355;
-					--mod2-primary-channel:     #f04960;
-					--mod2-secondary-note:      #f057a0;
-					--mod2-primary-note:        #ffb8de;
-					--mod3-secondary-channel:   #553399;
-					--mod3-primary-channel:     #8855fc;
-					--mod3-secondary-note:      #aa64ff;
-					--mod3-primary-note:	    #f8ddff;
-					--mod4-secondary-channel:   #a86436;
-					--mod4-primary-channel:     #c8a825;
-					--mod4-secondary-note:      #e8ba46;
-					--mod4-primary-note:        #fff6d3;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
-
-					
-					
+				--pitch10-primary-note:     #d46195;			
 }
 
 			`,
-		"Tritanopia": `
-:root { 
---page-margin: #000000; 
---editor-background: #000000; 
---hover-preview: white; 
---playhead: rgba(255, 255, 255, 0.9); 
---primary-text: #ffffff; 
---secondary-text: #e5e5e5; 
---inverted-text: #000000; 
---text-selection: rgba(119,68,255,0.99); 
---box-selection-fill: #044b94; 
---loop-accent: #ffffff; 
---link-accent: #8915c8; 
---ui-widget-background: #676767; 
---ui-widget-focus: #696969; 
---pitch-background: #302f36; 
---tonic: #19181c; 
---fifth-note: #1b1924; 
---third-note: #192415;
---white-piano-key: #a6a6a6; 
---black-piano-key: #484848; 
---use-color-formula: false;
-			--pitch-channel-limit: 10; 
---track-editor-bg-pitch: #666666; 
---track-editor-bg-pitch-dim: #383838; 
---track-editor-bg-noise: #438240; 
---track-editor-bg-noise-dim: #1e361d; 
---track-editor-bg-mod: #5f419c; 
---track-editor-bg-mod-dim: #3e2b66; 
---multiplicative-mod-slider: #b62326; 
---overwriting-mod-slider: #5f1214; 
---indicator-primary: #ccffdb; 
---indicator-secondary: #55dee6; 
---select2-opt-group: #595959; 
---input-box-outline: #ffffff; 
---mute-button-normal: #f11d22; 
---mute-button-mod: #4b57c2; 
---mod-label-primary: #0909ff; 
---mod-label-secondary-text: #ffffff; 
---mod-label-primary-text: #c8ecfd; 
+	"Tritanopia": `
+		:root { 
+		--page-margin: #000000; 
+		--editor-background: #000000; 
+		
+		--playhead: rgba(255, 255, 255, 0.9); 
+		--primary-text: #ffffff; 
+		--secondary-text: #e5e5e5; 
+		--inverted-text: #000000; 
+		
+		--box-selection-fill: #044b94; 
+		--loop-accent: #ffffff; 
+		--link-accent: #8915c8; 
+		--ui-widget-background: #676767; 
+		--ui-widget-focus: #696969; 
+		--pitch-background: #302f36; 
+		--tonic: #19181c; 
+		--fifth-note: #1b1924; 
+		--third-note: #192415;
+		--white-piano-key: #a6a6a6; 
+		--black-piano-key: #484848; 
+
+					--pitch-channel-limit: 10; 
+		--track-editor-bg-pitch: #666666; 
+		--track-editor-bg-pitch-dim: #383838; 
+		--track-editor-bg-noise: #438240; 
+		--track-editor-bg-noise-dim: #1e361d; 
+		--track-editor-bg-mod: #5f419c; 
+		--track-editor-bg-mod-dim: #3e2b66; 
+		--multiplicative-mod-slider: #b62326; 
+		--overwriting-mod-slider: #5f1214; 
+		--indicator-primary: #ccffdb; 
+		--indicator-secondary: #55dee6; 
+		--select2-opt-group: #595959; 
+		--input-box-outline: #ffffff; 
+		--mute-button-normal: #f11d22; 
+		--mute-button-mod: #4b57c2; 
+		--mod-label-primary: #0909ff; 
+		--mod-label-secondary-text: #ffffff; 
+		--mod-label-primary-text: #c8ecfd; 
 				--pitch1-secondary-channel: #9C0000;
 				--pitch1-primary-channel:   #FF0000;
 
@@ -21030,57 +17470,12 @@ export class ColorConfig {
 				--pitch10-primary-channel:  #7436A4;
 
 				--pitch10-secondary-note:   #2C0D44;
-				--pitch10-primary-note:     #7436A4;
-
-				--noise1-secondary-channel: #6F6F6F;
-				--noise1-primary-channel:   #AAAAAA;
-
-				--noise1-secondary-note:    #A7A7A7;
-				--noise1-primary-note:      #E0E0E0;
-
-				--noise2-secondary-channel: #996633;
-				--noise2-primary-channel:   #DDAA77;
-				--noise2-secondary-note:    #CC9966;
-				--noise2-primary-note:      #F0D0BB;
-				--noise3-secondary-channel: #4A6D8F;
-				--noise3-primary-channel:   #77AADD;
-				--noise3-secondary-note:    #6F9FCF;
-				--noise3-primary-note:      #BBD7FF;
-				--noise4-secondary-channel: #7A4F9A;
-				--noise4-primary-channel:   #AF82D2;
-				--noise4-secondary-note:    #9E71C1;
-				--noise4-primary-note:      #D4C1EA;
-				--noise5-secondary-channel: #607837;
-				--noise5-primary-channel:   #A2BB77;
-				--noise5-secondary-note:    #91AA66;
-				--noise5-primary-note:      #C5E2B2;
-          				--mod1-secondary-channel:   #339955;
-					--mod1-primary-channel:     #77fc55;
-					--mod1-secondary-note:      #77ff8a;
-					--mod1-primary-note:        #cdffee;
-					--mod2-secondary-channel:   #993355;
-					--mod2-primary-channel:     #f04960;
-					--mod2-secondary-note:      #f057a0;
-					--mod2-primary-note:        #ffb8de;
-					--mod3-secondary-channel:   #553399;
-					--mod3-primary-channel:     #8855fc;
-					--mod3-secondary-note:      #aa64ff;
-					--mod3-primary-note:	    #f8ddff;
-					--mod4-secondary-channel:   #a86436;
-					--mod4-primary-channel:     #c8a825;
-					--mod4-secondary-note:      #e8ba46;
-					--mod4-primary-note:        #fff6d3;
-					--mod-label-primary:        #999;
-					--mod-label-secondary-text: #333;
-					--mod-label-primary-text:   black;
-					--disabled-note-primary:    #999;
-					--disabled-note-secondary:  #666;
-					
+				--pitch10-primary-note:     #7436A4;			
 					
 }
 
 			`,
-		"Deuteranopia": `
+	"Deuteranopia": `
     :root {
     --page-margin: #000;
     --editor-background: #060606;
@@ -21098,8 +17493,6 @@ export class ColorConfig {
     --pitch-background: #3e3e3e;
     --tonic: #861057;
     --fifth-note: #7e7e7e;
-	--third-note: #486;
-    --use-color-formula: false;
 			--pitch-channel-limit: 10;
     --track-editor-bg-pitch: #666161;
     --track-editor-bg-pitch-dim: #3e3e3e;
@@ -21195,30 +17588,20 @@ export class ColorConfig {
   --mod4-primary-note: #0ce7ff;
   --disabled-note-primary: #8d8d8d;
   --disabled-note-secondary: #363636;
-
-  
-  
     }
 
 			`,
-			  "custom": `${localStorage.getItem("customColors") || `:root {
+	"custom": `${localStorage.getItem("customColors") || `:root {
 				--page-margin: #040410;
 				--editor-background: #040410;
-				--hover-preview: white;
 				--playhead: rgba(255, 255, 255, 0.9);
-				--primary-text: white;
 				--secondary-text: #84859a;
-				--inverted-text: black;
-				--text-selection: rgba(119,68,255,0.99);
 				--box-selection-fill: #044b94;
-				--loop-accent: #74f;
-				--link-accent: #98f;
 				--ui-widget-background: #393e4f;
 				--ui-widget-focus: #6d6886;
 				--pitch-background: #393e4f99;
 				--tonic: #725491;
 				--fifth-note: #54547a;
-				--third-note: #486;
 				--white-piano-key: #eee;
 				--black-piano-key: #666;
 				--use-color-formula: true;
@@ -21311,30 +17694,27 @@ export class ColorConfig {
 				--mod-primary-note-sat-scale: 0;
 				--mod-primary-note-lum: 85;
 				--mod-primary-note-lum-scale: 0;
-
-				
-				
 			}`}`,
     };
 
-    public static readonly pageMargin: string = "var(--page-margin)";
-    public static readonly editorBackground: string = "var(--editor-background)";
-    public static readonly hoverPreview: string = "var(--hover-preview)";
-    public static readonly playhead: string = "var(--playhead)";
-    public static readonly primaryText: string = "var(--primary-text)";
-    public static readonly secondaryText: string = "var(--secondary-text)";
-    public static readonly invertedText: string = "var(--inverted-text)";
-    public static readonly textSelection: string = "var(--text-selection)";
-    public static readonly boxSelectionFill: string = "var(--box-selection-fill)";
-    public static readonly loopAccent: string = "var(--loop-accent)";
+    public static readonly pageMargin: string = "var(--page-margin, black)";
+    public static readonly editorBackground: string = "var(--editor-background, black)";
+    public static readonly hoverPreview: string = "var(--hover-preview, white)";
+    public static readonly playhead: string = "var(--playhead, white)";
+    public static readonly primaryText: string = "var(--primary-text, white)";
+    public static readonly secondaryText: string = "var(--secondary-text, #999)";
+    public static readonly invertedText: string = "var(--inverted-text, black)";
+    public static readonly textSelection: string = "var(--text-selection, rgba(119, 68, 255, 0.99))";
+    public static readonly boxSelectionFill: string = "var(--box-selection-fill, rgba(255,255,255,0.2))";
+    public static readonly loopAccent: string = "var(--loop-accent, #74f)";
     public static readonly sampleFailed: string = "var(--sample-failed, #f00)";
-    public static readonly linkAccent: string = "var(--link-accent)";
-    public static readonly uiWidgetBackground: string = "var(--ui-widget-background)";
-    public static readonly uiWidgetFocus: string = "var(--ui-widget-focus)";
-    public static readonly pitchBackground: string = "var(--pitch-background)";
-    public static readonly tonic: string = "var(--tonic)";
-    public static readonly fifthNote: string = "var(--fifth-note)";
-	public static readonly thirdNote: string = "var(--third-note)";
+    public static readonly linkAccent: string = "var(--link-accent, #98f)";
+    public static readonly uiWidgetBackground: string = "var(--ui-widget-background, #444)";
+    public static readonly uiWidgetFocus: string = "var(--ui-widget-focus, #777)";
+    public static readonly pitchBackground: string = "var(--pitch-background, #444)";
+    public static readonly tonic: string = "var(--tonic, #864)";
+    public static readonly fifthNote: string = "var(--fifth-note, #468)";
+	public static readonly thirdNote: string = "var(--third-note, #486)";
 
 	public static readonly dimmedArea: string = "var(--dimmed-area, var(--editor-background))";
 
@@ -21350,17 +17730,17 @@ export class ColorConfig {
 	public static readonly pitch10Background: string = "var(--pitch10-background)";
 	public static readonly pitch11Background: string = "var(--pitch11-background)";
 
-    public static readonly whitePianoKey: string = "var(--white-piano-key)";
-    public static readonly blackPianoKey: string = "var(--black-piano-key)";
-    public static readonly whitePianoKeyText: string = "var(--white-piano-key-text)";
-    public static readonly blackPianoKeyText: string = "var(--black-piano-key-text)";
+    public static readonly whitePianoKey: string = "var(--white-piano-key, #bbb)";
+    public static readonly blackPianoKey: string = "var(--black-piano-key, #444)";
+    public static readonly whitePianoKeyText: string = "var(--white-piano-key-text, #131200)";
+    public static readonly blackPianoKeyText: string = "var(--black-piano-key-text, #fff)";
 	// public static readonly oscilloscopeLineL: string = "var(--oscilloscope-line-L)";
 	// public static readonly oscilloscopeLineR: string = "var(--oscilloscope-line-R)";
 	// modTitle can stay uncommented until it's used somwhere that's not index.html
 	// public static readonly modTitle: string = "var(--mod-title)";
 	public static readonly songPlayerMargin: string = "var(--song-player-margin)";
 	public static readonly progressBar: string = "var(--progress-bar)";
-    public static readonly useColorFormula: string = "var(--use-color-formula)";
+    public static readonly useColorFormula: string = "var(--use-color-formula, false)";
     public static readonly pitchSecondaryChannelHue: string = "var(--pitch-secondary-channel-hue)";
     public static readonly pitchSecondaryChannelHueScale: string = "var(--pitch-secondary-channel-hue-scale)";
     public static readonly pitchSecondaryChannelSat: string = "var(--pitch-secondary-channel-sat)";
@@ -21433,25 +17813,25 @@ export class ColorConfig {
     public static readonly noisePrimaryNoteSatScale: string = "var(--noise-primary-note-sat-scale)";
     public static readonly noisePrimaryNoteLum: string = "var(--noise-primary-note-lum)";
     public static readonly noisePrimaryNoteLumScale: string = "var(--noise-primary-note-lum-scale)";
-    public static readonly trackEditorBgPitch: string = "var(--track-editor-bg-pitch)";
-    public static readonly trackEditorBgPitchDim: string = "var(--track-editor-bg-pitch-dim)";
-    public static readonly trackEditorBgNoise: string = "var(--track-editor-bg-noise)";
-    public static readonly trackEditorBgNoiseDim: string = "var(--track-editor-bg-noise-dim)";
-    public static readonly trackEditorBgMod: string = "var(--track-editor-bg-mod)";
-    public static readonly trackEditorBgModDim: string = "var(--track-editor-bg-mod-dim)";
-    public static readonly multiplicativeModSlider: string = "var(--multiplicative-mod-slider)";
-    public static readonly overwritingModSlider: string = "var(--overwriting-mod-slider)";
-    public static readonly indicatorPrimary: string = "var(--indicator-primary)";
-    public static readonly indicatorSecondary: string = "var(--indicator-secondary)";
-    public static readonly select2OptGroup: string = "var(--select2-opt-group)";
-    public static readonly inputBoxOutline: string = "var(--input-box-outline)";
-    public static readonly muteButtonNormal: string = "var(--mute-button-normal)";
-    public static readonly muteButtonMod: string = "var(--mute-button-mod)";
-    public static readonly modLabelPrimary: string = "var(--mod-label-primary)";
-    public static readonly modLabelSecondaryText: string = "var(--mod-label-secondary-text)";
-    public static readonly modLabelPrimaryText: string = "var(--mod-label-primary-text)";
-    public static readonly disabledNotePrimary: string = "var(--disabled-note-primary)";
-    public static readonly disabledNoteSecondary: string = "var(--disabled-note-secondary)";
+    public static readonly trackEditorBgPitch: string = "var(--track-editor-bg-pitch, #444)";
+    public static readonly trackEditorBgPitchDim: string = "var(--track-editor-bg-pitch-dim, #333)";
+    public static readonly trackEditorBgNoise: string = "var(--track-editor-bg-noise, #444)";
+    public static readonly trackEditorBgNoiseDim: string = "var(--track-editor-bg-noise-dim, #333)";
+    public static readonly trackEditorBgMod: string = "var(--track-editor-bg-mod, #234)";
+    public static readonly trackEditorBgModDim: string = "var(--track-editor-bg-mod-dim, #123)";
+    public static readonly multiplicativeModSlider: string = "var(--multiplicative-mod-slider, #456)";
+    public static readonly overwritingModSlider: string = "var(--overwriting-mod-slider, #654)";
+    public static readonly indicatorPrimary: string = "var(--indicator-primary, #74f)";
+    public static readonly indicatorSecondary: string = "var(--indicator-secondary, #444)";
+    public static readonly select2OptGroup: string = "var(--select2-opt-group, #585858)";
+    public static readonly inputBoxOutline: string = "var(--input-box-outline, #333)";
+    public static readonly muteButtonNormal: string = "var(--mute-button-normal, #ffa033)";
+    public static readonly muteButtonMod: string = "var(--mute-button-mod, #9a6bff)";
+    public static readonly modLabelPrimary: string = "var(--mod-label-primary, #999)";
+    public static readonly modLabelSecondaryText: string = "var(--mod-label-secondary-text, #333)";
+    public static readonly modLabelPrimaryText: string = "var(--mod-label-primary-text, black)";
+    public static readonly disabledNotePrimary: string = "var(--disabled-note-primary, #999)";
+    public static readonly disabledNoteSecondary: string = "var(--disabled-note-secondary, #666)";
 	public static readonly scrollbarColor: string = "var(--scrollbar-color)";
 	public static readonly scrollbarBackground: string = "var(--scrollbar-background)";
 
@@ -21539,137 +17919,137 @@ export class ColorConfig {
     public static readonly pitchChannels: DictionaryArray<ChannelColors> = toNameMap([
         {
             name: "pitch1", // cyan
-            secondaryChannel: "var(--pitch1-secondary-channel)",
-            primaryChannel: "var(--pitch1-primary-channel)",
-            secondaryNote: "var(--pitch1-secondary-note)",
-            primaryNote: "var(--pitch1-primary-note)",
+            secondaryChannel: "var(--pitch1-secondary-channel, #0099A1)",
+            primaryChannel: "var(--pitch1-primary-channel, #25F3FF)",
+            secondaryNote: "var(--pitch1-secondary-note, #00BDC7)",
+            primaryNote: "var(--pitch1-primary-note, #92F9FF)",
         }, {
             name: "pitch2", // yellow
-            secondaryChannel: "var(--pitch2-secondary-channel)",
-            primaryChannel: "var(--pitch2-primary-channel)",
-            secondaryNote: "var(--pitch2-secondary-note)",
-            primaryNote: "var(--pitch2-primary-note)",
+            secondaryChannel: "var(--pitch2-secondary-channel, #A1A100)",
+            primaryChannel: "var(--pitch2-primary-channel, #FFFF25)",
+            secondaryNote: "var(--pitch2-secondary-note, #C7C700)",
+            primaryNote: "var(--pitch2-primary-note, #FFFF92)",
         }, {
             name: "pitch3", // orange
-            secondaryChannel: "var(--pitch3-secondary-channel)",
-            primaryChannel: "var(--pitch3-primary-channel)",
-            secondaryNote: "var(--pitch3-secondary-note)",
-            primaryNote: "var(--pitch3-primary-note)",
+            secondaryChannel: "var(--pitch3-secondary-channel, #C75000)",
+            primaryChannel: "var(--pitch3-primary-channel, #FF9752)",
+            secondaryNote: "var(--pitch3-secondary-note, #FF771C)",
+            primaryNote: "var(--pitch3-primary-note, #FFCDAB)",
         }, {
             name: "pitch4", // green
-            secondaryChannel: "var(--pitch4-secondary-channel)",
-            primaryChannel: "var(--pitch4-primary-channel)",
-            secondaryNote: "var(--pitch4-secondary-note)",
-            primaryNote: "var(--pitch4-primary-note)",
+            secondaryChannel: "var(--pitch4-secondary-channel, #00A100)",
+            primaryChannel: "var(--pitch4-primary-channel, #50FF50)",
+            secondaryNote: "var(--pitch4-secondary-note, #00C700)",
+            primaryNote: "var(--pitch4-primary-note, #A0FFA0)",
         }, {
             name: "pitch5", // magenta
-            secondaryChannel: "var(--pitch5-secondary-channel)",
-            primaryChannel: "var(--pitch5-primary-channel)",
-            secondaryNote: "var(--pitch5-secondary-note)",
-            primaryNote: "var(--pitch5-primary-note)",
+            secondaryChannel: "var(--pitch5-secondary-channel,#D020D0)",
+            primaryChannel: "var(--pitch5-primary-channel, #FF90FF)",
+            secondaryNote: "var(--pitch5-secondary-note, #E040E0)",
+            primaryNote: "var(--pitch5-primary-note, #FFC0FF)",
         }, {
             name: "pitch6", // blue
-            secondaryChannel: "var(--pitch6-secondary-channel)",
-            primaryChannel: "var(--pitch6-primary-channel)",
-            secondaryNote: "var(--pitch6-secondary-note)",
-            primaryNote: "var(--pitch6-primary-note)",
+            secondaryChannel: "var(--pitch6-secondary-channel, #7777B0)",
+            primaryChannel: "var(--pitch6-primary-channel, #A0A0FF)",
+            secondaryNote: "var(--pitch6-secondary-note, #8888D0)",
+            primaryNote: "var(--pitch6-primary-note, #D0D0FF)",
         }, {
             name: "pitch7", // olive
-            secondaryChannel: "var(--pitch7-secondary-channel)",
-            primaryChannel: "var(--pitch7-primary-channel)",
-            secondaryNote: "var(--pitch7-secondary-note)",
-            primaryNote: "var(--pitch7-primary-note)",
+            secondaryChannel: "var(--pitch7-secondary-channel, #8AA100)",
+            primaryChannel: "var(--pitch7-primary-channel, #DEFF25)",
+            secondaryNote: "var(--pitch7-secondary-note, #AAC700)",
+            primaryNote: "var(--pitch7-primary-note, #E6FF92)",
         }, {
             name: "pitch8", // red
-            secondaryChannel: "var(--pitch8-secondary-channel)",
-            primaryChannel: "var(--pitch8-primary-channel)",
-            secondaryNote: "var(--pitch8-secondary-note)",
-            primaryNote: "var(--pitch8-primary-note)",
+            secondaryChannel: "var(--pitch8-secondary-channel, #DF0019)",
+            primaryChannel: "var(--pitch8-primary-channel, #FF98A4)",
+            secondaryNote: "var(--pitch8-secondary-note, #FF4E63)",
+            primaryNote: "var(--pitch8-primary-note, #FFB2BB)",
         }, {
             name: "pitch9", // teal
-            secondaryChannel: "var(--pitch9-secondary-channel)",
-            primaryChannel: "var(--pitch9-primary-channel)",
-            secondaryNote: "var(--pitch9-secondary-note)",
-            primaryNote: "var(--pitch9-primary-note)",
+            secondaryChannel: "var(--pitch9-secondary-channel, #00A170)",
+            primaryChannel: "var(--pitch9-primary-channel, #50FFC9)",
+            secondaryNote: "var(--pitch9-secondary-note, #00C78A)",
+            primaryNote: "var(--pitch9-primary-note, #83FFD9)",
         }, {
             name: "pitch10", // purple
-            secondaryChannel: "var(--pitch10-secondary-channel)",
-            primaryChannel: "var(--pitch10-primary-channel)",
-            secondaryNote: "var(--pitch10-secondary-note)",
-            primaryNote: "var(--pitch10-primary-note)",
+            secondaryChannel: "var(--pitch10-secondary-channel, #A11FFF)",
+            primaryChannel: "var(--pitch10-primary-channel, #CE8BFF)",
+            secondaryNote: "var(--pitch10-secondary-note, #B757FF)",
+            primaryNote: "var(--pitch10-primary-note, #DFACFF)",
         },
 		{
-            name: "pitch11", // teal
-            secondaryChannel: "var(--pitch11-secondary-channel)",
-            primaryChannel: "var(--pitch11-primary-channel)",
-            secondaryNote: "var(--pitch11-secondary-note)",
-            primaryNote: "var(--pitch11-primary-note)",
+            name: "pitch11", // ModBox Pitch 11
+            secondaryChannel: "var(--pitch11-secondary-channel, #891a60)",
+            primaryChannel: "var(--pitch11-primary-channel, #ff00a1)",
+            secondaryNote: "var(--pitch11-secondary-note, #891a60)",
+            primaryNote: "var(--pitch11-primary-note, #ff00a1)",
         }, {
-            name: "pitch12", // purple
-            secondaryChannel: "var(--pitch12-secondary-channel)",
-            primaryChannel: "var(--pitch12-primary-channel)",
-            secondaryNote: "var(--pitch12-secondary-note)",
-            primaryNote: "var(--pitch12-primary-note)",
+            name: "pitch12", // ModBox Pitch 12
+            secondaryChannel: "var(--pitch12-secondary-channel, #965cbc)",
+            primaryChannel: "var(--pitch12-primary-channel, #c26afc)",
+            secondaryNote: "var(--pitch12-secondary-note, #965cbc)",
+            primaryNote: "var(--pitch12-primary-note, #c26afc)",
         },
     ]);
     public static readonly noiseChannels: DictionaryArray<ChannelColors> = toNameMap([
         {
             name: "noise1", // gray
-            secondaryChannel: "var(--noise1-secondary-channel)",
-            primaryChannel: "var(--noise1-primary-channel)",
-            secondaryNote: "var(--noise1-secondary-note)",
-            primaryNote: "var(--noise1-primary-note)",
+            secondaryChannel: "var(--noise1-secondary-channel, #6F6F6F)",
+            primaryChannel: "var(--noise1-primary-channel, #AAAAAA)",
+            secondaryNote: "var(--noise1-secondary-note, #A7A7A7)",
+            primaryNote: "var(--noise1-primary-note, #E0E0E0)",
         }, {
             name: "noise2", // brown
-            secondaryChannel: "var(--noise2-secondary-channel)",
-            primaryChannel: "var(--noise2-primary-channel)",
-            secondaryNote: "var(--noise2-secondary-note)",
-            primaryNote: "var(--noise2-primary-note)",
+            secondaryChannel: "var(--noise2-secondary-channel, #996633)",
+            primaryChannel: "var(--noise2-primary-channel, #DDAA77)",
+            secondaryNote: "var(--noise2-secondary-note, #CC9966)",
+            primaryNote: "var(--noise2-primary-note, #F0D0BB)",
         }, {
             name: "noise3", // azure
-            secondaryChannel: "var(--noise3-secondary-channel)",
-            primaryChannel: "var(--noise3-primary-channel)",
-            secondaryNote: "var(--noise3-secondary-note)",
-            primaryNote: "var(--noise3-primary-note)",
+            secondaryChannel: "var(--noise3-secondary-channel, #4A6D8F)",
+            primaryChannel: "var(--noise3-primary-channel, #77AADD)",
+            secondaryNote: "var(--noise3-secondary-note, #6F9FCF)",
+            primaryNote: "var(--noise3-primary-note, #BBD7FF)",
         }, {
             name: "noise4", // purple
-            secondaryChannel: "var(--noise4-secondary-channel)",
-            primaryChannel: "var(--noise4-primary-channel)",
-            secondaryNote: "var(--noise4-secondary-note)",
-            primaryNote: "var(--noise4-primary-note)",
+            secondaryChannel: "var(--noise4-secondary-channel, #7A4F9A)",
+            primaryChannel: "var(--noise4-primary-channel, #AF82D2)",
+            secondaryNote: "var(--noise4-secondary-note, #9E71C1)",
+            primaryNote: "var(--noise4-primary-note, #D4C1EA)",
         }, {
             name: "noise5", // sage
-            secondaryChannel: "var(--noise5-secondary-channel)",
-            primaryChannel: "var(--noise5-primary-channel)",
-            secondaryNote: "var(--noise5-secondary-note)",
-            primaryNote: "var(--noise5-primary-note)",
+            secondaryChannel: "var(--noise5-secondary-channel, #607837)",
+            primaryChannel: "var(--noise5-primary-channel, #A2BB77)",
+            secondaryNote: "var(--noise5-secondary-note, #91AA66)",
+            primaryNote: "var(--noise5-primary-note, #C5E2B2)",
         },
     ]);
     public static readonly modChannels: DictionaryArray<ChannelColors> = toNameMap([
         {
             name: "mod1",
-            secondaryChannel: "var(--mod1-secondary-channel)",
-            primaryChannel: "var(--mod1-primary-channel)",
-            secondaryNote: "var(--mod1-secondary-note)",
-            primaryNote: "var(--mod1-primary-note)",
+            secondaryChannel: "var(--mod1-secondary-channel, #339955)",
+            primaryChannel: "var(--mod1-primary-channel, #77fc55)",
+            secondaryNote: "var(--mod1-secondary-note, #77ff8a)",
+            primaryNote: "var(--mod1-primary-note, #cdffee)",
         }, {
             name: "mod2",
-            secondaryChannel: "var(--mod2-secondary-channel)",
-            primaryChannel: "var(--mod2-primary-channel)",
-            secondaryNote: "var(--mod2-secondary-note)",
-            primaryNote: "var(--mod2-primary-note)",
+            secondaryChannel: "var(--mod2-secondary-channel, #993355)",
+            primaryChannel: "var(--mod2-primary-channel, #f04960)",
+            secondaryNote: "var(--mod2-secondary-note, #f057a0)",
+            primaryNote: "var(--mod2-primary-note, #ffb8de)",
         }, {
             name: "mod3",
-            secondaryChannel: "var(--mod3-secondary-channel)",
-            primaryChannel: "var(--mod3-primary-channel)",
-            secondaryNote: "var(--mod3-secondary-note)",
-            primaryNote: "var(--mod3-primary-note)",
+            secondaryChannel: "var(--mod3-secondary-channel, #553399)",
+            primaryChannel: "var(--mod3-primary-channel, #8855fc)",
+            secondaryNote: "var(--mod3-secondary-note, #aa64ff)",
+            primaryNote: "var(--mod3-primary-note, #f8ddff)",
         }, {
             name: "mod4",
-            secondaryChannel: "var(--mod4-secondary-channel)",
-            primaryChannel: "var(--mod4-primary-channel)",
-            secondaryNote: "var(--mod4-secondary-note)",
-            primaryNote: "var(--mod4-primary-note)",
+            secondaryChannel: "var(--mod4-secondary-channel, #a86436)",
+            primaryChannel: "var(--mod4-primary-channel, #c8a825)",
+            secondaryNote: "var(--mod4-secondary-note, #e8ba46)",
+            primaryNote: "var(--mod4-primary-note, #fff6d3)",
         },
     ]);
 
@@ -21967,6 +18347,124 @@ export class ColorConfig {
 		if (theme == undefined) theme = this.themes["AbyssBox Classic"];
 		this._styleElement.textContent = theme;
 		this.currentSetTheme = name;
+
+		// for getComputed
+		let valuesToAdd: string = ":root{";
+
+		if (getComputedStyle(this._styleElement).getPropertyValue("--oscilloscope-line-L") == "") valuesToAdd += "--oscilloscope-line-L:var(--primary-text,white);";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--oscilloscope-line-R") == "") valuesToAdd += "--oscilloscope-line-R:var(--text-selection,rgba(119,68,255,0.99));";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--text-enabled-icon") == "") valuesToAdd += "--text-enabled-icon:✓ ;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--text-disabled-icon") == "") valuesToAdd += "--text-disabled-icon:　;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--text-spacing-icon") == "") valuesToAdd += "--text-spacing-icon:　;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--note-flash") == "") valuesToAdd += "--note-flash:#ffffff;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--note-flash-secondary") == "") valuesToAdd += "--note-flash-secondary:#ffffff77;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch-channel-limit") == "") valuesToAdd += "--pitch-channel-limit:" + Config.pitchChannelCountMax + ";";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise-channel-limit") == "") valuesToAdd += "--noise-channel-limit:" + Config.noiseChannelCountMax + ";";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mod-channel-limit") == "") valuesToAdd += "--mod-channel-limit:" + Config.modChannelCountMax + ";";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--formula-pitch-channel-limit") == "") valuesToAdd += "--formula-pitch-channel-limit:360;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--formula-noise-channel-limit") == "") valuesToAdd += "--formula-noise-channel-limit:360;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--formula-mod-channel-limit") == "") valuesToAdd += "--formula-mod-channel-limit:360;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--editor-background") == "") valuesToAdd += "--editor-background:black;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--ui-widget-background") == "") valuesToAdd += "--ui-widget-background:#444;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--loop-accent") == "") valuesToAdd += "--loop-accent:#74f;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch-background") == "") valuesToAdd += "--pitch-background:#444;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--tonic") == "") valuesToAdd += "--tonic:#864;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--fifth-note") == "") valuesToAdd += "--fifth-note:#468;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--third-note") == "") valuesToAdd += "--third-note:#486;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--box-selection-fill") == "") valuesToAdd += "--box-selection-fill:rgba(255,255,255,0.2);";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--primary-text") == "") valuesToAdd += "--primary-text:white;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--inverted-text") == "") valuesToAdd += "--inverted-text:black;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--track-editor-bg-pitch") == "") valuesToAdd += "--track-editor-bg-pitch:#444;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--track-editor-bg-pitch-dim") == "") valuesToAdd += "--track-editor-bg-pitch-dim:#333;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--track-editor-bg-noise") == "") valuesToAdd += "--track-editor-bg-noise:#444;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--track-editor-bg-noise-dim") == "") valuesToAdd += "--track-editor-bg-noise-dim:#333;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--track-editor-bg-mod") == "") valuesToAdd += "--track-editor-bg-mod:#234;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--track-editor-bg-mod-dim") == "") valuesToAdd += "--track-editor-bg-mod-dim:#123;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mute-button-normal") == "") valuesToAdd += "--mute-button-normal:#ffa033;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mute-button-mod") == "") valuesToAdd += "--mute-button-mod:#9a6bff;";
+
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch1-secondary-channel") == "") valuesToAdd += "--pitch1-secondary-channel:#0099A1;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch1-primary-channel") == "") valuesToAdd += "--pitch1-primary-channel:#25F3FF;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch1-secondary-note") == "") valuesToAdd += "--pitch1-secondary-note:#00BDC7;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch1-primary-note") == "") valuesToAdd += "--pitch1-primary-note:#92F9FF;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch2-secondary-channel") == "") valuesToAdd += "--pitch2-secondary-channel:#A1A100;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch2-primary-channel") == "") valuesToAdd += "--pitch2-primary-channel:#FFFF25;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch2-secondary-note") == "") valuesToAdd += "--pitch2-secondary-note:#C7C700;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch2-primary-note") == "") valuesToAdd += "--pitch2-primary-note:#FFFF92;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch3-secondary-channel") == "") valuesToAdd += "--pitch3-secondary-channel:#C75000;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch3-primary-channel") == "") valuesToAdd += "--pitch3-primary-channel:#FF9752;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch3-secondary-note") == "") valuesToAdd += "--pitch3-secondary-note:#FF771C;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch3-primary-note") == "") valuesToAdd += "--pitch3-primary-note:#FFCDAB;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch4-secondary-channel") == "") valuesToAdd += "--pitch4-secondary-channel:#00A100;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch4-primary-channel") == "") valuesToAdd += "--pitch4-primary-channel:#50FF50;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch4-secondary-note") == "") valuesToAdd += "--pitch4-secondary-note:#00C700;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch4-primary-note") == "") valuesToAdd += "--pitch4-primary-note:#A0FFA0;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch5-secondary-channel") == "") valuesToAdd += "--pitch5-secondary-channel:#D020D0;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch5-primary-channel") == "") valuesToAdd += "--pitch5-primary-channel:#FF90FF;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch5-secondary-note") == "") valuesToAdd += "--pitch5-secondary-note:#E040E0;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch5-primary-note") == "") valuesToAdd += "--pitch5-primary-note:#FFC0FF;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch6-secondary-channel") == "") valuesToAdd += "--pitch6-secondary-channel:#7777B0;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch6-primary-channel") == "") valuesToAdd += "--pitch6-primary-channel:#A0A0FF;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch6-secondary-note") == "") valuesToAdd += "--pitch6-secondary-note:#8888D0;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch6-primary-note") == "") valuesToAdd += "--pitch6-primary-note:#D0D0FF;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch7-secondary-channel") == "") valuesToAdd += "--pitch7-secondary-channel:#8AA100;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch7-primary-channel") == "") valuesToAdd += "--pitch7-primary-channel:#DEFF25;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch7-secondary-note") == "") valuesToAdd += "--pitch7-secondary-note:#AAC700;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch7-primary-note") == "") valuesToAdd += "--pitch7-primary-note:#E6FF92;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch8-secondary-channel") == "") valuesToAdd += "--pitch8-secondary-channel:#DF0019;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch8-primary-channel") == "") valuesToAdd += "--pitch8-primary-channel:#FF98A4;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch8-secondary-note") == "") valuesToAdd += "--pitch8-secondary-note:#FF4E63;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch8-primary-note") == "") valuesToAdd += "--pitch8-primary-note:#FFB2BB;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch9-secondary-channel") == "") valuesToAdd += "--pitch9-secondary-channel:#00A170;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch9-primary-channel") == "") valuesToAdd += "--pitch9-primary-channel:#50FFC9;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch9-secondary-note") == "") valuesToAdd += "--pitch9-secondary-note:#00C78A;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch9-primary-note") == "") valuesToAdd += "--pitch9-primary-note:#83FFD9;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch10-secondary-channel") == "") valuesToAdd += "--pitch10-secondary-channel:#A11FFF;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch10-primary-channel") == "") valuesToAdd += "--pitch10-primary-channel:#CE8BFF;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch10-secondary-note") == "") valuesToAdd += "--pitch10-secondary-note:#B757FF;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--pitch10-primary-note") == "") valuesToAdd += "--pitch10-primary-note:#DFACFF;";
+
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise1-secondary-channel") == "") valuesToAdd += "--noise1-secondary-channel:#6F6F6F;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise1-primary-channel") == "") valuesToAdd += "--noise1-primary-channel:#AAAAAA;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise1-secondary-note") == "") valuesToAdd += "--noise1-secondary-note:#A7A7A7;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise1-primary-note") == "") valuesToAdd += "--noise1-primary-note:#E0E0E0;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise2-secondary-channel") == "") valuesToAdd += "--noise2-secondary-channel:#996633;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise2-primary-channel") == "") valuesToAdd += "--noise2-primary-channel:#DDAA77;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise2-secondary-note") == "") valuesToAdd += "--noise2-secondary-note:#CC9966;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise2-primary-note") == "") valuesToAdd += "--noise2-primary-note:#F0D0BB;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise3-secondary-channel") == "") valuesToAdd += "--noise3-secondary-channel:#4A6D8F;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise3-primary-channel") == "") valuesToAdd += "--noise3-primary-channel:#77AADD;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise3-secondary-note") == "") valuesToAdd += "--noise3-secondary-note:#6F9FCF;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise3-primary-note") == "") valuesToAdd += "--noise3-primary-note:#BBD7FF;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise4-secondary-channel") == "") valuesToAdd += "--noise4-secondary-channel:#7A4F9A;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise4-primary-channel") == "") valuesToAdd += "--noise4-primary-channel:#AF82D2;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise4-secondary-note") == "") valuesToAdd += "--noise4-secondary-note:#9E71C1;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise4-primary-note") == "") valuesToAdd += "--noise4-primary-note:#D4C1EA;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise5-secondary-channel") == "") valuesToAdd += "--noise5-secondary-channel:#607837;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise5-primary-channel") == "") valuesToAdd += "--noise5-primary-channel:#A2BB77;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise5-secondary-note") == "") valuesToAdd += "--noise5-secondary-note:#91AA66;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--noise5-primary-note") == "") valuesToAdd += "--noise5-primary-note:#C5E2B2;";
+
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mod1-secondary-channel") == "") valuesToAdd += "--mod1-secondary-channel:#339955;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mod1-primary-channel") == "") valuesToAdd += "--mod1-primary-channel:#77fc55;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mod1-secondary-note") == "") valuesToAdd += "--mod1-secondary-note:#77ff8a;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mod1-primary-note") == "") valuesToAdd += "--mod1-primary-note:#cdffee;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mod2-secondary-channel") == "") valuesToAdd += "--mod2-secondary-channel:#993355;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mod2-primary-channel") == "") valuesToAdd += "--mod2-primary-channel:#f04960;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mod2-secondary-note") == "") valuesToAdd += "--mod2-secondary-note:#f057a0;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mod2-primary-note") == "") valuesToAdd += "--mod2-primary-note:#ffb8de;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mod3-secondary-channel") == "") valuesToAdd += "--mod3-secondary-channel:#553399;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mod3-primary-channel") == "") valuesToAdd += "--mod3-primary-channel:#8855fc;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mod3-secondary-note") == "") valuesToAdd += "--mod3-secondary-note:#aa64ff;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mod3-primary-note") == "") valuesToAdd += "--mod3-primary-note:#f8ddff;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mod4-secondary-channel") == "") valuesToAdd += "--mod4-secondary-channel:#a86436;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mod4-primary-channel") == "") valuesToAdd += "--mod4-primary-channel:#c8a825;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mod4-secondary-note") == "") valuesToAdd += "--mod4-secondary-note:#e8ba46;";
+		if (getComputedStyle(this._styleElement).getPropertyValue("--mod4-primary-note") == "") valuesToAdd += "--mod4-primary-note:#fff6d3;";
+
+		valuesToAdd += "}";
+
+		this._styleElement.textContent = valuesToAdd + this._styleElement.textContent;
 
         const themeColor = <HTMLMetaElement>document.querySelector("meta[name='theme-color']");
         if (themeColor != null) {

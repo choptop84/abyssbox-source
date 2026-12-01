@@ -4,6 +4,7 @@ import { HTML } from "imperative-html/dist/esm/elements-strict";
 import { Prompt } from "./Prompt";
 import { SongDocument } from "./SongDocument";
 import { Config } from "../synth/SynthConfig";
+import { modulatorStrings } from "./ModulatorStrings";
 
 const { button, div, p, h2, h3 } = HTML;
 
@@ -47,6 +48,12 @@ export class TipPrompt implements Prompt {
 				message = div(
 					h2("Reverb"),
 					p("Reverb is like a continuous echo effect. A little bit helps instruments sound more natural. Adding a lot of reverb can add sense of depth or mystery, but too much reverb can kinda \"smear\" sounds so that it's harder to distinguish notes or instruments, especially for lower \"bass\" notes."),
+				);
+			} break;
+			case "reverbWetDry": {
+				message = div(
+					h2("Reverb Wet/Dry"),
+					p("These sliders let you directly affect the volumes of the wet and dry samples in the effect. Wet samples are the samples that play after the reverb effect has been processed, and dry samples are the samples before the effect has been processed. If you want the original sound that reverb had, set both of these sliders to max."),
 				);
 			} break;
 			case "rhythm": {
@@ -610,6 +617,14 @@ export class TipPrompt implements Prompt {
 					p("Random Envelopes can switch between being determined by the time in the song, the pitch of the note, or per note trigger."),
 				);
 			} break;
+			case "songeq": {
+				message = div(
+					h2("Song Eq Filter"),
+					p("Filters are a way of emphasizing or diminishing different parts of a sound. Musical notes have a fundamental (base) frequency, but the sound of a musical note also has parts at higher frequencies and filters can adjust the volume of each of these parts based on their frequency."),
+					p("Click in the filter editor to insert, delete, or drag a filter control point. The horizontal position of the point determines which frequencies it affects, and the vertical position determines how the volume is affected at that frequency."),
+					p("Insert a new point on the left side of the filter editor to add a \"high-pass\" filter point, which additionally reduces the volume of lower frequencies, or insert a new point on the right side to add a \"low-pass\" filter point which reduces the volume of higher frequencies."),
+					p("The Song Eq Filter applies to all instruments. This can be handy for getting the sound of a certain genre or fading in and out in combination with modulation"),				);
+			} break;
 			case "ringMod": {
 				message = div(
 					h2("Ring Modulation"),
@@ -652,6 +667,12 @@ export class TipPrompt implements Prompt {
 				message = div(
 					h2("Unison Buzzing"),
 					p("This setting controls whether or not there's a buzzing noise when there's only 1 unison voice, and the spread is set to something other than 0."),
+				);
+			} break;
+			case "invertWave": {
+				message = div(
+					h2("Invert Wave"),
+					p("This effect multiplies the wave of the instrument by -1. If two identical instruments play at the same time while one is inverted, the noise will cancel out."),
 				);
 			} break;
 			case "slideSpeedSlider": {
@@ -710,9 +731,9 @@ export class TipPrompt implements Prompt {
 					let modNum: number = +type[type.length - 1];
 					let modulator: number = _doc.song.channels[_doc.channel].instruments[_doc.getCurrentInstrument()].modulators[modNum];
 					let pList: HTMLParagraphElement[] = [];
-					for (let s: number = 0; s < Config.modulators[modulator].promptDesc.length; s++) {
+					for (let s: number = 0; s < modulatorStrings[Config.modulators[modulator].name as keyof typeof modulatorStrings].promptDesc.length; s++) {
 						pList.push(p(
-							Config.modulators[modulator].promptDesc[s]
+							modulatorStrings[Config.modulators[modulator].name as keyof typeof modulatorStrings].promptDesc[s]
 								.replace("$LO", "" + Config.modulators[modulator].convertRealFactor)
 								.replace("$MID", "" + (Config.modulators[modulator].convertRealFactor + Config.modulators[modulator].maxRawVol / 2))
 								.replace("$HI", "" + (Config.modulators[modulator].convertRealFactor + Config.modulators[modulator].maxRawVol))
@@ -722,7 +743,7 @@ export class TipPrompt implements Prompt {
 					// Last element for mod settings is just some miscellaneous data for nerds like me.
 					pList[pList.length-1].style.setProperty("color", "var(--secondary-text)");
 					message = div(
-						h2(Config.modulators[modulator].promptName),
+						h2(modulatorStrings[Config.modulators[modulator].name as keyof typeof modulatorStrings].pianoName),
 						pList,
 					);
 					break;

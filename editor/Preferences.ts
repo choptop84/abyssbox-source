@@ -15,12 +15,13 @@ export class Preferences {
 	public enableChannelMuting: boolean;
 	public instrumentCopyPaste: boolean;
 	public instrumentImportExport: boolean;
+	public instrumentButtonsAtTop: boolean;
 	public displayBrowserUrl: boolean;
 	public closePromptByClickoff: boolean;
 	public oldMobileLayout: boolean;
 	public instrumentSettingsSimplifier: boolean;
 	public promptSongDetails: boolean;
-
+	public removeWhitespace: boolean;
 	
 	// Appearance
 	public showThird: boolean;
@@ -37,6 +38,9 @@ export class Preferences {
 	public frostedGlassBackground: boolean;
 	public displayShortcutButtons: boolean;
 	public oldModNotes: boolean;
+	public newEffectMenu: boolean;
+	public preferencesButton: boolean;
+	public preferencesDropdown: boolean;
 	public selectionCounter: boolean;
 	public layout: string;
 	public colorTheme: string;
@@ -70,6 +74,7 @@ export class Preferences {
 	
 	// stuff I'm not using
 	public showInstrumentScrollbars: boolean;
+	public shortenerStrategySelect: string | null;
 
 	constructor() {
 		this.reload();
@@ -91,6 +96,7 @@ export class Preferences {
 		this.displayVolumeBar = window.localStorage.getItem("displayVolumeBar") == "true";
 		this.instrumentCopyPaste = window.localStorage.getItem("instrumentCopyPaste") == "true";
 		this.instrumentImportExport = window.localStorage.getItem("instrumentImportExport") == "true";
+		this.instrumentButtonsAtTop = window.localStorage.getItem("instrumentButtonsAtTop") == "true";
 		this.enableChannelMuting = window.localStorage.getItem("enableChannelMuting") == "true";
 		this.displayBrowserUrl = window.localStorage.getItem("displayBrowserUrl") != "false";
 		this.pressControlForShortcuts = window.localStorage.getItem("pressControlForShortcuts") == "true";
@@ -113,6 +119,10 @@ export class Preferences {
 		this.oldModNotes = window.localStorage.getItem("oldModNotes") == "true";
 		this.selectionCounter = window.localStorage.getItem("selectionCounter") != "false";
 		this.promptSongDetails = window.localStorage.getItem("promptSongDetails") != "false";
+		this.newEffectMenu = window.localStorage.getItem("newEffectMenu") == "true";
+		this.removeWhitespace = window.localStorage.getItem("removeWhitespace") != "false";
+		this.preferencesButton = window.localStorage.getItem("prefsButton") != "false";
+		this.preferencesDropdown = window.localStorage.getItem("prefsDropdown") != "false";
 
 		// other stuff
 		this.keyboardLayout = window.localStorage.getItem("keyboardLayout") || "wickiHayden";
@@ -121,6 +131,14 @@ export class Preferences {
 		this.colorTheme = window.localStorage.getItem("colorTheme") || "AbyssBox 0.8";
 		this.customTheme = window.localStorage.getItem("customTheme");
                 this.customTheme2 = window.localStorage.getItem("customTheme2");
+
+		this.shortenerStrategySelect = window.localStorage.getItem("shortenerStrategySelect") || "wackybox";
+		
+		if (this.shortenerStrategySelect == "tinyurl") {
+			window.localStorage.setItem("shortenerStrategySelect", "wackybox");
+			this.shortenerStrategySelect = "wackybox";
+		}
+
 		this.visibleOctaves = ((<any>window.localStorage.getItem("visibleOctaves")) >>> 0) || Preferences.defaultVisibleOctaves;
 		
 		const defaultScale: Scale | undefined = Config.scales.dictionary[window.localStorage.getItem("defaultScale")!];
@@ -160,6 +178,7 @@ export class Preferences {
 		window.localStorage.setItem("enableChannelMuting", this.enableChannelMuting ? "true" : "false");
 		window.localStorage.setItem("instrumentCopyPaste", this.instrumentCopyPaste ? "true" : "false");
 		window.localStorage.setItem("instrumentImportExport", this.instrumentImportExport ? "true" : "false");
+		window.localStorage.setItem("instrumentButtonsAtTop", this.instrumentButtonsAtTop ? "true" : "false");
 		window.localStorage.setItem("displayBrowserUrl", this.displayBrowserUrl ? "true" : "false");
 		window.localStorage.setItem("pressControlForShortcuts", this.pressControlForShortcuts ? "true" : "false");
 		window.localStorage.setItem("enableMidi", this.enableMidi ? "true" : "false");
@@ -175,6 +194,7 @@ export class Preferences {
 		window.localStorage.setItem("notesFlashWhenPlayed", this.notesFlashWhenPlayed ? "true" : "false");
 		window.localStorage.setItem("selectionCounter", this.selectionCounter ? "true": "false");
 		window.localStorage.setItem("promptSongDetails", this.promptSongDetails ? "true" : "false");
+		window.localStorage.setItem("newEffectMenu", this.newEffectMenu ? "true" : "false");
 		window.localStorage.setItem("keyboardLayout", this.keyboardLayout);
 		window.localStorage.setItem("bassOffset", String(this.bassOffset));
 		window.localStorage.setItem("layout", this.layout);
@@ -190,10 +210,15 @@ export class Preferences {
 		window.localStorage.setItem("visibleOctaves", String(this.visibleOctaves));
 		window.localStorage.setItem("closePromptByClickoff", this.closePromptByClickoff ? "true" : "false");
 
+		window.localStorage.setItem("shortenerStrategySelect", this.shortenerStrategySelect);
+
 		window.localStorage.setItem("frostedGlassBackground", this.frostedGlassBackground ? "true" : "false");
 		window.localStorage.setItem("displayShortcutButtons", this.displayShortcutButtons ? "true" : "false");
 		window.localStorage.setItem("oldMobileLayout", this.oldMobileLayout ? "true" : "false");
 		window.localStorage.setItem("oldModNotes", this.oldModNotes ? "true" : "false");
 		window.localStorage.setItem("instrumentSettingsSimplifier", this.instrumentSettingsSimplifier ? "true" : "false");
+		window.localStorage.setItem("removeWhitespace", this.removeWhitespace ? "true" : "false");
+		window.localStorage.setItem("prefsDropdown", this.preferencesDropdown ? "true" : "false");
+		window.localStorage.setItem("prefsButton", this.preferencesButton ? "true" : "false");
 	}
 }
